@@ -769,3 +769,192 @@ Los documentos históricos (`docs/guion2/*.md`, `docs/informes/*`, `docs/GUION_B
 - **Restos fuera**: la línea de Anselmo sin rotulador, el estado `con_ticket` del enchufe, los estados del faldón del fax,
   la reacción R14 de Gervasio (sin uso), la meta `hff`; la súplica del Titulator rompe el titular de [P17].
 
+
+## Navidad · tanda 1 (docs/GUION_PROPUESTA_LIMPIO.md: [N15] el recorte, [N16] fuera el 26 %, [N-FAX] la hoja del fax; con [N17])
+
+> Prueba: `node tools/test-nav-t1.mjs` (en `test-all`); capturas `tools/shots/nav-t1-*.png`.
+
+- **La HOJA, un interlocutor del motor** (`engine/hoja.js`, `api.hoja(objeto, líneas, opts)`): lo que dice un aparato con
+  papel sale impreso en una hoja que sube por su ranura, renglón a renglón, en matricial 5×7 de **38 caracteres** (tildes,
+  Ñ, ¿¡, «»), con un «rrrt» por renglón; al acabar, «rrrac» y cae al montón. **Una hoja por turno**: pasad todas las
+  líneas seguidas de Teodoro en la misma llamada. Un clic termina de imprimir; otro la arranca (`core.skipSpeech`). En el
+  modo rápido no se dibuja: solo se registra (who = el objeto, `tag: 'HOJA'`, texto en mayúsculas, **sin prefijo**) y se
+  cuenta. El ancla es el objeto (`hoja: {...}` en su definición: ranura, pila, actor, `monton` (flag), `inserto` (dibujo
+  del primer plano: `insertoFax` de `art/catacumba.art.js`), `cuelgan` (murmullos que se quedan colgando)); los estilos
+  por remitente, en `game.js` → `hojas` (teodoro: cabecera «20:59 · CIERRE» y teclea; administracion: membrete, sello,
+  `marca`; automatica; fp: papel continuo). opts: `inserto` (primer plano con `api.detalle`), `teclea`, `timbre`
+  («RECIBIENDO»), `copias` (triplicado), `desborda` (lo que pasa de 38 se sale del papel: la R09 larga), `cuelga`,
+  `destino` ('pila', un actor que la coge, null), `borrosas`, `escala`, `alArrancar(S)`, `conservaColgando`. La
+  pantallita del fax: `api.hojaPantalla('fax', 'SIN PAPEL · EN MEMORIA: 2', ms)`. Un objeto con `hoja` murmura en hojas
+  (no bloquean). `__game.state().hoja` enseña la hoja, el inserto, la pantallita y la que cuelga.
+- **Teodoro** (`catacumba.js`, helper `fax(api, líneas, opts)`): la presentación (la 1.ª vez que se le habla sin papel:
+  «No.» en inserto y SIN PAPEL; `catacumba_presentado`, no queda pendiente); luego, sin papel, «EN MEMORIA: 1/2/3»
+  (`teodoro_intentos_n`). Inserto en siete momentos: la presentación, la 1.ª hoja del vómito, la entrada del D2, el remate
+  (la automática y «...Es lo más bonito…», que se queda colgando), «Trece con espacios. Cabe.», «Por eso estaba abajo.» y
+  «Página 7 cerrada.». La única hoja en blanco, en la 7.3a (va a Aurora). El clímax no cambia (globo normal).
+- **El montón** (`monton_hojas`, flag `catacumba_monton`, 4 estados: 1 / 2-9 / 10-24 / 25+; el D2 lo lleva a 25) y el
+  **cuadernillo** «PELLEJO, B.» (`catacumba_cuadernillo`, estantería del archivo): al cerrar la página 7 el montón vuelve
+  a 0. Las hojas de Begoña ponen `catacumba_monton_begona`.
+- **El recorte** ([N15]): Dar la pieza a Teodoro → «Corta tú.» (`catacumba_corta_tu`; la ficha dice «el tipómetro está en
+  la mesa de Teodoro»); el corte (`corte()`) se abre con la pieza y el tipómetro (Usar en cualquier sentido) o dando la
+  pieza por segunda vez: menú de seis, las malas no se gastan, «Las ocho de abajo.» pone `pieza_recortada` (el id de
+  siempre) y aparece la `papelera_teodoro`. Las teclas del fax orientan: la 2 devuelve la pieza por triplicado
+  (`catacumba_tecla2`, factura de 0,40 € `catacumba_factura`); Begoña y su cartel (ahora del triplicado), Herminia,
+  Leoncio, Aurora («Me sobran ocho líneas. ¿Qué quito?») y la abuela mandan al tipómetro. `walk-data` paso 38: la pieza con
+  el tipómetro → «Las ocho de abajo.».
+- **Ningún 26 %** en el juego (texto ni arte): `audit-guion3 --restos` lo vigila, y también el prefijo «TEODORO (fax)»,
+  el fax de rollo y la Administración que recorta.
+- **Auditoría**: `tools/audit-guion3.mjs` separa lo que falta en `PENDIENTE_NAVIDAD` ([nota, texto] de las tandas 2-4);
+  cada tanda borra de la lista las líneas que implementa (`test-guion3-t4` falla si queda en la lista algo que ya está).
+- **Partidas viejas** (`migrarPartida`, las que no tienen `catacumba_monton`): quien ya habló con Teodoro o le dio papel
+  no ve la presentación; el montón según el punto (5 con papel, 25 tras el D2, 0 y cuadernillo desde la página 7); la
+  pieza recortada por la vía vieja se queda cortada; la factura vieja pasa a ser la de la devolución; el fax pierde el
+  estado «imprimiendo».
+- **Medida** (sin clics, texto normal): el árbol de Teodoro entero pasa de 65,0 s a 57,6 s; el vómito, de 38,4 s a
+  35,5 s (con su inserto). La prueba vigila que no crezcan.
+- **Lo que no es de esta tanda** (sigue pendiente en `PENDIENTE_NAVIDAD`): la cena, el árbol, el cuadrante, los regalos,
+  la R12, las horas de Eventos, el decorado y los abrigos (la manta de Teodoro), el mesón del epílogo. El epílogo ya
+  enseña la hoja de la plaza 1 en plano detalle (cabecera 20:59), en el Vestíbulo de siempre.
+
+## Navidad · tanda 2 (docs/GUION_PROPUESTA_LIMPIO.md: [N3] trama, [N4] la cena, [N5] las horas, [N9], [N11], [N12], [N13]; con [N17])
+
+> Prueba: `node tools/test-nav-t2.mjs` (en `test-all`); capturas `tools/shots/nav-t2-*.png`. Siguen siendo 46 pasos; el
+> 30 (`walk-data`) elige «La señal de la cena de Navidad.» (el `--alt`/`--alt2` también).
+
+- **La cena** ([N4] [N17]): rótulo del narrador en la intro (`vestibulo.js intro`); la presentación del villano lleva el
+  brindis «a las nueve y media… Antes de fiestas» y las dos líneas finales («He visto tu sondeo», `pecera.escenas.js`); el
+  sondeo rota con la bandeja en «Mirar mi ordenador» (`pecera_ordenador_n`). **Nota de gasto**: concepto «La señal de la
+  cena de Navidad.» → importe «Noventa euros…» («¿Dos? ¿Y los otros treinta y ocho?» / «Van a la copa.») o «Lo que sea.»;
+  el justificante sigue siendo el azúcar; el café es una opción de una vez que falla y vuelve a B0; en la nota ejemplar,
+  «¿Y esa sí se paga?» / «Esa es de trabajo. Lo pone.». **Excusas** (cada una en el hueco que dice la copia limpia, con
+  `tras`): Celestino (regalos → cena, «Llegaré con los periódicos.»), Gervasio en la reunión, Begoña (Custodia → cena),
+  Evaristo («¿Begoña trabaja…?» → cena), el Lector Medio (Hablar tras leer un correo de la cena: `cenaLeida` de
+  `lib/movil.js`, una vez). **Pilar** («Los cinco minutos» → «¿Me organizas la cena…?»; no sale con `cena_patrocinada`,
+  porque Bruno contesta «No.» a «¿Tiene patrocinador?»). **Maripaz**: «¿Me patrocina la cena…?» antes del D1 (id
+  `patrocina`) y tras el D1 en el hueco de Siestatón (`patrocina_d1`, pone `cena_patrocinada`: **la tanda 4 pinta el faldón
+  en el menú del epílogo con este flag**).
+- **El correo de la cena** (`lib/movil.js`, llegan con `torno_abierto`, sin aviso): el hilo «RE: (14)» (bit 7 de
+  `movil_leidos`; cada lectura enseña la respuesta siguiente: Aurora, Tadeo; `movil_cena_n`) y «Respuestas automáticas»
+  (bit 12: «25 × …» / «Veinticinco fuera hasta el 8.»). **Los «RV:» de Tadeo vuelven a ser tres** ([N9]): Acto I, «RV: RE:
+  RE: Felices fiestas!!» (con la línea de Bruno); Acto II, el rider; Acto III, las cuarenta páginas.
+- **[N9] La R01** sale del tablón del Vending: el hilo de «Felices fiestas» (la tira larga con «RE», `office.art.js`); el
+  «Mirar» siguiente es el del yogur. La abuela/libreta: «Vending: Mirar el tablón. El hilo de Felices fiestas.».
+- **[N3] El árbol** `arbol_navidad` (Redacción, en el rincón de la pilastra junto a la cinta «NO DESENCHUFAR»; `drawArbol`
+  y el ladrón en `drawEnchufe`): luces encendidas con el CMS colgado; apagadas con la pantalla `'negra'` (parpadeo,
+  apagones) y para siempre con `cms_vivo`; estados de escena `'parpadea'` (la presentación del villano y la pista del
+  CMS) y `'apagado'`. `nameDark: 'algo con espumillón'`. La escena del parpadeo (`pecera_parpadeo`) es la misma, con el
+  árbol delante. La R-3: +319 y «Uno, «se ha apagado la Navidad»». **El arte fino del árbol y el gorro del Lector Medio
+  son de la tanda 3** (el objeto y sus estados ya están: basta con mejorar `drawArbol`).
+- **[N11] El cuadrante** `cuadrante_guardias` (corcho estrecho sobre la pantalla de métricas, `drawCuadrante`): Bruno ×4
+  (Acto I), pósits «T3000» (Acto II, hasta `ruben_libre`), Bruno ×4 otra vez, y «BRAIS» en Reyes con Usar el rotulador
+  (`pecera_reyes_brais`, una vez; antes de la salida en valor, el rotulador solo lo mira). Opciones: Íñigo (al final de
+  «El plan», desde el Acto II), Teodoro (Herminia → Evaristo → guardia), Gervasio en su mesa (marrones → cuadrante).
+- **[N12] Los regalos** `pila_regalos` (mostrador del Vestíbulo, `drawPila`; crece en el Acto II con el jamón y el
+  roscón; fuera en el epílogo, donde va el fardo). Fuera el Ibex de Hidrovoltia de Celestino: las del Acto II rotan.
+- **[N13] R12**: `duelo.js` (par y acierto de Íñigo), `climax.js` (su voz), `cpd.js` (Eutimio).
+- **[N5] [N17] Horas**: brindis y croquetas 21:30 (cartel del catering en el arte), trituradora 21:00 (Brais, Pilar, la
+  meta «…a las 21:00», la abuela «antes de las nueve»), el correo CONFIRMADO, el murmullo de Íñigo, el ambiente de
+  Pilar en Marketing («¿Los vasos también?»), los focos («la cena del año pasado»; la copia limpia se come el punto tras
+  «parpadea»: el juego lo pone y `audit-guion3` lo acepta).
+- **Partidas viejas** (`migrarPartida`): `OPCIONES_POR_POSICION` añade `gervasio_puerta.GV_PUERTA`, `begona.B_NOTA` y
+  `evaristo.E0` (sus opciones pasan a tener id); `tadeo_rv_n` como mucho 3. Flags nuevos: `cena_patrocinada`,
+  `movil_cena_n` (globales, en `ADENDA_FLAGS`) y los locales `pecera_reyes_brais`, `pecera_ordenador_n`,
+  `vestibulo_regalos_n`.
+- **Topes**: «primera vez» 5 → 6 (`plan-rules.mjs`, la de Celestino); `DUP_PERMITIDAS` admite «¿Viene a la cena de
+  Navidad?» (la misma pregunta a varios). `audit-guion3`: `PENDIENTE_NAVIDAD` es ahora `[nota, texto, tanda]` (solo 3 y
+  4) y vigila como restos las horas viejas, la R12 de las luces largas, el Ibex de Hidrovoltia, el hilo del yogur como R01
+  y los importes del café.
+- **Para la tanda 3** (y la 4): la cadena de Eutimio «¿Tienes puesta la respuesta automática?» → «¿Vienes a la cena…?»
+  ([N10] [N4]) no está, y no puede estar en `PENDIENTE_NAVIDAD` la línea «¿Viene a la cena de Navidad?» porque el juego ya
+  la dice en otros árboles; tampoco «Y si alguien pregunta, a las 21:30 estaban todas.» (Pilar en el mesón, tanda 4: hoy
+  la dice con la croqueta). La autorrespuesta de Brais («…hasta el 8 de enero», [N10]), el cartel «FELICES FIESTAS», los
+  roscones, el termostato, la manta, la cesta, la lotería, el jamón de Maripaz (murmullo) y el gorro quedan en la lista.
+
+## Navidad · tanda 3 (docs/GUION_PROPUESTA_LIMPIO.md: [N1] decorado y abrigos, [N2] roscones y haba, [N3] resto, [N6], [N7], [N8], [N10], [N12] resto; con [N17])
+
+> Prueba: `node tools/test-nav-t3.mjs` (en `test-all`); capturas `tools/shots/nav-t3-*.png` (las diez salas enteras en
+> `nav-t3-sala-<sala>.png`, sacadas con `tools/sala.mjs`; la tira de abrigos antes/ahora en `nav-t3-abrigos.png`). Siguen
+> siendo 46 pasos: todo lo de esta tanda es opcional y no toca `walk-data`.
+
+- **Abrigos, versión barata** (`engine/sprites.js`, `paperDoll`): tres parámetros nuevos del muñeco. `coat` (color):
+  abrigo entero por encima de la chaqueta (cuerpo, mangas y un faldón hasta media pierna; deja ver en la uve la chaqueta o
+  la camisa, la corbata y la bufanda; sin cinturón); `manta: [c1, c2]` manta de cuadros por los hombros; `mitones`
+  (color de las manos). En `content/actors.js`: **abrigo** Bruno (`#4a5a46`), Yoli, Celestino (bajo la bufanda del Ibex)
+  y Gervasio; **bufanda** (`scarf`, 2-3 px) Aurora, Begoña, Leoncio, Anselmo, Valentín y los tres de Mercados; **manta**
+  Teodoro; **mitones** Aurora; **manga corta** Eutimio. Sin nada: Maripaz, Íñigo (el ahorro es para los demás), Pilar,
+  Evaristo (planta 2, con calefacción) y Brais. Las variantes de Bruno con la chaqueta de Ramírez quitan el abrigo
+  (`coat: null`: la chaqueta tiene que verse); `con_bufanda` (la del Ibex del epílogo) se pone ENCIMA del abrigo.
+  `beltRadio`, las poses `sentado`/`tras_mesa` y las cajas de clic no cambian. Custodia ya tenía guantes sin dedos.
+- **Para la tanda 4 (el mesón)**: Bruno lleva el abrigo por defecto (la acotación «con el abrigo puesto» ya se cumple);
+  Celestino y Yoli también, y Gervasio. Si el mesón tiene calefacción y alguien debe ir sin abrigo, una variante con
+  `coat: null`. La bufanda del Ibex: `api.vestir('bruno', 'con_bufanda')` / Celestino `sin_bufanda`, como siempre.
+- **El gorro del Lector Medio** (`actors.js`, `gorroPapaNoel`): en todos sus fotogramas de pie (también en la Sala en el
+  Acto III y al caer, que salen del mismo dibujo); tumbado (`caido`), el gorro queda en el suelo pasada la cabeza
+  (`drawExtra`). Mirar sin la chaqueta: un globo más al final (`pajarera.js`).
+- **Árbol fino** (`drawArbol` de `art/pecera.art.js`): mismo objeto, rect y estados que en la tanda 2.
+- **Objetos nuevos** (todos opcionales; rect ≥ 12×10, solapes ≤ 30 %; Bruno se para a un lado y no los tapa):
+  Vestíbulo `cartel_fiestas` (colgado del techo sobre los tornos, solo Mirar); Redacción `termostato` (junto al arco del
+  Vending; Mirar rota con `pecera_termostato_n`), `roscon_guardia` (bajo el monitor de Yoli: Mirar / Usar / Coger) y
+  `roscon_infografia` (en la repisa de la mesa de dibujo: Herminia en pantalla + Leoncio; la caja de `mesa_dibujo`
+  empieza ahora en x 405 de 800); Sistemas `cajas_roscon` (entre el regletero y el 27, `when: '!acto_3_iniciado'`; Coger:
+  Eutimio); Administración `sobre_cesta` (Coger: Begoña) y `roscon_begona` (la caja de `tazas_begona` se estrecha a 14 px;
+  el sitio de Bruno para hablar con Begoña pasa de x 158 a 150 para no tapar el sobre).
+- **Roscones de atrezzo** (sin hotspot, `content/rooms/art/lib-navidad.js`): Desarrollo (mesa vacía de la guardia),
+  Despachos (mostrador), Redacción de papel, Marketing (el de Maripaz, con la pegatina del logo). Las catorce habas, en fila
+  dentro del armario abierto o vacío (`nidoRuben`, cpd.art.js). El camastro ya no pinta la manta (la lleva Teodoro).
+- **Decorado** (`lib-navidad.js`: `espumillon`, `bola`, `roscon`, `rosconCaja`, `cajasAplastadas`, `copoPapel`, y la
+  tabla `DECORADO` que llama el `draw` de fondo de cada sala con `decorado(g, '<sala>')`; la Redacción tiene su
+  `navidad(g)` propia y el Vestíbulo su cartel). Decadente y sin nada religioso, ni villancicos, ni titulares.
+- **Textos** (literales de la copia limpia): Custodia `loteria` (tras `cara`), Eutimio `automatica` y `cena` (tras
+  `tadeo`; su murmullo de la calefacción sustituye a «Los tickets nunca se van a casa»), Brais `habas` (tras `fuera`; el
+  armario vacío dice las habas), Evaristo `cesta` y `antes` (y `contrato` pasa a ir tras `carpetas`), la autorrespuesta de
+  Brais «…hasta el 8 de enero», el calendario de la ferretería, el camastro, Gertrudis (fuera «LIMPIEZA AUTOMÁTICA») y
+  Maripaz (fuera «ofrecido por» y el incendio). Pruebas viejas que cambian por eso: `test-guion3-t1` (la autorrespuesta),
+  `test-e6-pd` (fila E240, el camastro) y `test-e7` (fila TIC-S5, el murmullo de Eutimio).
+- **Partidas viejas**: no hace falta migración. El único flag nuevo es local (`pecera_termostato_n`, empieza en 0); las
+  opciones nuevas tienen id y entran en árboles que ya guardaban por id (los positivos viejos los traduce
+  `OPCIONES_POR_POSICION`); una partida con «¿Ha visto mi contrato?» gastada y sin las carpetas enseña la cesta y las
+  carpetas a la vez (dentro del tope de seis).
+- **`audit-guion3`**: en `PENDIENTE_NAVIDAD` quedan solo las seis líneas del epílogo en el mesón (tanda 4).
+
+## Navidad · tanda 4 (docs/GUION_PROPUESTA_LIMPIO.md: [N14] el epílogo en el mesón, con [N17]; auditoría final)
+
+> Prueba: `node tools/test-nav-t4.mjs` (en `test-all`); capturas `tools/shots/nav-t4-*.png` (el mesón vacío, cada momento
+> del epílogo, el menú con y sin faldón, la cadena final, la tarjeta y los créditos). Siguen siendo 46 pasos.
+
+- **La sala `meson`** (`content/rooms/meson.js` + `art/meson.art.js`, registrada en `content/index.js`): el reservado del
+  Mesón La Bobina, 320 px, SOLO DE ESCENA (`soloEscena: true`: sin salidas ni hotspots; `tools/check.mjs` no avisa de que
+  ninguna salida lleve a ella; las listas fijas de diez salas de las herramientas no la incluyen, a propósito). Música
+  `m_final`. Atrezzo con estados: `roscon_cena` (entero / cortado), `jamon_ramirez` (mesa / cabecera, oculto hasta que
+  llega Celestino), `croquetas` y `fardo_periodicos` (ocultos), `foto_1998` (la descuelga Íñigo), `puerta_calle` (cerrada /
+  abierta). La mesa para cuarenta: 38 servicios sin tocar, el de Brais (fila de atrás, el último) y el de Bruno
+  (cabecera). Ventana a la nave de la Benita, encendida (el papel corre en `animate`). Decorado decadente con
+  `lib-navidad.js` (espumillón pelado, una bola, un copo de papel). `SITIOS` (exportado) son los puntos del reparto.
+- **El epílogo** (`content/escenas/final.js`, la escena `final` de siempre, registrada por el Vestíbulo): «Sábado, 0:50.» →
+  el mesón (Bruno sentado en la cabecera con su abrigo; Brais en `tras_mesa`) → plano detalle del MENÚ (con el faldón de
+  Siestatón si `cena_patrocinada`; si no, limpio) → el roscón y el haba (plano detalle sin rótulo) → Celestino con el fardo
+  y el jamón → la página 7 → la bufanda del Ibex ([N17], ANTES de Íñigo y de la llamada) → Íñigo y la foto de 1998 (plano
+  detalle con la plaquita «Comida de verano, 1998») → Maripaz → Evaristo → Pilar con las croquetas (la línea de «Gracias por
+  la croqueta.», que se queda también en Eventos) → Ramírez se sienta en la silla de Bruno y se acerca el jamón → la plaza 1
+  (la hoja de Teodoro, igual; Celestino tacha en su libreta) → Yoli → la abuela, la cadena, la tarjeta y los créditos SIN
+  CAMBIOS. La pantalla de comentarios del móvil dice ahora «0:58» (antes «6:12»). Los ayudantes que dibujaban el fardo, la
+  caja de Íñigo, el cruasán y el periódico de Maripaz se han mudado del Vestíbulo a `meson.art.js`; el Vestíbulo ya no
+  tiene `fardo_periodicos` ni `epilogo`, y nadie pone ya `amanecer` ni `tachado` (los estados se quedan en su arte).
+- **Partidas guardadas** (`migrarPartida`): una partida del epílogo viejo (Vestíbulo, Lector Medio en el suelo) pasa a la
+  sala `meson`; el Vestíbulo vuelve a 'noche' y el cuadro a 'normal'; fuera `vestibulo.fardo_periodicos`. Al cargar una
+  partida en el mesón (también la del autoguardado al entrar), `meson.js onEnter` (con `api.restoring` y
+  `lector_derribado`) lanza otra vez el epílogo entero, sin bloquear la carga; el epílogo empieza devolviendo todo a su
+  estado inicial (variantes, lo que se lleva en la mano, atrezzo). Una vista previa de herramienta (enterRoom con restore
+  en una partida sin clímax) no lo lanza. Flag retirado: `cpd_taper_pedido`.
+- **Auditoría** (`tools/audit-guion3.mjs`): `PENDIENTE_NAVIDAD` vacía; (b) separa lo que no está en el guion en «sin
+  justificar» (debe ser 0) y «justificados» (`SOBRA_JUSTIFICADA`: rótulos del arte, nombres de objetos, interfaz, motor,
+  cada uno con su motivo). Una línea HABLADA que no esté en la copia limpia no se justifica: se quita (así salió
+  «¿Me traes un táper, ya que vas?» de Brais, del [P6] viejo). `test-guion3-t4` vigila (a), (a'), (b) y (c) a cero.
+- **Arreglos de dudas de la tanda 3**: el gorro del Lector Medio sale rodando hasta los pies de Íñigo (0,8 s, `actors.js`,
+  `GORRO_FIN`); los puntos para hablar con Yoli (x 284 → 274) y Leoncio (y 126 → 138, más cerca de la cámara; la regla de los 24 px de lado sigue) de `art/pecera.art.js`, para que Bruno no
+  tape los roscones. Los abrigos de Begoña y Fermín siguen en bufanda (la nota [N1] dice «abrigo entero solo en Bruno,
+  Yoli, Celestino y Gervasio»; «con abrigo» en otras notas es la versión barata).
+- **Pruebas con el ratón, por estado**: el menú de opciones ignora los clics de sus primeros 250 ms de RELOJ DEL JUEGO
+  (`core.js`, guarda del doble toque) y, con la máquina cargada, ese reloj avanza como mucho 50 ms por fotograma: un
+  `sleep(250)` de pared no basta. `clicOpcion` de `test-nav-t1/2/3` espera a `realTime - choice.t0 ≥ 320` y, tras el clic,
+  a que el menú lo haya recogido (`game.choice` distinto); reintenta si no. Copiad ese patrón en pruebas nuevas.

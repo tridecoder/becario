@@ -398,7 +398,7 @@ export default buildRoom({
         },
         // ENMIENDA E3 §4.4.1 · M1 «La lectora del inventario»: lee la pieza de hoy (nunca a Bruno) y la tasa en huecos
         'dar:pieza_opa': async (api) => {
-          if (api.flag('pieza_recortada')) { await sayM(api, 'Te han quitado la conclusión. Era mi hueco de cierre. Lo daba por vendido.'); return; }
+          if (api.flag('pieza_recortada')) { await sayM(api, 'Has quitado la conclusión. Era mi hueco de cierre.'); return; }   // [N15] [N17]
           if (!api.once('ecosistema_maripaz_lee')) { await sayM(api, '¿Toda esta noticia sin un anuncio en medio? Se ve demasiado.'); return; }
           await api.cutscene(async (api) => {
             api.faceActor(MARIPAZ, 'bruno'); await api.anim(MARIPAZ, 'reach', 400); api.sfx('paper');   // la coge
@@ -426,7 +426,7 @@ export default buildRoom({
   // [P12] Acto II: por la puerta de Eventos, Pilar recibe el rider del ponente por el walkie (rota)
   { id: 'pilar_rider', if: ['acto_2_iniciado', '!acto_3_iniciado'], orden: 'rotar',
     voces: { P: { from: 'ecosistema_a_eventos', color: '#A8F07A', prefijo: 'PILAR: ' } },
-    discusiones: [[['P', '¿De pie? ...Recibido. Ciento once sillas de pie. Cambio.']], [['P', 'Cero papel. Recibido. Me lo aprendo. Cambio.']]] }],
+    discusiones: [[['P', '¿De pie? ...Recibido. Ciento once sillas de pie. Cambio.']], [['P', 'Cero papel. ¿Los vasos también? ...Recibido. Se brinda de memoria.']]] }],
 
   async onEnter(api) {
     // el roll-up enrollado no dura: al volver a la planta, Maripaz ya lo ha desplegado (también al cargar)

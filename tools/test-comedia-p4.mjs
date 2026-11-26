@@ -199,7 +199,7 @@ try {
   ok(await logHas('«Agobio, con Tilas Calmín».') === 1, 'saludo (1.ª vez)');
   // [guion3 t4] [P15] seis como mucho: «¿Me vende algo…?» → el gong; «La web va muy lenta.» → la abuela
   ok(JSON.stringify(await opts()) === JSON.stringify(['¿Qué vende Comercial?', '¿Me vende algo a mí?', 'La web va muy lenta.',
-    '¿Usted se lee el periódico?', 'Me voy.']), 'árbol M0 (§4.4; E3 B19; [P15])');
+    '¿Usted se lee el periódico?', '¿Me patrocina la cena de Navidad?', 'Me voy.']), 'árbol M0 (§4.4; E3 B19; [P15]; [N4] el patrocinio de la cena, a seis)');
   // ENMIENDA E3 §4.3 B19: lee el periódico (nunca a Bruno) y el remate vuelve al eje
   await shot('e3-periodico-menu');
   if (args.shots) await shotDuring('e3-periodico', () => choose('¿Usted se lee el periódico?'), 'Para vender un hueco hay que leer lo de al lado.', 500);
@@ -436,9 +436,9 @@ try {
   else await verb('dar', 'maripaz_remitido', 'pieza_opa');
   ok(await logHas('¿Toda esta noticia sin un anuncio en medio? Se ve demasiado.') === 1 && await logHas(M1A) === 1, 'M1, 2.ª vez: vuelve a vender (eje)');
   await setFlags({ pieza_recortada: true });
-  if (args.shots) await shotDuring('e3-m1-recortada', () => verb('dar', 'maripaz_remitido', 'pieza_opa'), 'Te han quitado la conclusión.', 500);
+  if (args.shots) await shotDuring('e3-m1-recortada', () => verb('dar', 'maripaz_remitido', 'pieza_opa'), 'Has quitado la conclusión.', 500);
   else await verb('dar', 'maripaz_remitido', 'pieza_opa');
-  ok(await logWho('Te han quitado la conclusión. Era mi hueco de cierre. Lo daba por vendido.') === 'maripaz_remitido', 'M1, recortada: «Lo daba por vendido.»');
+  ok(await logWho('Has quitado la conclusión. Era mi hueco de cierre.') === 'maripaz_remitido' && !(await logHas('Lo daba por vendido.')), '[N15] [N17] M1, cortada: «Has quitado la conclusión. Era mi hueco de cierre.» (la corta Bruno)');
   ok(await G(() => !__game.log.some(l => /te leo|leyéndote|seis años/i.test(String(l.text)) && l.who === 'maripaz_remitido')), 'Maripaz no lee a Bruno');
   await setFlags({ pieza_recortada: false });
   await G(() => __game.takeItem ? __game.takeItem('pieza_opa') : null);
@@ -454,6 +454,7 @@ try {
   for (const t of ['¿Qué ha pedido el ponente?', '¿Y sin papel, cómo acreditas?', '¿Sabes que el plan es apagar la rotativa?', '¿Estás bien, Pilar?',
     '¿Cuántos eventos habéis empezado este año?', '¿Por qué no baja la cuenta atrás?']) await choose(t);
   await choose('¿Hay catering?');
+  await choose('¿Me organizas la cena de Navidad?');                 // [N4] Navidad t2: al final de «Los cinco minutos»
   await choose('¿Para qué es el photocall?');
   const o = await opts();
   ok(!o.includes('¿Para qué es el photocall?') && !o.includes('¿Hay catering?'), 'photocall y catering, `once`');
@@ -461,7 +462,7 @@ try {
   if (args.shots) await shotDuring('eventos-negativa', async () => { await choose('¿Me prestas el álbum?'); }, 'Quien no se sienta no asiste.', 400);
   else await choose('¿Me prestas el álbum?');
   await G(() => __game.waitIdle());
-  ok(await logWho('Hoy no. El ponente lo quiere en la trituradora. A las 21:04.') === 'pilar_escaleta' && await logHas('Quien no se sienta no asiste. Y lo que no asiste, se tritura.') === 1,
+  ok(await logWho('Hoy no. El ponente lo quiere en la trituradora. A las 21:00.') === 'pilar_escaleta' && await logHas('Quien no se sienta no asiste. Y lo que no asiste, se tritura.') === 1,
     '[P12] «¿Me prestas el álbum?»: la negativa (la trituradora, «quien no se sienta no asiste»)');
   ok(await logHas('Publicando:') === 0 && await logHas('¡Ese móvil!') === 0, '[P12] fuera el móvil de Borja en Eventos');
   ok((await flag('pilar_nego_album')) === true && !(await state()).inventory.includes('album_eventos'), '[P12] sin álbum (se salva con la silla 112)');

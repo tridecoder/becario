@@ -235,9 +235,9 @@ try {
   await G(() => { __game.doVerb('tirar', 'regleta_r3'); }); await page.waitForTimeout(300);
   await opcion('R-3'); await idle();
   await expectFlags({ cms_vivo: true, cpd_cms_sumado: true }, 'regleta');
-  must((await flag('paco_tickets')) === t0 + 318, `regleta: el contador no salta +318 (${await flag('paco_tickets')})`);
+  must((await flag('paco_tickets')) === t0 + 319, `regleta: el contador no salta +319 ([N3]: +318 y el de la Navidad) (${await flag('paco_tickets')})`);
   must((await objState('regleta_r3')) === 'apagada', 'regleta: estado apagada');
-  await expectLog(['CORO: ¡Ha sido Diseño!', 'He sido yo. Pero gracias.', 'Trescientos dieciocho tickets nuevos.',
+  await expectLog(['CORO: ¡Ha sido Diseño!', 'He sido yo. Pero gracias.', 'Trescientos dieciocho dicen «el CMS ya va». Uno, «se ha apagado la Navidad».',
     'Tengo un hueco. Uno. ¿Qué querías?', 'El fax de Teodoro.', '0.441. De 1999. Estado: lo respetamos.',
     'Toma el manual. Página 9: la respuesta automática. Mi mejor empleada.'], 'regleta §4.2 + E2 paso 20 + E5 §3.3 + [P11] el manual');
   await expectFlags({ paco_dio_manual: true }, '[P11] el manual, en la R-3');
@@ -245,7 +245,7 @@ try {
   await expectNoLog(['Manda el más antiguo.', 'Se ha arreglado el CMS. Nadie sabe cómo.', 'Ya me han abierto un ticket para saberlo.',
     'Ya me han abierto otro ticket para saber por qué.', '¡ESTAMOS CIEGOS!', 'No sé qué apaga esto'], 'E2 §7.2 / paso 20 + E5 D10-D12');
   await goto('vestibulo', 'cpd'); await goto('cpd', 'vestibulo');
-  must((await flag('paco_tickets')) === t0 + 318 + 1, 'regleta: el +318 se suma dos veces');
+  must((await flag('paco_tickets')) === t0 + 319 + 1, 'regleta: el +319 se suma dos veces');
   await clearLog();
   await hablar('paco_ticket');
   must(!(await logHas('Se ha arreglado el CMS')), 'Eutimio repite «Se ha arreglado el CMS» tras la escena');
@@ -256,10 +256,11 @@ try {
   await opcion('¿Se ha caído el wifi?');
   await opcion('Me voy.');
   await expectFlags({ paco_dio_manual: true, rep_12: true }, 'Eutimio');
-  await expectLog(['Ahora se ve perfectamente que no hay carretera.', 'Le contesta mi respuesta automática.',
+  await expectLog(['Le contesté: «Antes de fiestas es después de Reyes».',   // [N13] R12 nueva
+    'Le contesta mi respuesta automática.',
     'Has dejado de merecerlo.'], 'Eutimio');
   await expectNoLog(['Menú 9.', 'Estado: atendiendo'], 'E2 paso 21');
-  ok('Paso 20: Tirar regleta_r3 → cms_vivo, rejilla (Yoli, coro), +318, Eutimio se gira y da el manual ([P11]); R12 nueva');
+  ok('Paso 20: Tirar regleta_r3 → cms_vivo, rejilla (Yoli, coro), +319 ([N3]), Eutimio se gira y da el manual ([P11]); R12 nueva');
 
   // ------------------------------------------------------------ rejilla (§4.7)
   await setFlag('acto_2_iniciado'); await setFlag('reunion_terminada');
@@ -382,15 +383,17 @@ try {
   st = await state();
   must(st.mode === 'title' && st.finished, `final: no llega al título (modo ${st.mode})`);
   must(st.finished.flags.juego_terminado === true, 'final: sin juego_terminado');
-  must(st.finished.room === 'vestibulo', `final: acaba en ${st.finished.room} (debe acabar en el vestíbulo, sin poscréditos)`);
-  must(st.finished.objects['vestibulo.cuadro_plazas'] && st.finished.objects['vestibulo.cuadro_plazas'].state === 'tachado', 'final: el cuadro no queda tachado');
-  const orden = ['Sábado, 6:00.', '¡Y sale el consultor por la banda!', '¡Te dejaste la taza!',
-    'Fui un perfil junior con mucho recorrido.', 'Saliste por esa puerta con un táper.', '...Me la quedo.', 'Me fui. Y volví facturando.',
-    'Suerte, Bruno.', '¡Todavía manchan!', 'Bien escrito. Bruno. Pellejo. Con jota y dos eles.', '¡Eso es opa, árbitro!', 'No. Soy Bruno Pellejo.',
-    'Ya te ve hasta el torno.', 'Página 7. Tu noticia, entera. Ni un anuncio. Me ha dolido, cariño.',
+  // [N14] Navidad, tanda 4: el epílogo es en el mesón (sábado, 0:50): los periódicos llegan antes que Íñigo, la taza es la
+  // foto de 1998 y el cuadro de llaves, la libreta de Celestino (el cuadro del Vestíbulo ya no se tacha)
+  must(st.finished.room === 'meson', `final: acaba en ${st.finished.room} (debe acabar en el mesón, sin poscréditos)`);
+  must(!(st.finished.objects['vestibulo.cuadro_plazas'] && st.finished.objects['vestibulo.cuadro_plazas'].state === 'tachado'), 'final: el cuadro del Vestíbulo queda tachado ([N14]: tacha en su libreta)');
+  const orden = ['Sábado, 0:50.', 'Este año no ha salido el haba.', '¡Todavía manchan!', 'Bien escrito. Bruno. Pellejo. Con jota y dos eles.', '¡Eso es opa, árbitro!', 'No. Soy Bruno Pellejo.',
+    'Ya te ve hasta el torno.', '¡Y entra el consultor por la banda!', '¡Sales en la foto!',
+    'Fui un perfil junior con mucho recorrido.', 'Saliste por la puerta de la calle con un táper.', '...Me la quedo.', 'Me fui. Y volví facturando.',
+    'Suerte, Bruno.', 'Página 7. Tu noticia, entera. Ni un anuncio. Me ha dolido, cariño.',
     'Aunque mira: entre línea y línea todavía cabía un banner.', 'Es papel. No se le puede hacer clic.', 'Eso te lo arreglo con un pop-up. De cartulina.',
     'Pellejo. Lo he revisado en el periódico. Con jota y dos eles.', 'Gracias, don Evaristo.', '...Felicidades. Es la primera vez que lo digo sin adjunto.',
-    'Buenos días. ¿Me he perdido algo?', 'Del desayuno más largo', 'Con el Lector Medio.',
+    'Y si alguien pregunta, a las 21:30 estaban todas.', 'Buenos días. ¿Me he perdido algo?', 'Del desayuno más largo', 'Con el Lector Medio.',
     'De la Redacción de papel. Para ti.', 'QUE NADIE ME DESEE NADA.', 'Ni bici.',
     'La portada dura nueve.', 'Una. Pero se lo lee TODO. La he puesto de objetivo de empresa.', 'gracias por sacarme',
     '¿Has comido?', 'Te pongo un corazoncito.', 'Y te pongo «abrígate». Que nunca contestas.', 'Bruno Pellejo ha respondido: «Abrígate tú.»',
@@ -407,7 +410,8 @@ try {
   must((await G(() => __game.log.filter(l => l.who === 'celestino' && l.text === '¿Tú eres el nuevo?').length)) === 1, 'final: «¿Tú eres el nuevo?» ×1 en el epílogo (E2 fase B (10))');
   must(!(await G(() => __game.log.some(l => l.who === 'gervasio_acta'))), 'E2 fase B (5): Gervasio habla en el epílogo');
   must((await logWho('Me ha dolido, cariño.')) === 'maripaz_remitido', 'E2 §4.5: la línea del periódico no es de Maripaz');
-  ok('Final §9 + E2 (con todo): Íñigo abre, Maripaz y su banner, Evaristo en tres, Ramírez, Yoli, abuela → «Abrígate tú.» → tarjeta → créditos');
+  await expectNoLog(['Sábado, 6:00.', '¡Te dejaste la taza!', 'Saliste por esa puerta con un táper.', 'Furgoneta del polígono', '¡Y sale el consultor'], '[N14] el epílogo viejo del Vestíbulo');
+  ok('Final §9 + E2 + [N14] (con todo): el mesón, el haba, los periódicos, Íñigo y la foto, Maripaz y su banner, Evaristo en tres, Pilar, Ramírez, Yoli, abuela → «Abrígate tú.» → tarjeta → créditos');
 
   // versión mínima
   await G(() => __game.newGame()); await idle();
@@ -426,7 +430,7 @@ try {
     await clearLog();
     await G(() => __game.skipText(false));
     G(() => { __game.game.runScript(api => api.scene('final'), { label: 'final (test)' }); });
-    const marcas = [['¡Te dejaste la taza!', 'final-taza'], ['Plano detalle: PÁGINA 7', 'final-pagina7', 900], ['Ya te ve hasta el torno.', 'final-bienvenido'],
+    const marcas = [['Plano detalle: PÁGINA 7', 'final-pagina7', 900], ['Ya te ve hasta el torno.', 'final-bienvenido'], ['¡Sales en la foto!', 'final-taza'],
       ['Me ha dolido, cariño.', 'final-maripaz'], ['No se le puede hacer clic.', 'final-maripaz-banner', 200], ['De cartulina.', 'final-maripaz-popup'],
       ['sin adjunto', 'final-evaristo'], ['¿Me he perdido algo?', 'final-ramirez'], ['Ni bici.', 'final-plaza'], ['objetivo de empresa', 'final-yoli'],
       ['Que nunca contestas.', 'final-abuela'], ['ha respondido: «Abrígate tú.»', 'final-abrigate-tu'], ['¡Me ha contestado el periódico!', 'final-periodico']];

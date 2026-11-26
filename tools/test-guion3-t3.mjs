@@ -174,7 +174,7 @@ try {
     const mov = await import('../content/lib/movil.js');
     const o = (id) => P.OBJETIVOS.find(x => x.id === id);
     ok(o('album').niveles[2][0] === 'Sube a ver a la de las fiestas, hijo, y escúchala. Algo le falta.'
-      && o('album').niveles[2][1] === 'Eventos: ver a Pilar antes de las 21:04. El álbum está en su trituradora.', 'objetivo «El álbum»: el nivel 3 manda a subir a Eventos (no a pedir el álbum)');
+      && o('album').niveles[2][1] === 'Eventos: ver a Pilar antes de las nueve. El álbum está en su trituradora.', 'objetivo «El álbum»: el nivel 3 manda a subir a Eventos (no a pedir el álbum)');
     const sp = o('silla_pilar');
     ok(!!sp && sp.niveles[2][1] === 'Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.'
       && sp.sub[1].niveles[2][1] === 'Eventos: a Pilar, «Creo que sé dónde está tu 112». En el armario 27.', 'objetivo «La silla de Pilar»: a la silla y, con la silla vista, a Pilar');
@@ -199,8 +199,8 @@ try {
   step('Acto I · la presentación siembra el brindis; Eventos con ponente confirmado; falta la 112');
   await nueva();
   await jugar(pasos(1, 15));
-  ok(await ordenLog('A las nueve, la Reunión de Dirección aprueba el Plan Cero Papel.', 'Y a las nueve y cinco, brindis en Eventos. Con croquetas.', '¿Sin papel? Pero si mañana firmo yo en papel.'),
-    'presentación: «Y a las nueve y cinco, brindis en Eventos. Con croquetas.» (entre el plan y «¿Sin papel?»)');
+  ok(await ordenLog('A las nueve, la Reunión de Dirección aprueba el Plan Cero Papel.', 'Y a las nueve y media, brindis en Eventos. Antes de fiestas. Con croquetas.', '¿Sin papel? Pero si mañana firmo yo en papel.'),
+    'presentación: «Y a las nueve y media, brindis en Eventos. Antes de fiestas. Con croquetas.» ([N5] [N4]; entre el plan y «¿Sin papel?»)');
   await guardar('t3_a1');
   await R.run(['ir', 'eventos']); await idle();
   ok((await verObj('trituradora')) === false && (await verObj('pulsador_rojo')) === false && (await verObj('album_eventos_hotspot')) === true, 'Acto I: sin trituradora ni pulsador; el álbum, en la mesa');
@@ -215,7 +215,7 @@ try {
   ok(op.includes('¿Qué evento hay hoy?') && op.includes('¿Cuántos eventos habéis empezado este año?') && !op.includes('¿Qué ha pedido el ponente?') && !op.includes('¿Me prestas el álbum?') && !op.some(x => x.includes('112')),
     'Pilar (Acto I): «¿Qué evento hay hoy?» y «¿Cuántos eventos…?»; sin el ponente ni el álbum');
   await clicOpcion('¿Qué evento hay hoy?');
-  ok(await logHas('Presentación del Plan Cero Papel. A las 21:05. Ponente: confirmado.') && await logHas('Confirmado. Le he llamado tres veces para oírselo.'), '«¿Qué evento hay hoy?»: ponente confirmado');
+  ok(await logHas('Presentación del Plan Cero Papel. A las 21:30. Ponente: confirmado.') && await logHas('Confirmado. Le he llamado tres veces para oírselo.'), '«¿Qué evento hay hoy?»: ponente confirmado');
   await clicOpcion('¿Cuántos eventos habéis empezado este año?');
   ok(await ordenLog('Ninguno. Pero siempre estamos a cinco minutos de empezar.', 'Así nunca llegamos tarde. Ni a lo que no hay.', 'Hoy empiezo uno.'), '«¿Cuántos eventos…?»: su mejor línea, literal, y «Hoy empiezo uno.»');
   await clicOpcion('¿Cuántas sillas hay?');
@@ -289,7 +289,7 @@ try {
   {
     const eco = (await import('../content/rooms/ecosistema.js')).default;
     const amb = [].concat(eco.ambient || (eco.def && eco.def.ambient) || []).find(a => a.id === 'pilar_rider');
-    ok(!!amb && JSON.stringify(amb.discusiones).includes('¿De pie? ...Recibido. Ciento once sillas de pie. Cambio.') && JSON.stringify(amb.discusiones).includes('Cero papel. Recibido. Me lo aprendo. Cambio.'),
+    ok(!!amb && JSON.stringify(amb.discusiones).includes('¿De pie? ...Recibido. Ciento once sillas de pie. Cambio.') && JSON.stringify(amb.discusiones).includes('Cero papel. ¿Los vasos también? ...Recibido. Se brinda de memoria.'),
       'Marketing (Acto II): el ambiente de la puerta de Eventos, Pilar recibiendo el rider');
   }
 
@@ -305,12 +305,12 @@ try {
   const vEnt = await capturaEn(() => { __game.doVerb('usar', 'ecosistema_a_eventos'); }, '...ciento diez, ciento once. La 112, sin aparecer.', 'eventos-acto3-entrada', 60000, 600);
   await conDismisser();
   if ((await G(() => __game.state().room)) !== 'eventos') { await R.run(['ir', 'eventos']); await idle(); }
-  ok(vEnt && await ordenLog('...ciento diez, ciento once. La 112, sin aparecer.', 'Ponente, aquí Eventos. Sala lista. Trituradora lista. Cambio.', 'Siguiente.', '21:04, trituradora. 21:05, brindis. Lo tengo todo.')
-    && await flag('eventos_acto3_entrada') === true, 'primera entrada del Acto III: «La 112, sin aparecer», el walkie («Siguiente.») y «21:04, trituradora. 21:05, brindis.»');
+  ok(vEnt && await ordenLog('...ciento diez, ciento once. La 112, sin aparecer.', 'Ponente, aquí Eventos. Sala lista. Trituradora lista. Cambio.', 'Siguiente.', '21:00, trituradora. 21:30, brindis. Lo tengo todo.')
+    && await flag('eventos_acto3_entrada') === true, 'primera entrada del Acto III: «La 112, sin aparecer», el walkie («Siguiente.») y «21:00, trituradora. 21:30, brindis.» ([N5])');
   ok((await verObj('album_trituradora')) === true && (await verObj('album_eventos_hotspot')) === false, 'el álbum, en la boca de la trituradora');
   await clearLog();
   await raton('coger', 'album_trituradora');
-  ok(await logHas('¡Quieto! Ese álbum tiene hora: 21:04.') && !(await tiene('album_eventos')), '(a) Coger el álbum de la trituradora: «¡Quieto! Ese álbum tiene hora: 21:04.»');
+  ok(await logHas('¡Quieto! Ese álbum tiene hora: 21:00.') && !(await tiene('album_eventos')), '(a) Coger el álbum de la trituradora: «¡Quieto! Ese álbum tiene hora: 21:00.»');
   await raton('mirar', 'trituradora');
   ok(await logHas('La trituradora, zumbando. Encima, el álbum de Eventos.'), 'Mirar la trituradora (Acto III)');
   for (let k = 0; k < 3; k++) await verb('mirar', 'mesa_acreditaciones');
@@ -332,15 +332,15 @@ try {
   await G(() => { __game.doVerb('tirar', 'papel_continuo'); });
   if (await until(() => !!__game.state().detalle, null, 60000)) { await sleep(900); await shot('brais-primer-plano'); }
   await rapido(true); await idle(); await conDismisser();
-  const nRev = (await logIdx('Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:04».')) - (await logIdx('BECARIO DETECTADO')) + 1;
-  ok(await flag('ruben_encontrado') === true && nRev > 0 && nRev <= 21, `revelación: Brais cuenta lo de la trituradora («…trituradora, 21:04».), ${nRev} líneas de la escena (≤ 21)`);
+  const nRev = (await logIdx('Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».')) - (await logIdx('BECARIO DETECTADO')) + 1;
+  ok(await flag('ruben_encontrado') === true && nRev > 0 && nRev <= 21, `revelación: Brais cuenta lo de la trituradora («…trituradora, 21:00».), ${nRev} líneas de la escena (≤ 21)`);
   ok((await logIdx('Esta tarde Íñigo ha impreso aquí')) > (await logIdx('Solo salgo de fondo, en las de Eventos.')), '…justo después de «Solo salgo de fondo, en las de Eventos.»');
   await guardar('t3_brais_pre');
   a = await abuela('cpd');
   ok(a.obj === 'silla_pilar' && a.abuela.includes('La que cuenta las sillas sabe siempre quién falta, hijo.'), `(b) con la 112 ya oída en Eventos, la abuela pasa a la silla de Pilar (${a.obj}, nivel ${a.nivel})`);
   a = await abuela('cpd'); a = await abuela('cpd');
   ok(a.abuela.includes('Mira bien en qué se sienta el chico del armario, hijo.') && a.bruno.includes('Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.'), '(b) nivel 3: la silla del armario (o preguntarle a Brais)');
-  ok(await meta('cpd') === 'El álbum va a la trituradora a las 21:04. Y a Pilar le falta una silla.', 'Mirar a Bruno: «El álbum va a la trituradora a las 21:04. Y a Pilar le falta una silla.»');
+  ok(await meta('cpd') === 'El álbum va a la trituradora a las 21:00. Y a Pilar le falta una silla.', 'Mirar a Bruno: «El álbum va a la trituradora a las 21:00. Y a Pilar le falta una silla.»');
   ok((await verObj('silla_armario')) === true, 'la silla plegable del armario, a la vista');
   await verA('silla_armario'); await sleep(250); await shot('armario-silla'); await seguir();
   // (c) la otra vía: preguntárselo a Brais
@@ -392,7 +392,7 @@ try {
   ok(await tiene('album_eventos') && await flag('eventos_album_dado') === true && (await verObj('album_trituradora')) === false, 'Bruno recibe el álbum (la trituradora, apagada)');
   await clearLog();
   op = await hablarPilar();
-  ok(await ordenLog('Bruno, eso merece algo. Toma: una croqueta antes de las 21:05.', 'Está fría.', 'Es una crisis de reputación. Pero es nuestra.') && op.includes('Gracias por la croqueta.')
+  ok(await ordenLog('Bruno, eso merece algo. Toma: una croqueta antes de las 21:30.', 'Está fría.', 'Es una crisis de reputación. Pero es nuestra.') && op.includes('Gracias por la croqueta.')
     && !op.includes('Creo que sé dónde está tu 112.') && !op.includes('¿Me prestas el álbum?') && !op.includes('¿Estás bien, Pilar?'), 'al volver a hablarle: la croqueta, entera; «Gracias por la croqueta.»');
   await clicOpcion('Gracias por la croqueta.');
   await clicOpcion('¿Cuántas sillas hay?');
@@ -432,11 +432,11 @@ try {
   op = await hablarPilar();
   ok(op.includes('¿Me prestas el álbum?') && !op.includes('Creo que sé dónde está tu 112.'), '(a) sin la silla: no sale «Creo que sé…»; sí «¿Me prestas el álbum?»');
   await clicOpcion('¿Me prestas el álbum?');
-  ok(await ordenLog('Hoy no. El ponente lo quiere en la trituradora. A las 21:04.', 'En ese álbum sale Brais. Es la única prueba de que existe.', 'Son los descartes. Foto con comida no se publica.',
+  ok(await ordenLog('Hoy no. El ponente lo quiere en la trituradora. A las 21:00.', 'En ese álbum sale Brais. Es la única prueba de que existe.', 'Son los descartes. Foto con comida no se publica.',
     '¿El extra? Nunca se sentó. Siempre de pie, al fondo, yendo al baño.', 'Quien no se sienta no asiste. Y lo que no asiste, se tritura.') && await flag('pilar_nego_album') === true && !(await tiene('album_eventos')),
   '(a) la negativa: «Quien no se sienta no asiste. Y lo que no asiste, se tritura.»');
   await clicOpcion('¿Me prestas el álbum?');
-  ok(await logHas('21:04, Bruno. Lo pone el rider. Subrayado.'), 'la segunda vez: «21:04, Bruno. Lo pone el rider. Subrayado.»');
+  ok(await logHas('21:00, Bruno. Lo pone el rider. Subrayado.'), 'la segunda vez: «21:00, Bruno. Lo pone el rider. Subrayado.»');
   await salir();
   ok(await meta('eventos') === 'Pilar no suelta el álbum: quien no se sienta no asiste. Y le falta una silla.', '(b) Mirar a Bruno tras la negativa');
   a = await abuela('eventos'); a = await abuela('eventos'); a = await abuela('eventos');

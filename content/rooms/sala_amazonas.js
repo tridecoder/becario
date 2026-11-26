@@ -676,6 +676,8 @@ export default buildRoom({
             { id: 'reservada', text: '¿Quién tiene reservada la sala?', once: true,
               reply: 'Ramírez. Los viernes a las 20:59.',
               lines: [['player', '¿Y dónde está Ramírez?'], [GERV, 'Desayunando. La reserva se respeta: puede volver en cualquier momento.']] },
+            // [N4] en el hueco de la reserva: la excusa de Gervasio (va a la copa)
+            { id: 'cena', text: '¿Viene a la cena de Navidad?', once: true, tras: 'reservada', reply: 'Se irá. A la copa.' },
             { id: 'adios', text: 'Me voy.', exit: true, reply: 'Se toma nota. No la tomo yo, pero se toma.' },
           ],
         },

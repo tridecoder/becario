@@ -7,13 +7,15 @@
 // solo cada ≥ 2 entradas, cotilleo L2); fase B (1) fuera el rumor A (la planta ya no arranca nada: flag local
 // `vestibulo_planta_oyo`), (8) fuera la retransmisión del torno (L4); §7.6 «plaza de garaje» once; §8 y §3.3 (plazas).
 // Escenas que registra esta sala (globales): `intro` (§7.1, la lanza game.onStart) y, desde ../escenas/final.js,
-// `final` (§9: epílogo, fe de erratas y créditos; la lanza el clímax de P4) con su alias `epilogo`.
+// `final` (§9: epílogo, fe de erratas y créditos; la lanza el clímax de P4) con su alias `epilogo`. [N14] El epílogo ya no
+// pasa aquí: es en el mesón (sala `meson`), a las 0:50.
 // El arte y la geometría están en ./art/vestibulo.art.js: aquí no hay ni una coordenada propia.
-// Estados que el arte puede dibujar (sprites por estado): `cuadro_plazas`: 'normal' | 'tachado' (epílogo, 8bis.2);
-// `puerta_calle`: 'noche' | 'amanecer' (epílogo: final.js lo pone al empezar la escena; cambia cielo, luz del suelo y lluvia).
+// Estados que el arte puede dibujar (sprites por estado): `cuadro_plazas`: 'normal' | 'tachado'; `puerta_calle`: 'noche' |
+// 'amanecer' (cielo, luz del suelo y lluvia). [N14] Desde que el epílogo es en el mesón nadie pone 'tachado' ni 'amanecer'
+// (Celestino tacha en su libreta); `migrarPartida` los devuelve a 'normal' y 'noche' en las partidas viejas.
 // Flags que el arte puede leer: torno_abierto (alas recogidas + LED verde + franja de luz; la lógica lo pone ANTES de la
 // línea que lo comenta), foto_en_organigrama (foto en VACANTE), planta_empujada_n ≥ 1 (micrófono a la vista).
-// Objetos decorativos del arte (hotspot: false): torno_luces, fardo_periodicos (oculto hasta 7.5). Paragüero y cartel: solo Mirar.
+// Objetos decorativos del arte (hotspot: false): torno_luces. Paragüero y cartel: solo Mirar.
 // La sala es `dynamic` para que el fondo se repinte cuando cambian.
 import { buildRoom } from '../lib/room.js';
 import art from './art/vestibulo.art.js';
@@ -33,14 +35,13 @@ const IBEX = {
   1: ['¡Ibersideral entra por la banda! ¡Sube un 0,2! ¡Qué técnica!',
     '¡Las eléctricas tocan, tocan, tocan... y nada! ¡Plano!',
     '¡Banco Robledal se duerme en el área! ¡Así no, hombre, así no!'],
-  // [P11] la de Hidrovoltia sale aparte, la primera vez del Acto II (siembra la opa: `HIDROVOLTIA`); las demás rotan
+  // [N12] [N17] fuera la de Hidrovoltia: la opa la siembra ahora la pila de regalos de Ramírez; las del Acto II rotan todas
   2: ['¡Penalti a las eléctricas! ¡Eso no era! ¡Árbitro, que mire el supervisor!',
     'Cierre plano. Empate a cero. Y el árbitro sin añadir descuento.',
     '¡Me han puesto un narrador automático! ¡Narra sin bufanda! ¡Fuera de juego!'],
   3: ['¡Prórroga! ¡El mercado americano mete presión! ¡Aguanta, Ibex, aguanta!',
     '¡El Robledal pide la hora! ¡No quiere que acabe el partido!'],
 };
-const HIDROVOLTIA = '¡Hidrovoltia calienta en la banda! ¡Algo trama el míster!';
 const ibexLine = (api, n) => { const l = IBEX[acto(api)]; return l[(Math.max(1, n) - 1) % l.length]; };
 
 // adenda 8bis.1: el cuadro de llaves rota 1…5 (la 5, solo en el Acto III) y después entre la 2 y la última
@@ -65,7 +66,8 @@ async function intro(api) {
     await api.fadeOut(0);
     api.music(null, 0);
     await api.narrate(['Viernes, 18:30. Cierre de la edición del sábado: 21:00.',     // E2 §7.4 paso 1: una línea menos
-      'Bruno Pellejo. Seis años de becario. 4.112 piezas en la web.', 'Cero en papel.']);
+      'Bruno Pellejo. Seis años de becario. 4.112 piezas en la web.', 'Cero en papel.',
+      'Organiza la cena de Navidad. Cero confirmados.']);                     // [N17] la cena, presentada en la intro
     api.music('m_vestibulo', 1.5);
     api.face('right');
     await api.fadeIn(900);
@@ -207,6 +209,11 @@ const celestinoDialog = {
             await api.say('¿Y una plaza de bici?');
             await api.sayAs(C, '¿Tú eres el nuevo?');
           } },
+        // [N12] [N4] en el hueco de «¿Y usted no se aburre aquí?» → la plaza de garaje: los regalos → la cena
+        { id: 'regalos', text: '¿Tantos regalos para Ramírez?', once: true, if: 'torno_abierto', tras: 'plaza',
+          reply: 'Para la plantilla, un código. Para Ramírez, once.' },
+        { id: 'cena', text: '¿Viene a la cena de Navidad?', once: true, tras: 'regalos',
+          reply: ['Treinta años y es la primera vez que me invitan con tarjeta.', 'Voy. Llegaré con los periódicos.'] },
         { id: 'jubilan', text: 'Si ponen el narrador automático, ¿le jubilan?', if: 'acto_2_iniciado', once: true,
           do: async (api) => {
             await api.wait(900);                                                   // deja de mascar
@@ -247,6 +254,7 @@ export default buildRoom({
     vestibulo_organigrama_visto: 'bool · 1.ª Mirar del organigrama hecha',
     vestibulo_logo_visto: 'bool · 1.ª Mirar del logo hecha (las siguientes, §8.8)',
     vestibulo_ibex_pregunta: 'int · rotación de «¿Cómo va el Ibex?» (Celestino)',
+    vestibulo_regalos_n: 'int · [N12] · Mirar la pila de regalos desde el Acto II (1.ª: el jamón)',
     vestibulo_buzon_abierto: 'bool · ya se ha leído la sugerencia del buzón',
     vestibulo_saludo_n: 'int · P1 · rotación del saludo de Celestino (plan §5.1)',
     vestibulo_entradas_n: 'int · P1 · E2 §7.4: entradas en la sala (sin cargas)',
@@ -256,7 +264,6 @@ export default buildRoom({
   },
 
   objects: [
-    // estado `amanecer` (epílogo): final.js lo pone al empezar la escena; el arte cambia cielo, luz y lluvia
     { id: 'puerta_calle', name: 'puerta de la calle', state: 'noche', states: ['noche', 'amanecer'], handlers: {
       mirar: 'La calle. Ahí fuera hay gente que lee el periódico. Dicen.',
       abrir: 'Si salgo ahora, mi abuela se entera por otro.',
@@ -378,11 +385,22 @@ export default buildRoom({
     // bancada delantera de tornos, carril fuera de servicio (decorado: tapa a quien pase detrás)
     { id: 'torno_bancada', name: 'torno', hotspot: false },
     // decorado del arte (sin hotspot): lector y franja de luz del carril de Bruno (cambian con torno_abierto), paraguas,
-    // cartel de suelo mojado y el fardo de periódicos del epílogo (oculto hasta que llega la furgoneta)
+    // y el cartel de suelo mojado
     { id: 'torno_luces', name: 'torno', hotspot: false },
     { id: 'paraguero', name: 'paragüero', poly: [[43, 90], [61, 90], [61, 102], [43, 102]], handlers: { mirar: 'Un paragüero con tres paraguas. Ninguno es mío.' } },
     { id: 'cartel_suelo', name: 'cartel de suelo mojado', handlers: { mirar: 'Un cartel de suelo mojado. El suelo está mojado.' } },
-    { id: 'fardo_periodicos', name: 'fardo de periódicos', hotspot: false, visible: false },
+    // [N1] [N12] el cartel de temporada, colgado sobre los tornos (solo Mirar; lo demás, la respuesta por defecto)
+    { id: 'cartel_fiestas', name: 'cartel «Felices fiestas»', handlers: { mirar: '«FELICES FIESTAS». El año, tachado y reescrito cuatro veces. Lo de felices, no.' } },
+    // [N12] la pila de regalos de Ramírez: la única semilla de la opa (el jamón de Hidrovoltia y el roscón del Banco
+    // Robledal, la misma semana). Nadie explica por qué le regalan a Ramírez. (El jamón se lo lleva Celestino al mesón del epílogo.)
+    { id: 'pila_regalos', name: 'pila de regalos', when: '!lector_derribado', handlers: {
+      mirar: async (api) => {
+        if (acto(api) < 2) { await api.say(['Una pila de regalos en el mostrador. Todos para «D. Ramírez, Bolsa».', 'Ramírez no viene y le llegan regalos.']); return; }
+        if (api.inc('vestibulo_regalos_n') === 1) await api.say(['Ha llegado un jamón. De Hidrovoltia. Encima, el roscón del Banco Robledal.', 'Los dos, la misma semana, para el de Bolsa.']);
+        else await api.say(['Y uno de Optimal Brains: «Para Ramírez (Lector Medio)».', 'Íñigo le hace regalos al cartón.']);
+      },
+      coger: cel('Eso es de Ramírez. Lo custodio yo. Y el jamón me custodia a mí.'),
+    } },
     { id: 'planta_plastico', name: 'ficus', handlers: {
       mirar: async (api) => {
         if (api.flag('vestibulo_planta_oyo')) await api.say('Juraría que tiene una hoja girada hacia mí. La de la oreja.');
@@ -488,8 +506,6 @@ export default buildRoom({
     if (!api.restoring) api.inc('vestibulo_entradas_n');                       // E2 §7.4 pasos 3-4 (saludos de Celestino)
     if (!api.flag('intro_vista') || enEpilogo(api) || api.restoring) return;   // intro, epílogo y cargar partida: nada aquí
     // §4.7: si hay un hito sin narrar, Celestino lo retransmite; si no, una línea del Ibex (rotan dentro de cada acto)
-    // [P11] la primera vez que Bruno entra en el Vestíbulo en el Acto II, siempre la de Hidrovoltia (antes que la rotación)
-    if (acto(api) === 2 && api.once('vestibulo_hidrovoltia')) { await api.sayAs(C, HIDROVOLTIA); return; }
     if (await narrarHito(api)) return;
     const n = api.inc('celestino_ibex_n');
     await api.sayAs(C, ibexLine(api, n));

@@ -185,7 +185,7 @@ try {
   await chooseOption('R-3');
   let s = await st();
   ok(s.flags.cms_vivo && (await ost('regleta_r3')) === 'apagada', 'R-3 → cms_vivo y la regleta apagada');
-  ok(await logHas('CORO: ¡Ha sido Diseño!') && await logHas('Trescientos dieciocho tickets nuevos') && await logHas('Tengo un hueco. Uno.'), 'R-3: el coro por la rejilla, los +318 y Eutimio que se gira');
+  ok(await logHas('CORO: ¡Ha sido Diseño!') && await logHas('Trescientos dieciocho dicen «el CMS ya va». Uno, «se ha apagado la Navidad».') && await logHas('Tengo un hueco. Uno.'), 'R-3: el coro por la rejilla, los +319 ([N3]) y Eutimio que se gira');
   // [P11] el hueco tiene consecuencia: el manual del fax (las dos líneas de la vieja opción «Ticket 0.441»)
   ok(s.inventory.includes('manual_fax') && s.flags.paco_dio_manual && await logHas('El fax de Teodoro.') && await logHas('0.441. De 1999. Estado: lo respetamos.')
     && await logHas('Toma el manual. Página 9: la respuesta automática. Mi mejor empleada.'), '[P11] R-3: Eutimio da el manual («El fax de Teodoro.» y las dos líneas de D13)');

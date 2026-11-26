@@ -292,9 +292,12 @@ export async function runDuel(game, api, idOrDef) {
         // El fax (o el correo) enseña 1,2 s lo que cabe, cortado a `max` caracteres; el rival contesta y repite el ataque.
         const cb = ch.cabe;
         api.sfx('paper');
-        const cut = (fax ? ch.text.toUpperCase() : ch.text).slice(0, cb.max) + '—';
+        // [N-FAX] por fax no hay «—»: lo que no cabe se sale del papel (`opp.larga(api, texto, max)`: la hoja de la
+        // réplica, impresa hasta el borde; content/rooms/catacumba.js)
+        const cut = fax ? [...ch.text.toUpperCase()].slice(0, cb.max).join('') : ch.text.slice(0, cb.max) + '—';
         S.body = cut; info.body = cut; info.phase = 'larga'; S.mine = cut;
-        await api.wait(LARGA_MS);
+        if (opp.larga) await opp.larga(api, ch.text, cb.max);
+        else await api.wait(LARGA_MS);
         S.body = attack; info.body = attack; info.phase = 'reply'; S.sender = 'rival'; S.mine = null;
         S.largaN = (S.largaN || 0) + 1;
         info.largaN = S.largaN;

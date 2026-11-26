@@ -6,7 +6,8 @@
 //                              del más nuevo al más viejo; se leen de uno en uno
 //   · «Llamadas perdidas»    → la eterna de la abuela y las de Evaristo hasta ahora
 //   · «Guardar el móvil»     → cierra (también Esc o un toque en la sala)
-// Leer un correo solo toca `movil_leidos` (bits de leídos): no suma contadores de la biblia ni de la adenda.
+// Leer un correo solo toca `movil_leidos` (bits de leídos): no suma contadores de la biblia ni de la adenda. ([N4] El hilo
+// de la cena, además, `movil_cena_n`: qué respuesta enseña la próxima vez.)
 // La hora de la barra de estado es la de la historia, por hitos (plan §8.4: content/pistas.js `horaMovil`, api.hora()):
 // 18:30 → 21:00; los relojes del edificio siguen parados en las 20:59.
 // Seguro: el móvil no se guarda, se retira al acabar el guion (aunque falle) y al cargar; en modo rápido, todo es instantáneo.
@@ -17,10 +18,12 @@ import { decir } from '../../engine/efectos.js';
  *  comentario). ENMIENDA E2 §7.4: ya NO son avisos; llegan solos al correo al entrar en una sala con su condición
  *  (content/game.js cuenta los llegados en `tadeo_rv_n`). E2 §7.2: RV1 y RV2 sin comentario de Bruno. */
 export const RV_TADEO = [   // plan §5.16: tres, sin siglas
-  ['inigo_presentado', 'RV: Cómo hacer que la web cargue en la mitad de tiempo (40 págs.)!!', ''],
+  // [N9] el «RV:» del Acto I es el hilo de «Felices fiestas» (cuarenta respuestas: la fuente de la R01, en el Vending)
+  ['inigo_presentado', 'RV: RE: RE: Felices fiestas!! Por si os sirve!!', 'Ha reenviado las cuarenta respuestas. Ahora son ochenta.'],
   // [P12] el «RV:» del Acto II es el rider del ponente: Tadeo lo reenvía a toda la empresa sin leerlo
   ['acto_2_iniciado', 'RV: RV: Rider del ponente: agua con gas, cero papel, sin preguntas!!', 'Lo ha reenviado a toda la empresa. Nadie ha preguntado.'],
-  // [P11] fuera el «RV x5» del Acto III (era un aviso más del armario 27; su sitio lo ocupa la L4 de Evaristo)
+  // [N9] el de las cuarenta páginas pasa al Acto III, sin cambiar de texto ([P11] fuera el «RV x5»: la L4 es el aviso)
+  ['acto_3_iniciado', 'RV: Cómo hacer que la web cargue en la mitad de tiempo (40 págs.)!!', ''],
 ];
 
 /** [coherencia] Los correos de don Evaristo: cada uno que el juego anuncia con un aviso LLEGA a la bandeja en ese
@@ -70,7 +73,7 @@ export function correoPendienteEvaristo(api) {
 
 /** [P12] El «CONFIRMADO» de Pilar: llega tras la presentación del villano, sin aviso, encima de los fijos. */
 const CONFIRMADO = { bit: 11, de: 'Eventos', who: 'pilar_escaleta', fecha: 'hoy', asunto: 'CONFIRMADO',
-  cuerpo: ['Presentación del Plan Cero Papel. 21:05. Sala Polivalente.', 'Ponente: confirmado. Croquetas: confirmadísimas.'],
+  cuerpo: ['Presentación del Plan Cero Papel. 21:30. Sala Polivalente.', 'Ponente: confirmado. Croquetas: confirmadísimas.'],
   bruno: '«Ponente: confirmado». Es la primera vez que lo leo.' };
 /** Correos fijos (siempre en la bandeja, al fondo): bit de leído, remitente, quién «habla» el texto, fecha, asunto, cuerpo. */
 const FIJOS = [
@@ -86,6 +89,19 @@ const FIJOS = [
 ];
 const COLOR_SISTEMA = '#c8d0e8';
 
+/** [N4] [N17] La cena de Navidad (la organiza Bruno: 21:30, Mesón La Bobina): dos correos que llegan al cruzar el torno,
+ *  sin aviso. El hilo de respuestas (14) enseña una en cada lectura, rotando (`movil_cena_n`); el de las automáticas
+ *  (25). 14 + 25 = 39: todos menos Bruno, dentro de los cuarenta cubiertos. El «a la copa» va por aquí, no en los
+ *  árboles. */
+const CENA_RES = [['aurora_galerada', 'Iré a la copa. «Confirmad» no lleva tilde; se la has puesto.'],
+  ['tadeo_adjunto', 'RV: Cena de Navidad!! Por si os sirve!!']];
+const CENA_HILO = { bit: 7, de: 'RE: (14)', who: null, fecha: 'hoy', asunto: 'Cena de Navidad: 21:30, Mesón La Bobina. Confirmad asistencia',
+  rota: CENA_RES, cuerpo: [] };
+const CENA_AUTO = { bit: 12, de: 'Respuestas automáticas', who: null, fecha: 'hoy', asunto: 'Respuestas automáticas a «Cena de Navidad»',
+  cuerpo: ['25 × Respuesta automática: «RE: Cena de Navidad, viernes, 21:30».'], bruno: 'Veinticinco fuera hasta el 8.' };
+/** ¿Ha leído Bruno alguno de los correos de la cena? (lo pide la excusa del Lector Medio, pajarera.js) */
+export const cenaLeida = (api) => leido(api, CENA_HILO.bit) || leido(api, CENA_AUTO.bit);
+
 const num = (api, f) => Number(api.flag(f) || 0);
 const leido = (api, bit) => ((num(api, 'movil_leidos') >> bit) & 1) === 1;
 const marcar = (api, bit) => { if (!leido(api, bit)) api.setFlag('movil_leidos', num(api, 'movil_leidos') | (1 << bit)); };
@@ -98,7 +114,7 @@ export function bandeja(api) {
     const C = CORREOS_EVARISTO[id];
     return { bit: C.bit, de: DE_EVARISTO, who: 'evaristo_salvedad', fecha: 'hoy', asunto: C.asunto, cuerpo: C.cuerpo, bruno: C.bruno };
   });
-  const cron = [...evaristo(0)];                                    // en orden de llegada
+  const cron = [...(api.flag('torno_abierto') ? [CENA_HILO, CENA_AUTO] : []), ...evaristo(0)];   // en orden de llegada (la cena, al torno)
   for (let i = 0; i < n; i++) {
     const [, asunto, bruno] = RV_TADEO[i];
     cron.push({ bit: i, de: 'Tadeo Adjunto', who: 'tadeo_adjunto', fecha: 'hoy', asunto: asunto.replace(/^((RV: )+|RV x\d: )/, ''), completo: asunto, cuerpo: [asunto], bruno });
@@ -122,6 +138,11 @@ async function pantallaInicio(api) {
 async function leerCorreo(api, c) {
   await api.phone.app({ title: c.de, caller: c.who, rows: null, body: [`${c.fecha} · ${c.completo || c.asunto}`] });
   marcar(api, c.bit);
+  if (c.rota) {                                                      // [N4] el hilo de la cena: una respuesta por lectura
+    const [who, l] = c.rota[num(api, 'movil_cena_n') % c.rota.length];
+    api.inc('movil_cena_n');
+    await api.phone.read(who, l);
+  }
   for (const l of c.cuerpo) await api.phone.read(c.who, l, c.who ? {} : { color: COLOR_SISTEMA });
   if (c.bruno) await api.say(c.bruno);
   if (c.who === 'tadeo_adjunto') await avisoAurora(api);

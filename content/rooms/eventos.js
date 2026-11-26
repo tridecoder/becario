@@ -5,9 +5,9 @@
 // sigue llegando al Ecosistema. Lo que era de Eventos en el Ecosistema vive aquí con sus mismos ids y líneas:
 // `photocall`, `aro_luz`, `cajas_lanyards`, `gong`, `album_eventos_hotspot`, Pilar y el ¡FLASH! de entrada.
 // [P12] guion nuevo, tanda 3 (docs/GUION_PROPUESTA_LIMPIO.md, «Eventos / Sala Polivalente», con [P14]): esta noche hay
-// evento. Íñigo es el ponente (brindis del Plan Cero Papel, 21:05); desde el Acto II su rider deja la sala sin papel
+// evento. Íñigo es el ponente (brindis del Plan Cero Papel, 21:30, la hora de la cena de Bruno; [N5]); desde el Acto II su rider deja la sala sin papel
 // (pancarta tapada, la silla del ponente y la lista de acreditados sin folio), trae una trituradora y un pulsador rojo
-// que «no está conectado a nada»; en el Acto III el álbum de los descartes espera en la boca de la trituradora (21:04).
+// que «no está conectado a nada»; en el Acto III el álbum de los descartes espera en la boca de la trituradora (21:00, la hora de la Reunión; [N5] [N17]).
 // Las sillas: ciento doce en el plano, ciento once en la sala; la 112 (la cruz vacía de la última fila) está en el
 // armario 27, debajo de Brais. Fuera la silla 113 de Comercial y su micropuzle (su croqueta, ahora, premia la 112).
 import { buildRoom } from '../lib/room.js';
@@ -143,7 +143,7 @@ export default buildRoom({
     // [P12] … y en el Acto III, en la boca de la trituradora, hasta que Pilar lo salva
     { id: 'album_trituradora', name: 'álbum de Eventos', when: ['acto_3_iniciado', '!eventos_album_dado'], handlers: {
       ...ALBUM,
-      coger: async (api) => { await sayP(api, '¡Quieto! Ese álbum tiene hora: 21:04.'); },
+      coger: async (api) => { await sayP(api, '¡Quieto! Ese álbum tiene hora: 21:00.'); },
     } },
     { id: 'cajas_lanyards', name: 'cajas de lanyards', handlers: {
       mirar: 'Lanyards de Eventos. Para acreditar dos veces a la ONU.',
@@ -163,7 +163,7 @@ export default buildRoom({
     // ---- nuevos de la Sala Polivalente (§13.5)
     { id: 'focos', name: 'focos', handlers: {
       mirar: async (api) => api.say(['Una barra de focos. Dos parpadean. Pilar dice que es «ambiente».',
-        'El tercero parpadea desde la cena de Navidad. Ya es de la plantilla.']),
+        'El tercero parpadea. Lo dejó así la cena del año pasado. Ya es de la plantilla.']),
       usar: 'No llego. Los focos solo los toca Pilar. Con escalera acreditada.',
       coger: 'Si me llevo un foco, la Redacción me verá por fin. No estoy preparado.',
       tirar: async (api) => { await api.say('Tiro de un cable. Parpadean todos a la vez.'); await sayP(api, '¡Eso! ¡Eso es ambiente!'); },
@@ -271,27 +271,27 @@ export default buildRoom({
     { id: 'trituradora', name: 'trituradora', when: 'acto_2_iniciado', handlers: {
       mirar: async (api) => {
         if (encontrada(api)) await api.say('Apagada. Pilar le ha puesto su cruz de cinta. Ya consta, como mueble.');
-        else if (acto(api) === 3) await api.say(['La trituradora, zumbando. Encima, el álbum de Eventos.', 'Pilar la ha puesto en la escaleta: 21:04.']);
+        else if (acto(api) === 3) await api.say(['La trituradora, zumbando. Encima, el álbum de Eventos.', 'Pilar la ha puesto en la escaleta: 21:00.']);
         else await api.say(['Una trituradora nueva. Pegatina: «OPTIMAL BRAINS · CERO PAPEL».', 'Viene con un manual de cuarenta páginas. En papel.']);
       },
-      usar: async (api) => { await sayP(api, '¡Quieto! A las 21:04. Ni un minuto antes.'); },
+      usar: async (api) => { await sayP(api, '¡Quieto! A las 21:00. Ni un minuto antes.'); },
       'usar:tarjeta_becario': 'Si tritura mi tarjeta, vuelvo a no constar. Ya he estado ahí.',
       'usar:fotocopia_nota_direccion': 'Ni hablar. Gervasio todavía tiene que reconocer esa comida.',
       'usar:correo_evaristo': 'Lo guardo. Evaristo dijo «en el momento oportuno». Aún no ha llegado.',
       'usar:manual_fax': NO_TRITURO,
       'usar:libreta_replicas': NO_TRITURO,
-      hablar: 'Zumba. Está esperando a las 21:04 como Pilar a las 21:05.',
+      hablar: 'Zumba. Está esperando a las 21:00 como Pilar a las 21:30.',
       empujar: async (api) => { await sayP(api, 'Esa no se mueve. La ha traído el ponente. Con su manual.'); },
       coger: async (api) => { await sayP(api, 'Esa no se mueve. La ha traído el ponente. Con su manual.'); },
     } },
     { id: 'catering_croquetas', name: 'catering', handlers: {
       mirar: async (api) => {
         if (api.flag('eventos_croqueta')) { await api.say(['Falta una croqueta. Pilar ha tapado el hueco con cinta americana.', 'Ahí no ha pasado nada.']); return; }
-        await api.say(['Una campana de catering con un cartel: «21:05». Debajo, croquetas.', 'Tienen su propio foco. Son las únicas que están listas.']);
+        await api.say(['Una campana de catering con un cartel: «21:30». Debajo, croquetas.', 'Tienen su propio foco. Son las únicas que están listas.']);
       },
-      abrir: async (api) => { await sayP(api, '¡Ni se te ocurra! A las 21:05. Ni un minuto antes. Ni cinco.'); },
-      coger: async (api) => { await sayP(api, 'Las croquetas están acreditadas para las 21:05. Tú, para el canapé.'); },
-      usar: async (api) => { await sayP(api, '¡Las 21:05! ¡Lo pone el cartel! ¡Y la escaleta! ¡Y mi alma!'); },
+      abrir: async (api) => { await sayP(api, '¡Ni se te ocurra! A las 21:30. Ni un minuto antes. Ni cinco.'); },
+      coger: async (api) => { await sayP(api, 'Las croquetas están acreditadas para las 21:30. Tú, para el canapé.'); },
+      usar: async (api) => { await sayP(api, '¡Las 21:30! ¡Lo pone el cartel! ¡Y la escaleta! ¡Y mi alma!'); },
       hablar: 'Les susurro a las croquetas: «¿Falta mucho?». No contestan. Están en su papel.',
       'usar:cafe': async (api) => { await api.say('Dejo el café junto a la campana.'); await sayP(api, 'Café junto al catering. Eso ya es una pausa. ¡Apuntado!'); },
     } },

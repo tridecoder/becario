@@ -17,6 +17,7 @@ import * as Detalle from './detalle.js';
 import * as Ver from './hotspots.js';
 import * as Fx from './efectos.js';
 import * as Mov from './mover.js';
+import * as Hoja from './hoja.js';
 /** Versión de las partidas guardadas: 2 = tras el rediseño de las salas (las posiciones de los PNJ cambiaron). */
 const SAVE_V = 3;                    // 3: la Redacción pasó a 1270 px (vestíbulo de planta): los PNJ vuelven a su sitio
 
@@ -323,6 +324,7 @@ export class Game {
     this.choice = null; this.menu = null; this.hud = null; this.phone = null; this.detalle = null; this.mudo = 0; this.hsShow = null; this.hsHold = false; this.hudTop = 0; this.cutscene = 0; this.skipCut = false; this.inDialog = 0;
     if (this.itemPick) { const r = this.itemPick.resolve; this.itemPick = null; r(null); }
     this.notices = []; this.idleMs = 0; this.idleFired = false; this.comboFails = 0; this.duelInfo = null; this.duelActive = null; this.sobres = null;
+    this.hojaInserto = null; this.hojaColgando = null; this.hojaPantalla = null; this.hojasCayendo = [];   // [N-FAX] engine/hoja.js
     Fx.reset(this); Mov.reset(this);
     this.noSave = false;          // E5 §6.6 api.sinGuardar: nunca pasa de una partida a otra
     this.ui.verb = null; this.ui.item = null; this.ui.invScroll = 0; this.ui.sentence = null;
@@ -630,6 +632,8 @@ export class Game {
   }
   skipSpeech() {
     const bl = this.speeches.filter(s => s.blocking);
+    // [N-FAX] una hoja a medio imprimir: el primer clic la termina de imprimir; el siguiente la arranca (engine/hoja.js)
+    if (bl.some(s => Hoja.saltar(this, s))) return true;
     bl.forEach(s => this.endSpeech(s));
     return bl.length > 0;
   }
@@ -1195,7 +1199,12 @@ export class Game {
     M.idx = M.idx || {};
     const i = (M.idx[t.id] = ((M.idx[t.id] ?? -1) + 1)) % lines.length;
     if (t.kind === 'actor') this.speak(t.id, lines[i], { blocking: false, ambient: true });
-    else {
+    else if (t.def.hoja) {
+      // [N-FAX] un aparato con papel «murmura» en hojas (engine/hoja.js): cortas, sin bloquear; las de `cuelgan` se quedan
+      const H = t.def.hoja;
+      Hoja.decir(this, null, t.id, lines[i], { ambient: true, blocking: false, cuelga: (H.cuelgan || []).includes(lines[i]) })
+        .catch(e => this.error('murmullo en hoja: ' + e.message, e));
+    } else {
       const d = t.def;
       const cx = d.poly ? d.poly.reduce((s, p) => s + p[0], 0) / d.poly.length : d.x + d.w / 2;
       const top = d.poly ? Math.min(...d.poly.map(p => p[1])) : d.y;
@@ -1404,8 +1413,11 @@ export class Game {
     g.drawImage(c, cam, 0);
   }
   drawSpeech(g, cam) {
+    // [N-FAX] engine/hoja.js: la hoja que cuelga del fax, su pantallita y las hojas que caen al montón
+    Hoja.drawAparato(this, g, cam); Hoja.drawCaidas(this, g, cam);
     for (const sp of this.speeches) {
       if (sp.style === 'titular') { Fx.drawTitular(this, g, sp); continue; }
+      if (sp.style === 'hoja') { Hoja.draw(this, g, sp, cam); continue; }
       let cx, bottom;
       const a = sp.actor && this.actors[sp.actor];
       if (sp.at) { cx = Math.round(sp.at[0] - cam); bottom = Math.round(sp.at[1]); }

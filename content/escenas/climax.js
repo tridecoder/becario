@@ -1,4 +1,4 @@
-// P4 · CLÍMAX (plan de comedia: §4.7 Celestino por la tele, §4.5 el 26 % de Begoña, §7.5 floja «siguientes pasos» con
+// P4 · CLÍMAX (plan de comedia: §4.7 Celestino por la tele, §4.5 Begoña, §7.5 floja «siguientes pasos» con
 // Gervasio escondido, §7.6 hurtByPair de Rubén —en content/duelo.js—, §7.7 derrota sin titular, §8.4 la hora).
 // Antes: PAQUETE D · CLÍMAX (biblia §7.4, P16) con los insertos de la adenda §9.4, §9.5, §9.6 (A/B) y §9.7 (orden final),
 // duelo D4 de Íñigo (biblia §6.4-6.5; mazo ampliado con R15/R16 al final, adenda §7.2). Lo importa ./../rooms/sala_amazonas.js.
@@ -66,7 +66,7 @@ export const duelInigo = {
   // «opcionales» del guion (líneas extra). Las réplicas valen igual.
   attackText: {
     R10: 'Estamos analizando todas las opciones. Con un framework propio.',
-    R12: 'Hay que poner las luces largas, Vacante. Visión 2030.',
+    R12: 'El Plan Cero Papel hay que cerrarlo antes de fiestas. Es un quick win.',   // [N13]
     R13: 'Vacante, no es un despido: es una salida en valor.',
     R05: 'Esto, entre nosotros, es confidencial. Que no salga de esta sala.',
     R16: 'Eso es un detalle sin importancia, Vacante. No escala.',
@@ -271,7 +271,7 @@ export async function climaxEmpujon(api) {
     await api.wait(1100);
     await api.sayAs('pilar_escaleta', 'Recibido. Empezamos sin ponente. Cambio y corto.', walkie);
     // Begoña y la factura (Brais se la ha subido del armario). [P11] cuatro líneas: fuera el taxi, el recorte a 35,52,
-    // el sello, «al lado del ministro» y la de Brais con el atún (el 26 % por cuarta vez, con Evaristo ya ganador)
+    // el sello, «al lado del ministro» y la de Brais con el atún (con Evaristo ya ganador)
     api.sfx('door');
     api.placeActor(BEGONA, 'sala_amazonas', PUERTA[0], PUERTA[1], 'right');
     api.show(BEGONA);

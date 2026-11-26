@@ -118,7 +118,8 @@ try {
   await sleep(300);
   await shot('fax-mirar');                     // con el globo de la pegatina
   await settle();
-  ok(await logHas('Un fax de 1992: «SIN PAPEL». Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».'), 'D20/C34: «Un fax de 1992: «SIN PAPEL». Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».»');
+  // [N-FAX] Navidad, tanda 1: el «Mirar» dice la cifra de la pantallita (EN MEMORIA) y la pegatina va en su globo
+  ok(await G(() => __game.log.some(l => /^Un fax de 1992\. Pantallita: «SIN PAPEL · EN MEMORIA: \d»\.$/.test(l.text))) && await logHas('Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».'), 'D20/C34 ([N-FAX]): «Un fax de 1992. Pantallita: «SIN PAPEL · EN MEMORIA: {n}».» // «Pegatina: …»');
   ok(!(await logHas('Y sin ganas.')), 'la línea vieja («Y sin ganas.») ya no sale');
   ok(!(await flag('vio_pegatina_fax')), '[P11] la pegatina es decorado: Mirar el fax ya no pone vio_pegatina_fax (no abre nada)');
   ok((await logTexts()).filter(l => l.startsWith('-: ') || l.startsWith('bruno')).length >= 1, 'una sola línea de Bruno en el Mirar');
@@ -169,7 +170,7 @@ try {
   await G(() => __game.chooseText('Correo'));
   await page.waitForFunction(() => !!__game.game.choice && __game.game.choice.options.some(o => o.includes('Tadeo')));
   const opts = await G(() => __game.currentDialogOptions());
-  const iRV1 = opts.findIndex(o => o.includes('Cómo hacer que la web'));
+  const iRV1 = opts.findIndex(o => o.includes('Felices fiestas'));   // [N9] Navidad t2: el RV1 es el hilo de «Felices fiestas»
   ok(iRV1 >= 0, `el RV1 está en la bandeja (${opts.length - 1} correos)`);
   await G(i => __game.chooseDialog(i), iRV1);
   await page.waitForFunction(() => !!__game.game.choice && __game.game.choice.options.includes('Volver'));
@@ -209,7 +210,9 @@ try {
   await T('usar', 'fotos_jefes_cierre', null, 'No tengo bigote que comparar.', 'Ni contrato.', 'C35');
   await T('coger', 'cartel_aurora', null, 'Toc en los nudillos. El cartel no se toca.', 'Ni se discute.', 'C36');
   await T('coger', 'libro_estilo', null, 'Toc en el lomo. El libro no se mueve.', 'Y yo, tampoco.', 'C37');
-  await T('dar', 'teodoro_cuerpodoce', 'copias_rechazadas', 'Teodoro no dice nada. Señala el fax.', 'Con mucha intención.', 'C38');
+  // [N-FAX] C38: sin línea de Bruno; Teodoro, sin mirarle, señala con la barbilla la bandeja vacía (y la pantallita: SIN PAPEL)
+  await clearLog(); await verb('dar', 'teodoro_cuerpodoce', 'copias_rechazadas');
+  ok(!(await logHas('Teodoro no dice nada. Señala el fax.')) && !(await logHas('Con mucha intención.')) && await G(() => __game.log.some(l => /SIN PAPEL/.test(l.text))), 'C38 ([N-FAX]): sin línea; señala la bandeja vacía');
   await G(() => __game.skipText(true));
   G(() => __game.doVerb('hablar', 'aurora_galerada'));
   await page.waitForFunction(() => !!__game.game.choice);
@@ -239,7 +242,7 @@ try {
   await G(() => __game.skipText(true));
   G(() => __game.doVerb('hablar', 'teodoro_cuerpodoce'));
   await page.waitForFunction(() => !!__game.game.choice);
-  ok(await logHas('TEODORO (fax): ¿QUÉ QUIERES?') && !(await logHas('CHAVAL')), 'M07: «¿Qué quieres?» (sin «chaval»)');
+  ok(await G(() => __game.log.some(l => l.who === 'fax' && l.tag === 'HOJA' && l.text === '¿QUÉ QUIERES?')) && !(await logHas('CHAVAL')), 'M07: «¿Qué quieres?» (sin «chaval»; [N-FAX] en una hoja del fax)');
   await G(() => __game.chooseText('Me voy.')); await idle();
   // M05: fuente ya citada
   await G(() => { __game.setFlag('casilla_fuente', true); __game.giveItem('mensaje_fp'); });

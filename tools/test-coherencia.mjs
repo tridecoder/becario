@@ -160,7 +160,7 @@ try {
       const T = await abrir(ACTO2, 'administracion', 'ecosistema', { inv: ['sobre_azucar'], oidas: ['L1', 'L2'] });
       await T.G(() => __game.setFlag('evaristo_convoco', ''));      // (la L2 marcada como pasada sin sonar: partida antigua)
       await T.raton('hablar', 'begona_triplicado'); await T.pasar();
-      for (const op of ['Quiero presentar una nota de gasto.', 'Café para entender el capitalismo.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) { await T.clicOpcion(op); await T.pasar(); }
+      for (const op of ['Quiero presentar una nota de gasto.', 'La señal de la cena de Navidad.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) { await T.clicOpcion(op); await T.pasar(); }
       ok(await T.logHas('Y pase por Controlling. Don Evaristo le espera. Escúchele hasta el final.') && await T.flag('evaristo_convoco') === 'begona', 'Begoña le manda: evaristo_convoco = begona');
       await T.salir();
       await T.G(() => __game.clearLog());
@@ -293,7 +293,7 @@ try {
     await G(() => __game.gotoRoom('administracion', 'ecosistema')); await G(() => __game.waitIdle());
     await G(() => { __game.setFlag('nota_gasto_presentada', false); __game.setFlag('evaristo_escuchado', true); __game.giveItem('sobre_azucar'); __game.clearLog(); });
     await G(() => { __game.doVerb('hablar', 'begona_triplicado'); });
-    for (const op of ['Quiero presentar una nota de gasto.', 'Café para entender el capitalismo.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) {
+    for (const op of ['Quiero presentar una nota de gasto.', 'La señal de la cena de Navidad.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) {
       await T.until(() => !!__game.currentDialogOptions(), null, 8000); await G((op) => __game.chooseText(op), op);
     }
     await T.until(() => !!__game.currentDialogOptions(), null, 8000);
@@ -356,7 +356,7 @@ try {
     const T1 = await abrir(ACTO1, 'administracion', 'ecosistema', { inv: ['sobre_azucar'] });
     await T1.G(() => __game.skipText(true));
     await T1.G(() => { __game.doVerb('hablar', 'begona_triplicado'); });
-    for (const op of ['Quiero presentar una nota de gasto.', 'Café para entender el capitalismo.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) {
+    for (const op of ['Quiero presentar una nota de gasto.', 'La señal de la cena de Navidad.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar.', 'Lo siento. En la universidad']) {
       await T1.until(() => !!__game.currentDialogOptions(), null, 8000); await T1.G((op) => __game.chooseText(op), op);
     }
     await T1.until(() => !!__game.currentDialogOptions(), null, 8000);

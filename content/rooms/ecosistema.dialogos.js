@@ -63,6 +63,12 @@ export default {
               'Lo más leído es la fe de erratas. Y ahí no me dejan ni un anuncio por palabras.'] },
           { id: 'siestaton', text: '¿Qué tal con Siestatón?', if: 'duelo_maripaz_ganado', once: true,
             reply: 'Encantados. En la web caben en todas partes. Hasta en la X de cerrar.' },
+          // [N4] el patrocinio de la cena, en un soporte de papel (el menú): antes del D1, una vez (el árbol pasa a seis);
+          // tras el D1, otra vez, en el hueco de Siestatón. Con el patrocinio hecho, el menú del epílogo lleva el faldón.
+          { id: 'patrocina', text: '¿Me patrocina la cena de Navidad?', if: '!duelo_maripaz_ganado', once: true,
+            reply: '¿Cuarenta personas, tres horas, sin una pantalla? Eso no es soporte.' },
+          { id: 'patrocina_d1', text: '¿Me patrocina la cena de Navidad?', if: 'duelo_maripaz_ganado', once: true, tras: 'siestaton',
+            reply: 'Ya está. Siestatón: faldón en el menú. Debajo del postre.', setFlag: 'cena_patrocinada' },
           { id: 'adios', text: 'Me voy.', exit: true,
             do: async (api) => { gong(api); await sayM(api, '¿Seguro que quieres salir? Era una pregunta patrocinada.'); } },
         ],

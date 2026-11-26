@@ -199,8 +199,8 @@ try {
       const p = await G((i) => __game.optionPos(i), i); await page.mouse.click(p.x, p.y + 3); return true;
     };
     await G(() => __game.skipText(true));
-    for (const t of ['Quiero presentar una nota de gasto.', 'Café para entender el capitalismo.', 'Lo que sea.', 'Una foto mental.',
-      'Aquí tiene. Un sobre de azúcar.', 'Pues enséñeme cómo es una nota bien hecha', '¿Y qué hago yo con dos copias']) {
+    for (const t of ['Quiero presentar una nota de gasto.', 'La señal de la cena de Navidad.', 'Lo que sea.', 'Una foto mental.',
+      'Aquí tiene. Un sobre de azúcar.', 'Pues enséñeme cómo es una nota bien hecha', '¿Y qué hago yo con un taco de copias']) {   // [N17] un taco
       ok(await clicOpcion(t), `clic en «${t}»`);
     }
     await until(G, () => !!__game.currentDialogOptions(), null, 15000);

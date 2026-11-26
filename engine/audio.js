@@ -35,6 +35,13 @@ export const SFX_PRESETS = {
   phone: [0, 0.5].flatMap(at => [{ wave: 'square', notes: ['E6', 'C6', 'E6', 'C6', 'E6', 'C6', 'E6', 'C6'], step: 0.04, vol: 0.07, at, duty: 0.5 }]),
   coin: [{ wave: 'square', notes: ['B5', 'E6'], step: 0.06, vol: 0.12, duty: 0.25 }],
   beep: [{ wave: 'square', f: [1200, 1200], dur: 0.08, vol: 0.08, duty: 0.5 }],
+  // [N-FAX] el fax de Teodoro (engine/hoja.js): una tecla («tac»), un renglón de matricial («rrrt»), la cuchilla
+  // («rrrac») y el timbre de una hoja que llega sola (Administración)
+  tecla: [{ wave: 'noise', dur: 0.03, vol: 0.22, filter: { type: 'bandpass', freq: 1800 } }, { wave: 'square', f: [320, 220], dur: 0.02, vol: 0.05, duty: 0.3 }],
+  matricial: [0, 0.012, 0.024, 0.036, 0.048, 0.06, 0.072, 0.084].map(at => ({ wave: 'square', f: [2600, 2400], dur: 0.006, vol: 0.05, at, duty: 0.2 }))
+    .concat([{ wave: 'noise', dur: 0.1, vol: 0.05, filter: { type: 'bandpass', freq: 3200 } }]),
+  cuchilla: [{ wave: 'noise', dur: 0.16, vol: 0.18, filter: { type: 'highpass', freq: 2200 } }, { wave: 'sawtooth', f: [900, 300], dur: 0.12, vol: 0.04 }],
+  fax_timbre: [0, 0.32].flatMap(at => [{ wave: 'square', f: [1650, 1650], dur: 0.18, vol: 0.06, at, duty: 0.5 }]).concat([{ wave: 'sawtooth', f: [1100, 2100], dur: 0.35, vol: 0.03, at: 0.6 }]),
   computer: [0, 0.06, 0.12, 0.2, 0.26].map((at, i) => ({ wave: 'square', f: [600 + i * 230, 600 + i * 230], dur: 0.04, vol: 0.06, at, duty: 0.25 })),
   machine: [{ wave: 'sawtooth', f: [70, 90], dur: 1.1, vol: 0.06, vib: { rate: 18, depth: 12 } }, { wave: 'noise', dur: 1.0, vol: 0.06, filter: { type: 'bandpass', freq: 400 } }, { wave: 'square', f: [1500, 1500], dur: 0.06, vol: 0.06, at: 1.1 }],
   pour: [{ wave: 'noise', dur: 0.9, vol: 0.12, filter: { type: 'bandpass', freq: 900 } }],

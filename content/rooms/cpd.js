@@ -97,7 +97,7 @@ async function revelacionRuben(api) {
       'Y Anselmo no mueve un pósit sin pruebas de que existo.',
       'Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.',     // [P14]
       // [P12] [P14] el «ve a por la foto» pasa a «ve a salvarla»: Íñigo imprime sus órdenes del rider en los Despachos
-      'Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:04».']);
+      'Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».']);
     // [P6] la petición del táper sale de la escena: está en el árbol («¿Y el táper?») y, si no, al despedirse
   });
   api.setFlag('ruben_encontrado', true);
@@ -171,11 +171,11 @@ async function tirarRegleta(api) {
     await api.megafonia('coro_desarrollo', 'CORO: ¡Ha sido Diseño!', REJILLA_VOZ);   // por la rejilla, de muy lejos
     api.face('down');
     await api.say('(a la rejilla) He sido yo. Pero gracias.');
-    // el contador LED salta: +318 en cuatro pitidos
-    for (const k of [80, 80, 80, 78]) { api.inc('paco_tickets', k); api.sfx('beep'); await api.wait(260); }
+    // el contador LED salta: +319 en cuatro pitidos ([N3]: uno más, el ticket de la Navidad)
+    for (const k of [80, 80, 80, 79]) { api.inc('paco_tickets', k); api.sfx('beep'); await api.wait(260); }
     api.setFlag('cpd_cms_sumado', true);
     api.setFlag('cms_vivo', true);
-    await api.sayAs(P, 'Trescientos dieciocho tickets nuevos. Todos dicen «el CMS ya va».');
+    await api.sayAs(P, 'Trescientos dieciocho dicen «el CMS ya va». Uno, «se ha apagado la Navidad».');   // [N3]
     await api.wait(500);
     api.faceActor(P, 'left');                                                    // Paco se gira por primera vez en el juego
     await api.wait(400);
@@ -271,10 +271,20 @@ const pacoDialog = {
           reply: ['Ticket 2.003: «luz natural». Estado: no prioritario. Me lo abrí yo.'] },   // E6 E247: fuera «En 2011…»
         { id: 'tadeo', text: '¿Te escribe mucho Tadeo?', once: true, tras: 'sol',
           reply: ['Cada reenvío suyo es un ticket. Carpeta: «La IA dice (sin leer)».', 'Le contesta mi respuesta automática.'] },
+        // [N10] [N4] la respuesta automática y la cena, al final de la misma cadena (mismo hueco: el máximo no cambia)
+        { id: 'automatica', text: '¿Tienes puesta la respuesta automática?', once: true, tras: 'tadeo',
+          do: async (api) => {
+            await api.sayAs(P, 'Hasta el 8 de enero.');
+            await api.say('Pero si estás aquí.');
+            await api.sayAs(P, 'Por eso la tengo puesta.');
+          } },
+        { id: 'cena', text: '¿Vienes a la cena de Navidad?', once: true, tras: 'automatica',
+          reply: 'Yo no subo. Y la calle, para mí, es subir.' },
         { id: 'armario', text: '¿Qué hay en el armario 27?', goto: 'P_27' },
         { id: 'consultor', text: '¿Algún cotilleo del consultor?', once: true,
-          reply: ['Íñigo me dijo que había que poner las luces largas.',
-            'Le contesté: «Puestas. Ahora se ve perfectamente que no hay carretera.»', 'Me ha puesto en azul. Excusas.'],
+          // [N13] R12 nueva: «Esto hay que cerrarlo antes de fiestas.» / «Antes de fiestas es después de Reyes.»
+          reply: ['Íñigo me pidió el informe del CMS. «Hay que cerrarlo antes de fiestas».',
+            'Le contesté: «Antes de fiestas es después de Reyes».', 'Me ha puesto en azul. Excusas.'],
           do: async (api) => { api.learnReply('rep_12'); } },
         // [E1] E1.5 · micro-puzle MP1 «Alta en cuarenta segundos» (Acto III; la regla la dijo Anselmo en el momento 8)
         { id: 'alta', text: '¿Me das de alta a una becaria? Se llama Herminia.', if: ['anselmo_dijo_regla', '!herminia_de_alta'],
@@ -349,6 +359,9 @@ const rubenDialog = {
           } },
         { id: 'fuera', text: '¿Qué es lo primero que vas a hacer fuera?', once: true, tras: 'titular',   // [P15] al agotar la del titular
           reply: 'Comer algo que no sea atún. Y que nadie me lo titule.' },
+        // [N2] las habas, en el hueco de «lo primero» (el máximo no cambia)
+        { id: 'habas', text: '¿Y esas habas?', once: true, tras: 'fuera',
+          reply: 'Llevo catorce habas. Como no consto, no me toca organizar nada.' },
         // [P12] [P14] la silla del armario es la 112 de Eventos: preguntarlo (o mirarla) abre la opción de Pilar
         { id: 'silla', text: '¿De dónde es esa silla?', once: true,
           do: async (api) => {
@@ -357,7 +370,6 @@ const rubenDialog = {
           } },
         { id: 'taper', text: '¿Y el táper?', if: '!taper_dado',
           do: async (api) => {
-            api.setFlag('cpd_taper_pedido', true);
             if (api.has('taper_huerfano')) { await api.say('Aquí lo tienes. Es huérfano.'); await darTaper(api); return; }
             await api.titular('¿TRAES TÁPER?', { who: R });
             await api.sayAs(R, '...Perdona. Hola. ¿Traes táper?');
@@ -368,8 +380,7 @@ const rubenDialog = {
             await api.sayAs(R, '...Te espero. No me voy. No puedo.');                // [P14]
             if (api.once('cpd_ruben_despedida')) {
               await api.sayAs(R, 'Salir, salgo: a por atún. Irme, no. Sin baja, no consta que me vaya.');
-              // [P6] si Bruno no le ha preguntado por el táper, lo pide él al despedirse la primera vez
-              if (!api.flag('cpd_taper_pedido') && !api.flag('taper_dado')) await api.sayAs(R, '¿Me traes un táper, ya que vas?');
+              // (Navidad, tanda 4: fuera «¿Me traes un táper, ya que vas?» del [P6]: la copia limpia ya no la trae)
             }
           } },
       ],
@@ -418,7 +429,7 @@ const ARMARIO_27 = {
     else await api.say('Armario 27. Hace «ñiiic, ñiiic». Por debajo asoma papel continuo.');
   },
   abrir: async (api) => {
-    if (api.flag('ruben_libre')) { await api.say('Vacío. Cables, envoltorios de atún y un «Gracias, Tadeo» pegado.'); return; }
+    if (api.flag('ruben_libre')) { await api.say('Vacío. Cables, envoltorios de atún, catorce habas en fila y un «Gracias, Tadeo».'); return; }   // [N2]
     if (api.flag('ruben_encontrado')) { await api.say('Ya está abierto. Por dentro. Brais lo prefiere entornado.'); return; }
     await api.say('Pegatina: «PROPIEDAD DE OPTIMAL BRAINS. NO ABRIR: SE ENFRÍA EL MODELO».');
     await api.sayAs(P, 'Lo alquiló el consultor. Sin ticket. Para mí, ese armario no existe.');
@@ -443,14 +454,13 @@ export default buildRoom({
   name: 'Sistemas',
   music: 'm_cpd',
   flags: {
-    cpd_cms_sumado: 'bool · ya se sumaron los +318 tickets del CMS (regleta o 1.ª entrada)',
+    cpd_cms_sumado: 'bool · ya se sumaron los +319 tickets del CMS (regleta o 1.ª entrada) [N3]',
     cpd_paco_cms_dicho: 'bool · P1 · Paco ya ha dicho «Se ha arreglado el CMS»',
     cpd_ruben_oyo_alta: 'bool · P1 · Rubén oyó el alta de Herminia en el armario (E1.5) · P2',
     cpd_regleta_mal_n: 'int · PC · E5 §2.2: regletas equivocadas (R-1, R-2, R-4) desenchufadas',
     cpd_paco_fax_n: 'int · PC · E5 §2.3: veces que se pregunta a Paco por el fax sin la pegatina',
     cpd_papel_tirones: 'int · PC · E5 §2.4: tirones al papel del 27 en los Actos I-II',
     cpd_corte_visto: 'bool · PC · E6 §2.1 · ya se vio el corte de la Redacción a oscuras',
-    cpd_taper_pedido: 'bool · [P6] · Bruno ya preguntó «¿Y el táper?» (si no, Brais lo pide)',
   },
 
   objects: [
@@ -467,6 +477,11 @@ export default buildRoom({
       empujar: 'Empujo uno. Eutimio carraspea. Paro, y Eutimio para.',
       coger: 'Pesan como un servidor. Porque son servidores.',
       tirar: 'Tiro de un cable. Eutimio carraspea a seis metros. Lo suelto.',
+    } },
+    // [N2] las catorce cajas de roscón vacías, junto al 27 (Actos I-II): siembran que en el armario come alguien
+    { id: 'cajas_roscon', name: 'cajas de roscón', when: '!acto_3_iniciado', handlers: {
+      mirar: 'Catorce cajas de roscón, vacías, junto al 27. Abiertas por dentro.',
+      coger: paco('Son de los proveedores de servidores. Bajan llenas. Suben así.'),
     } },
     { id: 'armario_27', name: 'armario 27', state: 'cerrado', states: ['cerrado', 'entreabierto', 'abierto', 'vacio'], handlers: ARMARIO_27 },
     // [P15] tanda 4: el tercio de abajo del armario (sin la silla del nido delante: cerrado o ya vacío) también es el
@@ -578,7 +593,7 @@ export default buildRoom({
   actors: [
     { id: P,
       murmurs: ['48.213... 48.214... Esto no para.', 'No, mamá, el wifi no se ha caído. Has dejado de merecerlo.',
-        'Los tickets nunca se van a casa. Y yo...',              // §8.7 · E5 C76
+        'Arriba no hay calefacción. Aquí hay cuarenta servidores. No subo.',   // [N6] (sale «Los tickets nunca se van a casa»)
         'Me abrió un ticket con márgenes. Lo tengo enmarcado.'],                          // adenda 4.6b
       handlers: {
         mirar: 'Eutimio Ticket. No le da la luz natural desde que había fax en cada mesa.',
@@ -617,7 +632,7 @@ export default buildRoom({
     // se arregló arriba (camino antiguo del enchufe); con la regleta, los suma la propia escena
     if (!api.flag('paco_tickets')) api.setFlag('paco_tickets', 48211);
     if (!api.restoring) api.inc('paco_tickets');              // cargar partida no es una entrada
-    if (api.flag('cms_vivo') && !api.flag('cpd_cms_sumado')) { api.inc('paco_tickets', 318); api.setFlag('cpd_cms_sumado', true); }
+    if (api.flag('cms_vivo') && !api.flag('cpd_cms_sumado')) { api.inc('paco_tickets', 319); api.setFlag('cpd_cms_sumado', true); }
     const st = estadoArmario(api);
     if (api.getState('armario_27') !== st) api.setState('armario_27', st);
     // E5 §2.4: en el Acto III, sin Rubén, el papel del 27 sale a chorro (estado `corre`) y Bruno lo dice al entrar

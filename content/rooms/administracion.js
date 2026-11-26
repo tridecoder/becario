@@ -1,8 +1,8 @@
 // SALA `administracion` — LÓGICA. Dueño: paquete D · «Planta noble y Dirección» (biblia §9.1). Biblia: §3.8, §7.6.2
-// (Begoña), P08 (la peor nota de gasto), P11 (recorte del 26 %). Adenda: §3.8 (despacho de Controlling), §4.6 (don
+// (Begoña), P08 (la peor nota de gasto). [N15] [N16] Begoña ya no corta piezas: el cartel es el del triplicado. Adenda: §3.8 (despacho de Controlling), §4.6 (don
 // Evaristo Salvedad, MP2), §4.7 y §8bis (opciones de Begoña, yunque), §4.8 (combinaciones), murmullos.
 // Reescritura de comedia, paquete P3 (docs/guion2/PLAN_COMEDIA.md): §5.8 Begoña, §4.5 la entrada nueva de la pared
-// (la factura del fax de la Redacción de papel), §6.3-6.4 líneas sueltas. El cartel del recorte lo firma Administración.
+// (la factura del fax de la Redacción de papel), §6.3-6.4 líneas sueltas. El cartel del triplicado lo firma Administración.
 // ENMIENDA E2 (P3): §5.2 (Evaristo, paso 28, en ./administracion.dialogos.js), §8 (fuera «desde julio»).
 // ENMIENDA E5 (PE): textos C53-C56 y C81 (sin coletillas; C56, Evaristo encantado de que le llamen).
 // El arte y la geometría están en ./art/administracion.art.js (artista de fondos). Árboles en ./administracion.dialogos.js.
@@ -34,7 +34,7 @@ const PARED = [
   '«Nota de gasto generada por IA (Desarrollo). Motivo: la IA no come».',
   '«Yunque, una unidad. Motivo: un yunque no es material de oficina».',
 ];
-const PARED_FAX = '«Fax de la Redacción de papel, 0,26 €. Motivo: lo pagó Teodoro».';
+const PARED_FAX = '«Fax de la Redacción de papel, 0,40 €. Motivo: lo pagó Teodoro».';   // [N15] la devolución (tecla 2)
 
 // adenda 3.8: «al Usar la puerta, sale a la puerta». Bruno se aparta a un lado, Evaristo sale de pie a la puerta de
 // cristal (posición `puerta` del arte), se habla, y vuelve a su despacho (posición `despacho`).
@@ -92,7 +92,7 @@ export default buildRoom({
     } },
     { id: 'pared_rechazadas', name: 'pared de notas rechazadas', handlers: {
       mirar: async (api) => {
-        // plan §4.5: con la pieza recortada por fax, la factura de Teodoro entra en la rotación (la primera vez, la primera)
+        // [N15] si Bruno probó la tecla 2 del fax con la pieza, la factura de Teodoro entra en la rotación (la 1.ª vez, la 1.ª)
         if (api.flag('catacumba_factura') && api.once('administracion_pared_fax')) { await api.say(PARED_FAX); return; }
         const lista = api.flag('catacumba_factura') ? PARED.concat([PARED_FAX]) : PARED;
         const n = rota(api, 'administracion_pared_n');
@@ -102,10 +102,11 @@ export default buildRoom({
       empujar: 'Una nota se tuerce. Begoña la endereza sin mirar. Tiene un sexto sentido.',
       'usar:copias_rechazadas': 'Las mías van al archivo personal. Lo dijo ella.',
     } },
-    { id: 'cartel_recorte', name: 'cartel del recorte', handlers: {
-      mirar: async (api) => { await api.say(['«TODA PIEZA O NOTA SUFRE EL RECORTE ESTÁNDAR (26 %). SIN EXCEPCIONES».', '«Firmado: Administración (también recortada)».']); },
-      coger: 'Si lo quito, el cartel sufre el recorte. Un 26 % de cartel no se entiende.',
-      tirar: 'Tiro de una esquina. Se recorta sola. Un 26 %.',
+    // [N15] [N16] el cartel del triplicado (sustituye al del recorte; id técnico de siempre)
+    { id: 'cartel_recorte', name: 'cartel del triplicado', handlers: {
+      mirar: async (api) => { await api.say(['«TODA NOTA DE GASTO, POR TRIPLICADO. SIN EXCEPCIONES».', '«Firmado: Administración. Original, duplicado y triplicado».']); },
+      coger: 'Si lo quito, hay que reponerlo. Por triplicado.',
+      tirar: 'Tiro de una esquina. Debajo hay otro igual. Y debajo, otro.',
     } },
     // muebles de plano medio (solo dibujo: tapan lo que queda tras ellos; sin hotspot)
     { id: 'mostrador_ventanilla', name: 'mostrador', hotspot: false },
@@ -118,6 +119,14 @@ export default buildRoom({
       empujar: async (api) => { await sayBe(api, 'Ese cristal aguantó una auditoría. Te aguanta a ti.'); },
       hablar: async (api) => api.dialog('begona'),
       usar: async (api) => api.dialog('begona'),
+    } },
+    // [N7] el sobre de la cesta (el chiste del descuento lo cuenta Evaristo; el «Mirar» no lo gasta) y [N2] el roscón
+    { id: 'sobre_cesta', name: 'sobre de la cesta', handlers: {
+      mirar: 'La cesta de Navidad de este año: un sobre con un código.',
+      coger: async (api) => { await sayBe(api, 'Una por empleado. Usted no es empleado: es convenio.'); },
+    } },
+    { id: 'roscon_begona', name: 'roscón', handlers: {
+      mirar: 'Un roscón con tres sellos: ORIGINAL, DUPLICADO y TRIPLICADO. Entero.',
     } },
     { id: 'sellos', name: 'sellos', handlers: {
       mirar: 'ORIGINAL, DUPLICADO, TRIPLICADO. Y uno escondido: RECHAZADO. Es el que más usa.',
@@ -167,7 +176,7 @@ export default buildRoom({
         mirar: async (api) => { await api.say(['Begoña Triplicado. Manguitos, gafas rojas y tres sellos.', 'Uno por mano y otro por si acaso.']); },
         hablar: async (api) => api.dialog('begona'),
         'dar:pieza_opa': async (api) => {
-          if (api.flag('pieza_recortada')) { await sayBe(api, 'Recortar dos veces es de Marketing.'); return; }
+          if (api.flag('pieza_recortada')) { await sayBe(api, 'Veintitrés líneas y ningún importe. No es mío.'); return; }   // [N15]
           await recorte(api);
         },
         'dar:cafe': async (api) => {

@@ -9,6 +9,9 @@
 // aparece dentro de algún texto del juego, y al revés. Los huecos variables del guion ({hora}, {cifra…}) y del juego
 // (`${…}`) parten el texto en trozos que se buscan por separado. Lo que es a propósito distinto se lista en
 // `ACEPTADO` (con el motivo) y no cuenta. No está en test-all: lo usa tools/test-guion3-t4.mjs (solo los restos).
+// NAVIDAD: lo que falta de las tandas que aún no se han hecho va en `PENDIENTE_NAVIDAD` (lista explícita, con la nota
+// del guion que lo trae); la tanda que implementa una nota borra sus líneas de la lista, y la tanda 4 la deja vacía.
+// Una línea de la lista que ya está en el juego se avisa (`pendienteHecho`): hay que borrarla.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -109,7 +112,7 @@ export const RESTOS = [
   { re: /descope/i, que: '«descopear»' },
   { re: /silla 113|Ciento trece|ciento trece/i, que: 'la silla 113' },
   // la pegatina del fax sigue en el «Mirar» de la copia limpia (catacumba): lo que se va es la cadena del ticket
-  { re: /0\.441/, que: '«Ticket 0.441»', acepta: (t) => ['Un fax de 1992: «SIN PAPEL». Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».',
+  { re: /0\.441/, que: '«Ticket 0.441»', acepta: (t) => ['Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».',   // [N-FAX] el «Mirar» del fax, en dos globos
     '0.441. De 1999. Estado: lo respetamos.'].includes(t) },
   { re: /SALVO T(ICKET Nº )?\.? ?3|ticket n[º°] ?3\b(?! *\.)/i, que: 'el camino del ticket nº 3' },
   { re: /móvil de Borja|Lo publicó a las nueve/i, que: 'el crédito del móvil de Borja', solo: ['content/escenas/final.js'] },
@@ -118,6 +121,21 @@ export const RESTOS = [
   { re: /\bL[35]\b/, que: 'las llamadas L3 y L5 de Evaristo', solo: ['content/game.js'], acepta: (t) => /^L[35]$/.test(t) },
   { re: /EL IBEX ABRE|¿POR QUÉ NADIE/, que: 'el titular viejo del Ibex ([P17])' },
   { re: /no sale de Desarrollo/, que: 'la línea muerta de Anselmo sin rotulador' },
+  // NAVIDAD · tanda 1 ([N15] [N16] [N-FAX] [N17])
+  { re: /26 ?%|0,26/, que: 'el 26 % (o la factura de 0,26 €) del recorte viejo ([N16])' },
+  { re: /TEODORO \(fax\)|BEGOÑA \(fax\)/, que: 'el prefijo del fax («TEODORO (fax):»): lo dice la hoja ([N-FAX])' },
+  { re: /RECORTA A DISTANCIA|Begoña ha quitado la conclusión|recorte estándar|Me ha facturado el recorte|Envío por fax/i, que: 'Administración que recorta piezas ([N15])' },
+  { re: /rollo de papel|papel térmico/i, que: 'el fax de rollo ([N17]: de bandeja)' },
+  { re: /Y era la última hoja/, que: '«Y era la última hoja…» ([N17])' },
+  // NAVIDAD · tanda 2 ([N5] [N13] [N12] [N9] [N4])
+  { re: /21:0[45]\b|nueve y cinco/, que: 'la hora vieja del brindis (21:05) o de la trituradora (21:04) ([N5] [N17])' },
+  { re: /luces largas|no hay carretera|pesimista de la carretera|Visión 2030/, que: 'la R12 vieja de las luces largas ([N13])' },
+  { re: /calienta en la banda/, que: 'el Ibex de Hidrovoltia (la opa la siembran los regalos de Ramírez, [N12] [N17])' },
+  { re: /¿De quién es el yogur\?/, que: 'la R01 del hilo del yogur (ahora, «Felices fiestas», [N9])' },
+  { re: /IVA espiritual|Me lo invitó la máquina/, que: 'los importes del café en la nota de gasto ([N4])' },
+  // NAVIDAD · tanda 4 ([N14] [N17] y las reglas de la ronda)
+  { re: /Sábado, 6:00|¡Te dejaste la taza!|Furgoneta del polígono|Saliste por esa puerta|¡Y sale el consultor|BECARIO 98/, que: 'el epílogo viejo del Vestíbulo a las 6:00 ([N14])' },
+  { re: /\bbel[eé]n\b|amigo invisible|villancic/i, que: 'lo vetado en Navidad (belén, amigo invisible, villancicos)' },
 ];
 /** Ids técnicos que se quedan (no son texto). */
 const ID = /^!?(posit_descopeado|oyo_descopear|descopeado|silla_torcida|teclaGoyita)$/;
@@ -156,7 +174,51 @@ const ACEPTADO_LISTA = [
   ['voz de objeto (vestibulo)', 'interno: `presence` del actor'], ['voz por teléfono (derrota de D1)', 'interno: `presence` del actor'],
   ['Vacante (perfil ideal)', 'interno: `assigned` del D4 (el campo ya no se dibuja; E6)'],
   ['opp.cabe[pid]', 'mensaje de error del motor'],
+  // [N-FAX] [N15] acotaciones del guion leídas como líneas (prosa tras una etiqueta)
+  ['y se citan con la caja del código (en la hoja salen en mayúsculas). Sin papel, teclea, el fax pita, no sale nada y la pantallita del fax cuenta lo que se guarda: «EN MEMORIA: 1», «2», «3». En voz alta solo habla por el teléfono rojo, y dos veces, en un globo normal: al cerrar la página 7 («Benita. Página 7 cerrada…», que abre el Acto III) y en el clímax («Benita. Tira.»).',
+    'la Regla de Teodoro (descripción, no una línea)'],
+  ['el montón está grapado en el cuadernillo de la estantería (ver', 'acotación del guion (el montón tras la 7.3a)'],
+  [') y el suelo vuelve a empezar.', 'acotación del guion (el montón tras la 7.3a)'],
+  ['como «Necesito recortar ocho líneas.', 'acotación: Dar la pieza a Begoña sin cortar = la opción (administracion.js)'],
+  // [N3] [N5] errata de la copia limpia: falta el punto tras «parpadea» (el juego lo pone; la tachada decía «…parpadea
+  // desde la cena de Navidad.»)
+  ['El tercero parpadea Lo dejó así la cena del año pasado. Ya es de la plantilla.', 'errata del guion: el juego pone el punto tras «parpadea» (eventos.js, focos)'],
 ];
+/** (b) Textos del juego que no son líneas del guion, justificados uno a uno (Navidad, tanda 4: la auditoría pide 0 sin
+ *  justificar). Son rótulos del arte, nombres de objetos, la interfaz y mensajes del motor: no se dicen. Una línea HABLADA
+ *  que no esté en la copia limpia no se justifica aquí: se quita (así salió «¿Me traes un táper, ya que vas?»). */
+const SOBRA_JUSTIFICADA_LISTA = [
+  ['SÁBADO · PÁGINA 7', 'arte: la cabecera del periódico en el plano detalle de la página 7 (final.js paginaSiete)'],
+  ['ADMINISTRACIÓN · 19:07', 'arte: el membrete de las hojas de Administración ([N-FAX], game.js hojas)'],
+  ['Planta no disponible.', 'reserva del ascensor si una planta no tuviera negativa (todas la tienen: no se oye)'],
+  ['mesa de Evaristo', 'nombre de objeto (decorado sin clic)'], ['carro de consola', 'nombre de objeto (decorado sin clic)'],
+  ['hoja de la porra', 'nombre de objeto (interfaz)'],
+  ['AVISO AL PERSONAL', 'arte: el cartel de Administración («Toda nota de gasto, por triplicado»)'],
+  ['EL TICKET 3. EUTIMIO', 'arte: el pósit del regletero; el «Mirar» de la copia limpia lo cita («ni aunque lo diga el ticket 3»)'],
+  ['SIESTATÓN: DORMIR TAMBIÉN ES TRABAJAR', 'arte: el cartel de Siestatón en Marketing y Comercial'],
+  ['VIE 20:59', 'arte: el reloj de la Sala Amazonas (los relojes, parados en las 20:59)'],
+  ['CONVOCADA · TODA LA EMPRESA EN COPIA · 5 MINUTITOS · ', 'arte: el rótulo corrido de la pantalla de la Sala'],
+  ['PREGUNTA DEL PÚBLICO: Y LOS SIGUIENTES PASOS? · ', 'arte: el rótulo corrido de la pantalla de la Sala'],
+  ['¿Le interesa anunciarse', 'arte: el pop-up del plano «PUBLICIDAD» de Maripaz'], ['en esta conversación?', 'arte: el pop-up del plano «PUBLICIDAD» de Maripaz'],
+  ['ANUNCIO: 40 LÍNEAS', 'arte: la página comercial del pop-up de papel'],
+  ['Ver objetos de la sala (H)', 'interfaz: menú de pausa'], ['Velocidad del texto: ', 'interfaz: menú de pausa'], ['Salir al título', 'interfaz: menú de pausa'],
+  ['Pantalla completa en el iPhone', 'interfaz: ayuda de pantalla completa'], ['El Safari del iPhone no deja poner', 'interfaz: ayuda de pantalla completa'],
+  ['un juego a pantalla completa. Pero se puede', 'interfaz: ayuda de pantalla completa'], ['instalar como una app:', 'interfaz: ayuda de pantalla completa'],
+  ['1. Toca Compartir (el cuadrado con la flecha).', 'interfaz: ayuda de pantalla completa'], ['2. Elige «Añadir a pantalla de inicio».', 'interfaz: ayuda de pantalla completa'],
+  ['3. Abre FE DE ERRATAS desde su icono', 'interfaz: ayuda de pantalla completa'], ['   con el móvil en horizontal.', 'interfaz: ayuda de pantalla completa'],
+  ['Se juega sin barras y se guarda la partida.', 'interfaz: ayuda de pantalla completa'], ['Haz clic para volver al título', 'interfaz: pie de los créditos'],
+  ['opp.larga(api, texto, max)', 'mensaje de error del motor'], ['fin de llamada', 'interfaz: rótulo del móvil al colgar'],
+];
+export const SOBRA_JUSTIFICADA = Object.fromEntries(SOBRA_JUSTIFICADA_LISTA.map(([t, m]) => [norm(t), m]));
+/** NAVIDAD: líneas de la copia limpia que traen las tandas 3-4 (aún no están en el juego), con la nota que las trae y la
+ *  tanda que las hace: [nota, texto, tanda]. Cada tanda borra las suyas; la tanda 4 deja la lista vacía. (Tanda 1
+ *  —[N15] [N16] [N-FAX]— y tanda 2 —[N3] trama, [N4], [N5], [N9], [N11], [N12], [N13], [N17]— hechas.)
+ *  Ojo (tanda 2): la auditoría compara TEXTOS. Estas líneas de tandas posteriores ya «están» porque el juego dice esas
+ *  mismas palabras en otro sitio, y no pueden ir en la lista; la tanda que les toca las pone igual:
+ *   · tanda 4, [N17] epílogo: «Y si alguien pregunta, a las 21:30 estaban todas.» (Pilar en el mesón; hoy, su croqueta).
+ *   · tanda 3, [N10] [N4] Eutimio: la cadena «¿Tienes puesta la respuesta automática?» → «¿Vienes a la cena…?» (las dos
+ *     de abajo); el «¿Viene a la cena de Navidad?» del resto de árboles ya es de la tanda 2. */
+export const PENDIENTE_NAVIDAD = [];   // [N14] [N17] tanda 4: el epílogo en el mesón, hecho. La lista se queda vacía.
 /** Diferencias aceptadas a propósito (texto normalizado → motivo). */
 export const ACEPTADO = Object.fromEntries(ACEPTADO_LISTA.map(([t, m]) => [norm(t), m]));
 
@@ -167,26 +229,33 @@ export function auditar() {
   // (sin las notas «> NOTA:», que citan también lo que se ha quitado)
   const sinNotas = GUION.split('\n').filter(l => !/^\s*>/.test(l) || HABLA_EN_NOTA.test(l)).join('\n');
   const corpusG = '|' + norm(sinNotas.replace(/\{[^}]*\}/g, '|')) + '|';
-  const faltan = [];                                         // (a)
+  const faltan = [], pendientes = [];                        // (a) y lo que traen las tandas de Navidad que faltan
+  const PEND = new Map(PENDIENTE_NAVIDAD.map(([nota, t, tanda]) => [norm(t), `tanda ${tanda} · ${nota}`]));
+  const estaEnJuego = (texto) => {
+    const trozos = texto.split(/\{[^}]*\}|\.\.\.(?=\s*$)/).map(norm).filter(t => t.split(' ').length >= 2);
+    return !trozos.length || trozos.every(t => corpusJ.includes(t));
+  };
   for (const g of G) {
-    const trozos = g.texto.split(/\{[^}]*\}|\.\.\.(?=\s*$)/).map(norm).filter(t => t.split(' ').length >= 2);
-    if (!trozos.length) continue;
-    if (trozos.every(t => corpusJ.includes(t))) continue;
+    if (estaEnJuego(g.texto)) continue;
     if (ACEPTADO[norm(g.texto)]) continue;
+    if (PEND.has(norm(g.texto))) { pendientes.push({ ...g, nota: PEND.get(norm(g.texto)) }); continue; }
     faltan.push(g);
   }
+  // una línea pendiente que ya está en el juego (o que el guion ya no trae) hay que borrarla de la lista
+  const enGuion = new Set(G.map(g => norm(g.texto)));
+  const pendienteHecho = PENDIENTE_NAVIDAD.filter(([, t]) => estaEnJuego(t) || !enGuion.has(norm(t))).map(([nota, texto, tanda]) => ({ nota: `tanda ${tanda} · ${nota}`, texto }));
   // (a') está, pero con otra puntuación, acentos o mayúsculas (se compara el texto tal cual, solo con las comillas
   // y los puntos suspensivos unificados)
   const crudo = (t) => String(t).replace(/[“”"]/g, '«').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
   const corpusJc = '\u0001' + J.map(x => crudo(x.texto).replace(/[«»]/g, '«')).join('\u0001') + '\u0001';
   const puntuacion = [];
   for (const g of G) {
-    if (faltan.includes(g) || ACEPTADO[norm(g.texto)]) continue;
+    if (faltan.includes(g) || pendientes.some(p => p.n === g.n && p.texto === g.texto) || ACEPTADO[norm(g.texto)]) continue;
     const trozos = g.texto.split(/\{[^}]*\}/).map(t => crudo(t).replace(/[«»]/g, '«').replace(/^«|«$/g, '').trim()).filter(t => t.split(' ').length >= 2);
     if (!trozos.length || trozos.every(t => corpusJc.includes(t))) continue;
     puntuacion.push(g);
   }
-  const sobran = [];                                         // (b)
+  const sobran = [], justificadas = [];                      // (b) sin justificar / justificadas (SOBRA_JUSTIFICADA)
   const visto = new Set();
   for (const j of J) {
     if (!visible(j.texto)) continue;
@@ -194,9 +263,10 @@ export function auditar() {
     if (t.split(' ').length < 3 || visto.has(t)) continue;
     visto.add(t);
     if (corpusG.includes(t) || ACEPTADO[t]) continue;
+    if (SOBRA_JUSTIFICADA[t]) { justificadas.push({ ...j, motivo: SOBRA_JUSTIFICADA[t] }); continue; }
     sobran.push(j);
   }
-  return { faltan, puntuacion, sobran, restos: restos() };
+  return { faltan, puntuacion, sobran, justificadas, restos: restos(), pendientes, pendienteHecho };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -210,10 +280,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (args.has('--json')) { console.log(JSON.stringify(A, null, 1)); process.exit(0); }
   console.log(`(a) Líneas del guion que no están en el juego: ${A.faltan.length}`);
   for (const g of A.faltan) console.log(`  L${g.n} ${g.quien}: ${g.texto}`);
+  console.log(`\n(a·Navidad) Pendientes de las tandas 3-4 (PENDIENTE_NAVIDAD), por tanda y nota: ${A.pendientes.length}`);
+  const porNota = {};
+  for (const g of A.pendientes) (porNota[g.nota] = porNota[g.nota] || []).push(g);
+  for (const [nota, l] of Object.entries(porNota).sort()) console.log(`  ${nota}: ${l.length} (${l.map(g => 'L' + g.n).join(' ')})`);
+  if (A.pendienteHecho.length) { console.log(`  ✗ ya están en el juego (bórralas de la lista): ${A.pendienteHecho.length}`); for (const p of A.pendienteHecho) console.log(`    ${p.nota} ${p.texto}`); }
   console.log(`\n(a') Están, pero con otra puntuación, acentos o mayúsculas: ${A.puntuacion.length}`);
   for (const g of A.puntuacion) console.log(`  L${g.n} ${g.quien}: ${g.texto}`);
-  console.log(`\n(b) Textos del juego que no están en el guion: ${A.sobran.length} (rótulos del arte, nombres de objetos e interfaz: los decide el dueño)`);
+  console.log(`\n(b) Textos del juego que no están en el guion, sin justificar: ${A.sobran.length}`);
   for (const j of A.sobran) console.log(`  ${j.f}: ${j.texto}`);
+  console.log(`(b') Justificados (rótulos del arte, nombres de objetos, interfaz, motor; SOBRA_JUSTIFICADA): ${A.justificadas.length}`);
+  for (const j of A.justificadas) console.log(`  ${j.f}: «${j.texto}» — ${j.motivo}`);
   console.log(`\n(c) Restos de lo eliminado: ${A.restos.length}`);
   for (const x of A.restos) console.log(`  ${x.f}: ${x.que}: «${x.texto}»`);
   console.log(`\nAceptados a propósito: ${ACEPTADO_LISTA.length}`);

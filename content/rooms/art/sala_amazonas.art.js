@@ -25,6 +25,7 @@ import {
 import { POSTIT, chairBack, blinds, rainOnGlass, rainyGlassStatic, cable } from './lib-oficina.js';
 import { drawText, measure } from '../../../engine/font.js';
 import { paperDoll, getFrame } from '../../../engine/sprites.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
 import ACTORS from '../../actors.js';
 
@@ -275,6 +276,7 @@ function drawRoom(g, v) {
   sillonPresidencial(g);
   if (v.flag('sala_amazonas_gervasio_agachado')) cortinilla(g);
   proyectorCuerpo(g);
+  decorado(g, 'sala_amazonas');               // [N1] tanda 3
   if (!a3(v)) { glow(g, 52, 30, 30, 22, '#fff4d8', 0.08); glow(g, 214, 30, 40, 20, '#fff4d8', 0.06); glow(g, CAB, 40, 26, 30, '#fff0c8', 0.1, 3); }
   else {
     // Acto III: el foco del expositor (cono cálido hasta el suelo) y el charco de luz bajo el sillón vacío

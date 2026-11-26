@@ -15,6 +15,7 @@ import { buildRoom } from '../lib/room.js';
 import art, { salaCerrada } from './art/pajarera.art.js';
 import { talk, seq, here, num } from './pecera.voces.js';
 import { PAL, rect, hline, glow, ditherOverlay, label } from '../../engine/draw.js';
+import { cenaLeida } from '../lib/movil.js';
 
 const I = 'inigo_sinergia', G = 'gervasio_acta', LM = 'lector_medio';
 const GRABACION = 'A mí lo que me interesa es la economía. Y ahorrar.';
@@ -38,7 +39,7 @@ const HAZANAS = [
   ['casilla_hueco', 'casilla_hueco', 'UNA COMERCIAL SE QUEDA SOLA EN UNA REUNIÓN. Y LA AMORTIZA'],
   ['nota_gasto_presentada', 'nota_gasto_presentada', 'ADMINISTRACIÓN, EN ALERTA: UN BECARIO JUSTIFICA CON AZÚCAR'],
   ['casilla_firma', 'casilla_firma', 'UN HOMBRE QUE SOLO HABLA POR FAX SE CONTESTA A SÍ MISMO. LLORA'],
-  ['pieza_recortada', 'pieza_recortada', 'ADMINISTRACIÓN RECORTA A DISTANCIA. LA CONCLUSIÓN, DESAPARECIDA'],
+  ['pieza_recortada', 'pieza_recortada', 'UN BECARIO SE CORTA A SÍ MISMO. LA CONCLUSIÓN, DESAPARECIDA'],   // [N15] [N17]
   ['custodia_ablandada', 'custodia_ablandada', 'UN BECARIO CONSIGUE UN BOLI. LO DEVUELVE A LOS DIEZ SEGUNDOS'],
   ['correo_evaristo_listo', 'correo_evaristo_listo', 'UN SEÑOR ANUNCIA UN CORREO. LO QUE PASÓ DESPUÉS: NADA, DE MOMENTO'],
   ['herminia_de_alta', 'herminia_de_alta', 'UNA HERRAMIENTA CONSIGUE CONTRATO EN 40 SEGUNDOS. UN BECARIO, EN SHOCK'],
@@ -411,13 +412,18 @@ export default buildRoom({
           await api.say(['El Lector Medio: cartón pluma a tamaño real, encargado por Marketing.', 'Con la chaqueta de Ramírez parece más medio.']);
         } else {
           await api.say(['El Lector Medio: cartón pluma a tamaño real, encargado por Marketing.', 'Ficha: "43 años. Le interesa la economía". Lo demás, tapado con celo.',
-            'Aquí se le consulta todo. No ha leído nada. Siempre está de acuerdo.']);
+            'Aquí se le consulta todo. No ha leído nada. Siempre está de acuerdo.',
+            'Le han puesto un gorro de Papá Noel. Asiente igual, pero con borla.']);   // [N3] el gorro (arte: actors.js)
         }
       },
       'usar:chaqueta_ramirez': vestirLector,                                   // paso 10
       'dar:chaqueta_ramirez': vestirLector,
       'usar:chicle': 'No. Ya lleva celo. Dos adhesivos en un lector es golpe de Estado.',
-      hablar: grabacion,
+      // [N4] tras leer el correo de la cena, la primera vez que se le habla: su grabación de siempre, como excusa
+      hablar: async (api) => {
+        if (cenaLeida(api) && api.once('pajarera_lector_cena')) await api.say('¿Viene a la cena? Cuarenta y cinco euros.');
+        await grabacion(api);
+      },
       'dar:*': grabacion,
       empujar: 'Todavía no. Si se cae, se cae todo.',
       tirar: 'Si tiro, se dobla. Un lector doblado ya no se endereza.',
@@ -433,7 +439,7 @@ export default buildRoom({
       empujar: 'Lo empujo. Se deja. Me da las gracias por el feedback.',
     },
       murmurs: ['Esto en verde. Esto en rosa. Esto en azul, que es excusa.', 'Diapositiva 248: «El viaje continúa».',
-        '¿Y esto el Lector Medio lo entiende? Perfecto: asiente.', 'A las nueve y cinco, croquetas. Si nadie pregunta.'] },   // [P12]
+        '¿Y esto el Lector Medio lo entiende? Perfecto: asiente.', 'A las nueve y media, croquetas. Si nadie pregunta.'] },   // [P12]
     // Gervasio: Acto II en su mesa (tras la reunión); Acto III en la puerta de la Sala hasta el duelo D3 (§5.10)
     { id: G, when: (api) => (api.flag('acto_3_iniciado') ? !api.flag('duelo_gervasio_ganado') : !!api.flag('reunion_terminada')),
       pos: (view) => (view.flag('acto_3_iniciado') ? 'puerta' : 'mesa'),
@@ -484,7 +490,10 @@ export default buildRoom({
             { id: 'reunion', text: '¿Y si en la Reunión de Dirección dicen que no?', once: true, tras: 'despedir', reply: 'El Lector Medio nunca dice que no. Lleva tres semanas asintiendo.' },
             { id: 'controlling', text: '¿Y el de Controlling?', once: true, tras: 'reunion',
               reply: ['Me llama por las comas de las facturas. Le tengo en azul.', 'Excusas. Pero muy bien puntuadas.'] },
-            // [P12] Eventos: el brindis de las 21:05 y la silla 112 (tras oír a Pilar que le falta)
+            // [N11] al final de la cadena «El plan» (mismo hueco): las cuatro guardias de Bruno, al Titulator (a Brais)
+            { id: 'guardias', text: '¿Quién hace las guardias de Navidad?', once: true, if: 'acto_2_iniciado', tras: 'controlling',
+              reply: 'El Titulator. No tiene familia. Es su ventaja competitiva.' },
+            // [P12] Eventos: el brindis de las 21:30 y la silla 112 (tras oír a Pilar que le falta)
             { id: 'brindis', text: '¿Y el brindis de Eventos?', once: true, if: 'inigo_presentado',
               reply: 'Lanzamiento interno. De pie: las sillas generan jerarquía.' },
             { id: 'silla', text: '¿Se llevó usted una silla de Eventos?', once: true, if: 'eventos_falta_112', tras: 'brindis',
@@ -505,19 +514,22 @@ export default buildRoom({
       nodes: {
         GV_PUERTA: {
           options: [
-            { text: 'Necesito el acta de la última reunión.', if: 'acto_3_iniciado',
+            { id: 'acta', text: 'Necesito el acta de la última reunión.', if: 'acto_3_iniciado',
               do: async (api) => { await api.duel('gervasio'); return 'exit'; } },
-            { text: '¿Quién decide lo del Plan Cero Papel?', once: true,
+            { id: 'decide', text: '¿Quién decide lo del Plan Cero Papel?', once: true,
               do: async (api) => {
                 if (acto3(api)) { await gv(api, 'Lo que diga el Lector Medio. Ahí dentro, asintiendo desde las seis.'); return; }
                 await gv(api, 'Lo que diga el Lector Medio.');
                 await asentir(api, LM);                       // E5 M25 / §5.4: el cartón cabecea, sin globo
                 await gv(api, '...Pues ya está decidido.');
               } },
-            { text: '¿Cuántos marrones lleva este año?', once: true, reply: 'Cero. Los marrones se... se reparten.' },
-            { text: '¿Usted ha escrito alguna vez algo?', once: true,
+            { id: 'marrones', text: '¿Cuántos marrones lleva este año?', once: true, reply: 'Cero. Los marrones se... se reparten.' },
+            // [N11] en el hueco de los marrones (va a la copa, no a la cena: su excusa está en la Sala)
+            { id: 'cuadrante', text: '¿Quién hizo el cuadrante de fiestas?', once: true, tras: 'marrones',
+              reply: 'Se sorteó en una reunión. Ganó el que no estaba.' },
+            { id: 'escrito', text: '¿Usted ha escrito alguna vez algo?', once: true,
               do: async (api) => talk(api, [[G, 'Una vez se firmó un acuse de recibo.'], ['wait', 900], [G, 'Fue muy duro. No se volvió a pedir.']]) },
-            { text: 'Si quiere, le escribo yo el acta.', once: true,
+            { id: 'escribo', text: 'Si quiere, le escribo yo el acta.', once: true,
               do: async (api) => {
                 api.sfx('drop');                              // (se le iluminan los ojos; se le cae un móvil)
                 await talk(api, [[G, '¿Lo harías? ¿Por escrito? ¿Con tu nombre?'], ['B', '...No. Era para ver qué cara ponía.'],

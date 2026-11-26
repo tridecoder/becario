@@ -20,17 +20,10 @@ function darCorreo(api) {
   api.setFlag('correo_evaristo_listo', true);
 }
 
-/** P11 · recorte() (Dar pieza_opa o «Necesito recortar ocho líneas.»): plan §5.8, el camino en persona. */
+/** [N15] [N16] recorte() (Dar pieza_opa sin cortar o «Necesito recortar ocho líneas.»): Begoña ya no corta piezas; la
+ *  puerta orienta a quien las mide (Teodoro, en la Redacción de papel). */
 export async function recorte(api) {
-  await sayBe(api, ['Toda pieza sufre el recorte estándar del 26 %. Sin excepciones.',
-    'Por abajo, que manda la pirámide invertida. Se pierde la conclusión.']);
-  await api.say('Pero en la conclusión explico por qué la opa es import...');
-  sello(api);
-  await sayBe(api, 'Recortado.');
-  api.sfx('typewriter');
-  await api.wait(500);
-  api.setFlag('pieza_recortada', true);
-  await sayBe(api, 'Ni una línea más. Ni un céntimo menos.');
+  await sayBe(api, ['Aquí no se cortan líneas, niño. Se rechazan gastos.', 'Las líneas, a quien las mide. Eso es abajo, en su planta.']);
 }
 
 /** biblia 5.5 `bruno_sellado_frente` (opcional): un comentario por PNJ, una vez. */
@@ -87,54 +80,61 @@ export default {
           { id: 'pared', text: 'Vengo a ver la pared. Dicen que es un museo de facturas.', once: true, tras: 'hora',
             reply: ['Mi favorita: «Cena con el ministro». Motivo: «el ministro pagó».',
               'Algún día enmarcaré una buena. Para que se vea la diferencia.'] },
-          // plan §5.8 [3]: el recorte del 26 %, en directo, sobre una pregunta (siembra el paso 33)
+          // [N15] [N16] Begoña corta la pregunta con su procedimiento (sin porcentaje ni recorte)
           { id: 'respeto', text: 'Begoña, con todo el respeto, yo solo venía a preguntarle si...', once: true,
             do: async (api) => {
               sello(api);                                    // (Begoña levanta un sello. Bruno se calla en seco.)
-              await sayBe(api, 'Recortado. Lo que venía después era la conclusión. No la lee nadie.');
-              await api.say('¿Me ha recortado una pregunta?');
-              await sayBe(api, 'El 26 %. Por abajo. Sin excepciones.');
+              await sayBe(api, 'Las preguntas, por escrito. Impreso F-1. Por triplicado.');
               await api.say('¿Y qué le iba a preguntar?');
               await sayBe(api, 'No lo sabremos nunca. Así es más limpio.');
             } },
-          { id: 'recortar', text: 'Necesito recortar ocho líneas.', if: ['has:pieza_opa', '!pieza_recortada'],
-            do: async (api) => { await recorte(api); return 'exit'; } },
+          // [N15] ya no es camino: una vez, orienta a Teodoro
+          { id: 'recortar', text: 'Necesito recortar ocho líneas.', if: ['has:pieza_opa', '!pieza_recortada'], once: true,
+            do: async (api) => { await recorte(api); } },
           { id: 'raro', text: '¿Le han pedido algo raro hoy?', once: true,
             reply: ['Un yunque. Por nota de gasto. Concepto: «Sucesión, plaza 7».',
               'Rechazado. Si lo aprobara, tendría que justificar la caída.'] },
           // adenda 4.7 y 8bis (antes de la despedida; se quedan)
           { id: 'custodia', text: '¿Qué le parece Custodia, la de Secretaría?', once: true, tras: 'raro',
             reply: ['¿Custodia? Temperamento, niño. Eso no hay quien lo selle.'] },
+          // [N4] la excusa de Begoña, en el hueco de «algo raro» → Custodia
+          { id: 'cena', text: '¿Viene a la cena de Navidad?', once: true, tras: 'custodia',
+            reply: 'Son las 19:07. A las nueve y media no llego.' },
           { id: 'nada', text: 'Nada. Me iba.', exit: true, reply: 'Salida sin trámite. La anoto como lo más eficiente del día.' },
         ],
       },
       B_NOTA: {
         onEnter: async (api) => { await sayBe(api, ['Uno: concepto. Dos: importe. Tres: justificante.', 'Y como me escribas «varios», te sello la frente.']); },
         options: [
-          { text: 'Nada. Importe cero. No he gastado nada.', once: true, goto: 'B0',
+          // [N4] el concepto del camino principal es la señal de la cena (lo único que Bruno ha pagado esta noche); el café
+          // queda como concepto que falla (reúsa la línea de Gertrudis). Ids desde la tanda 2 de Navidad (migrarPartida).
+          { id: 'cero', text: 'Nada. Importe cero. No he gastado nada.', once: true, goto: 'B0',
             do: async (api) => {
               await api.wait(900);                         // (Pausa. Revisa la nada por las dos caras.)
               await sayBe(api, '...Correcta. Aprobada. Vete. Me has hecho daño.');
               await api.say('Un trámite bien hecho, y ni un papel. Lo pongo en «logros».');
             } },
-          { text: 'Café para entender el capitalismo.', goto: 'B_IMPORTE' },
-          { text: 'Varios.', once: true, goto: 'B0',
+          { id: 'cena', text: 'La señal de la cena de Navidad.', goto: 'B_IMPORTE' },
+          { id: 'cafe', text: 'Café para entender el capitalismo.', once: true, goto: 'B0',
+            reply: ['¿De Gertrudis? Una invitación es retribución en especie.', 'Se lo comunico a Gertrudis.'] },
+          { id: 'varios', text: 'Varios.', once: true, goto: 'B0',
             do: async (api) => {
               await sayBe(api, 'Te lo he avisado.');
               sello(api);
               api.setFlag('bruno_sellado_frente', true);
               await api.say('RECHAZADO, en la frente. Mi primer documento oficial.');   // E5 C57
             } },
-          { text: 'Representación. Me represento a mí mismo.', once: true,
+          { id: 'representacion', text: 'Representación. Me represento a mí mismo.', once: true,
             reply: 'Eso es autoestima. Y no desgrava.' },
         ],
       },
       B_IMPORTE: {
-        onEnter: async (api) => { await sayBe(api, '«Café para entender el capitalismo». Importe.'); },
+        onEnter: async (api) => { await sayBe(api, '«Señal de la cena de Navidad». Importe.'); },
         options: [
+          // [N4] cuarenta menús: dos pagados, treinta y ocho «a la copa» (la confesión es la solución del trámite)
+          { text: 'Noventa euros. Dos menús de cuarenta y cinco.', goto: 'B_JUST',
+            lines: [['begona_triplicado', '¿Dos? ¿Y los otros treinta y ocho?'], ['player', 'Van a la copa.']] },
           { text: 'Lo que sea.', reply: '«Lo que sea». Lo escribo en letra. En número no cabe.', goto: 'B_JUST' },
-          { text: '1,40 €, más IVA espiritual.', reply: 'El espíritu no tributa, niño. Por eso no lo veo por aquí.', goto: 'B_JUST' },
-          { text: 'Cero. Me lo invitó la máquina.', reply: 'Una invitación es retribución en especie. Se lo comunico a Gertrudis.', goto: 'B_JUST' },
         ],
       },
       B_JUST: {
@@ -170,6 +170,8 @@ export default {
             '«Comida de trabajo con Hidrovoltia. 312,00 euros. Firmado: Gervasio.»']);
           await api.say('¿Gervasio come con Hidrovoltia?');
           await sayBe(api, 'Gervasio come con quien haga falta. Y lo justifica. Es su gran talento.');
+          await api.say('¿Y esa sí se paga?');                          // [N4] la cena de Bruno no se paga; esa, sí
+          await sayBe(api, 'Esa es de trabajo. Lo pone.');
           api.sfx('machine');
           api.give('fotocopia_nota_direccion');
           await sayBe(api, 'Te la fotocopio, para que aprendas. Y la tuya, por triplicado.');
@@ -192,7 +194,7 @@ export default {
           }
         },
         options: [
-          { text: '¿Y qué hago yo con dos copias de un rechazo?', goto: 'B0',
+          { text: '¿Y qué hago yo con un taco de copias de un rechazo?', goto: 'B0',   // [N17] un taco: papel para toda la noche
             reply: 'Nadie lo sabe. Llevo cuarenta años dándolas y nadie vuelve a decírmelo.' },
           { text: '¿Me hace una cuarta copia, para mi abuela?', goto: 'B0',
             lines: [['begona_triplicado', 'No existe el CUADRUPLICADO.'], ['player', '¿Por qué?'],
@@ -221,17 +223,29 @@ export default {
     nodes: {
       E0: {
         options: [
-          { text: '¿Para qué me ha llamado?', if: ['acto_2_iniciado', '!evaristo_escuchado', 'evaristo_convoco'], goto: 'E_CORREO' },
-          { text: '¿Qué quería decirme?', if: ['acto_2_iniciado', '!evaristo_escuchado', '!evaristo_convoco'], goto: 'E_COSITA' },
-          { text: '¿Por qué llama tanto?', once: true, if: (api) => Number(api.flag('evaristo_llamadas') || 0) >= 1, reply: 'Por escrito se pierden matices. En persona, comas. Por teléfono, nada.' },   // E5 C83
-          { text: '¿Qué hay en esas carpetas?', once: true,
+          { id: 'para', text: '¿Para qué me ha llamado?', if: ['acto_2_iniciado', '!evaristo_escuchado', 'evaristo_convoco'], goto: 'E_CORREO' },
+          { id: 'que', text: '¿Qué quería decirme?', if: ['acto_2_iniciado', '!evaristo_escuchado', '!evaristo_convoco'], goto: 'E_COSITA' },
+          { id: 'llama', text: '¿Por qué llama tanto?', once: true, if: (api) => Number(api.flag('evaristo_llamadas') || 0) >= 1, reply: 'Por escrito se pierden matices. En persona, comas. Por teléfono, nada.' },   // E5 C83
+          { id: 'carpetas', text: '¿Qué hay en esas carpetas?', once: true,
             reply: ['Todos los contratos de la casa. Leídos. Sobre todo la letra pequeña.', 'La grande la lee cualquiera.'] },
-          { text: '¿Ha visto mi contrato?', once: true,
+          // [N7] [N4] en cadena (el árbol no pasa de seis): carpetas → contrato → la cesta → «¿Cómo eran las de antes?»
+          { id: 'contrato', text: '¿Ha visto mi contrato?', once: true, tras: 'carpetas',
             reply: ['Usted no tiene contrato. Tiene seis convenios de prácticas.',
               'Al tercero le falta una coma. No le cambia nada. Pero me quita el sueño.'] },
-          { text: '¿Begoña trabaja para usted?', once: true,
+          { id: 'cesta', text: '¿Ha visto la cesta de este año?', once: true, tras: 'contrato',
+            do: async (api) => {
+              await sayEv(api, 'Este año, la cesta es un código de descuento.');
+              await api.say('¿En qué?');
+              await sayEv(api, 'En la cesta.');
+            } },
+          { id: 'antes', text: '¿Cómo eran las de antes?', once: true, tras: 'cesta',
+            reply: 'La del 94 traía un jamón. Siete kilos doscientos. Lo pesé.' },
+          { id: 'begona', text: '¿Begoña trabaja para usted?', once: true,
             reply: 'Begoña trabaja para el procedimiento. Yo le reviso los triplicados.',
             lines: [[BEGONA, 'Una vez encontró una coma distinta en uno. No dormí en un año.']] },
+          // [N4] [N17] la excusa de Evaristo, en su voz, tras «¿Begoña trabaja para usted?» (mismo hueco)
+          { id: 'cena', text: '¿Viene a la cena de Navidad?', once: true, tras: 'begona',
+            reply: 'Le contesto por correo. En tres partes.' },
           { text: '¿Ha enviado ya el correo?', if: 'correo_evaristo_listo',
             reply: 'Programado. Para el momento oportuno. Lo lleva usted en la mano.' },
           // [coherencia] la promesa se cumple: el «Agradecimiento» llega a la bandeja en la entrada siguiente

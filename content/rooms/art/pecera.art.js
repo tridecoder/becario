@@ -33,6 +33,7 @@ import {
 } from '../../../engine/draw.js';
 import { postit, POSTIT, lcd, JACKETS, chairBack, jacketOn, deskFront, blinds, rainOnGlass, rainyGlassStatic, cable, personBack } from './lib-oficina.js';
 import * as kit from '../../lib/kit.js';
+import { espumillon, bola, roscon, rosconCaja, copoPapel } from './lib-navidad.js';
 import { nucleoGeom, PECERA_ZONAS, PECERA_PUERTAS, PECERA_DESPLAZ, PECERA_DESPLAZ_DISENO, PECERA_DIRECTORIO, ANCHO } from '../../lib/edificio.js';
 import { hatchFrame, secretaria, drawCustodia, SECRETARIA_RECTS, HATCH, CARTEL_LADO } from './lib-secretaria.js';
 
@@ -483,6 +484,38 @@ function zonaPapel(g) {
 }
 
 // ================================================================== FONDO
+/** [N1] [N2] Navidad (tanda 3): decoración decadente (espumillón pelado entre rótulos, una bola) y los roscones de
+ *  atrezzo sin «Mirar» (Desarrollo, en la mesa vacía de la guardia, lo pinta drawMesaGuardia). Coordenadas de la sala. */
+function navidad(g) {
+  espumillon(g, 330, 362, 33, { sag: 5, seed: 3 });                 // del arco del Vending a la Secretaría
+  espumillon(g, 412, 470, 36, { sag: 3, seed: 7, gaps: 0.3 });       // sobre el cartel de Custodia
+  bola(g, 553, 34, PAL.blue, 4);                                     // una sola bola en el rótulo de la Redacción de papel
+  espumillon(g, 640 + 0, 676, 13, { sag: 3, seed: 11 });             // del cuadrante al rótulo de la web
+  espumillon(g, 744, 800, 13, { sag: 4, seed: 5, col: PAL.red });    // de Economía a Infografía, roja y calva
+  espumillon(g, 1092, 1150, 15, { sag: 5, seed: 2, gaps: 0.35 });    // en el rincón de Desarrollo, casi sin pelo
+  copoPapel(g, 1240, 36); copoPapel(g, 1258, 52);                    // copos de papel en la ventana (les falta un brazo)
+}
+/** [N6] el termostato, junto al arco del Vending: caja beige con su pantallita (15°) y el pósit «AHORRO». */
+export const TERMOSTATO = { x: 324, y: 50, w: 12, h: 16 };
+function drawTermostato(g) {
+  const { x, y } = TERMOSTATO;
+  ditherOverlay(g, x + 1, y + 1, 11, 10, PAL.shadow, 0.45);
+  rect(g, x, y, 11, 10, PAL.paper[5]); hline(g, x, y, 11, PAL.paper[7]); hline(g, x, y + 9, 11, PAL.paper[2]); vline(g, x + 10, y, 10, PAL.paper[3]);
+  rect(g, x + 2, y + 2, 7, 4, '#1e3a28'); micro(g, '15', x + 3, y + 2, '#8af0a0');
+  px(g, x + 3, y + 7, PAL.red[3]); px(g, x + 7, y + 7, PAL.metal[3]);
+  // el pósit, debajo, torcido
+  rect(g, x + 1, y + 11, 10, 5, POSTIT.y); hline(g, x + 1, y + 11, 10, '#fff2a0'); hline(g, x + 2, y + 13, 7, PAL.ink[3]); hline(g, x + 2, y + 15, 5, PAL.red[3]);
+  kit.cantoVivo(g, x, y, 11, 16);
+}
+/** [N2] los dos roscones con «Mirar»: el de la guardia (en la mesa de la guardia, bajo el monitor de Yoli) y el de
+ *  Infografía (en la repisa de la mesa de dibujo de Leoncio). Coordenadas de 800 px (los corre `mover`). */
+export const ROSCON_GUARDIA = { x: 284, y: 77 }, ROSCON_INFO = { x: 391, y: 76 };
+function drawRosconGuardia(g) { rosconCaja(g, ROSCON_GUARDIA.x, ROSCON_GUARDIA.y, { w: 11, h: 5 }); }
+function drawRosconInfo(g) {
+  const { x, y } = ROSCON_INFO;
+  rect(g, x, y + 4, 12, 1, PAL.paper[6]); hline(g, x + 1, y + 5, 10, PAL.paper[3]);                 // el plato de cartón
+  roscon(g, x + 1, y, 10);
+}
 function drawRoom(g) {
   techo(g);
   for (const z of PECERA_ZONAS) if (z.id !== 'nucleo' && z.id !== 'hall') pared(g, z.x0, z.x1, z.pared, { depto: z.depto });
@@ -493,6 +526,7 @@ function drawRoom(g) {
   zonasDeRedaccion(g);
   pilastras(g);
   rotulos(g);
+  navidad(g);                                                        // [N1] [N2] el decorado de temporada (tanda 3)
   glow(g, 520, 106, 30, 6, '#ffc870', 0.16, 3);                    // la luz ámbar de la Redacción de papel, en el umbral
   vignette(g, W, 144, 0.32);
 }
@@ -580,6 +614,9 @@ function drawEnchufe(g, view) {
   const sx = 192, sy = 88;                         // la toma, en la regleta del zócalo
   // la toma
   rect(g, sx, sy, 7, 5, PAL.paper[7]); frameRect(g, sx, sy, 7, 5, PAL.paper[3]); px(g, sx + 2, sy + 2, INK); px(g, sx + 4, sy + 2, INK);
+  // [N3] el ladrón: a su izquierda, la clavija de las luces del árbol (drawArbol trae el cable por el zócalo)
+  rect(g, sx - 4, sy + 1, 4, 4, PAL.paper[6]); frameRect(g, sx - 4, sy + 1, 4, 4, PAL.paper[3]);
+  rect(g, sx - 3, sy + 2, 2, 2, PAL.ink[2]); px(g, sx - 5, sy + 3, PAL.ink[0]);
   if (!pulled) {
     vline(g, sx + 3, 69, sy - 69, PAL.ink[0]); vline(g, sx + 4, 69, sy - 69, PAL.ink[2]);   // el cable baja por la pared
     rect(g, sx + 1, sy - 1, 5, 5, PAL.ink[2]); rect(g, sx + 2, sy, 3, 2, PAL.metal[4]);      // clavija dentro
@@ -599,6 +636,100 @@ function drawEnchufe(g, view) {
   label(g, 'NO', tx + (tw >> 1), ty - 2, PAL.red[3], { align: 'center' });
   micro(g, 'DESENCHUFAR', tx + 2, ty + 8, PAL.red[2]);
   kit.cantoVivo(g, tx, ty, tw, th);
+}
+
+/** [N3] el árbol de Navidad de plástico, junto a la pantalla de métricas (coordenadas de 800 px: en el rincón de la
+ *  pilastra, a la izquierda de la cinta «NO DESENCHUFAR»). Sus luces van al mismo ladrón que la pantalla: encendidas y
+ *  «van y vienen» con el CMS colgado; se apagan con la pantalla ('negra': el parpadeo y los apagones) y para siempre con
+ *  la R-3 (`cms_vivo`). Estado de escena 'parpadea': un parpadeo largo (la escena de la pista, pecera.escenas.js). */
+export const ARBOL = { x: 158, base: 97 };
+function drawArbol(g, view, t) {
+  const { x, base } = ARBOL;
+  const pant = view.objState ? view.objState('pantalla_metricas') : null;
+  const st = view.state;
+  let on = !view.flag('cms_vivo') && pant !== 'negra' && st !== 'apagado';
+  if (on && st === 'parpadea') on = (Math.floor((t || 0) / 140) % 3) !== 0;
+  // [N3] tanda 3, arte fino: la maceta es un cubo de pintura forrado de papel de regalo (con su celo y una esquina
+  // rota), el tronco de plástico, cinco pisos de ramas con las puntas caídas y calvas (se ve el alambre), el espumillón
+  // pelado en dos guirnaldas, tres bolas (una, rota), la estrella torcida sujeta con celo y las luces en espiral.
+  shadowEllipse(g, x, base + 1, 10, 2, 0.45);
+  rect(g, x - 6, base - 8, 13, 8, PAL.red[3]); hline(g, x - 6, base - 8, 13, PAL.red[5]); hline(g, x - 6, base - 1, 13, PAL.red[1]);
+  vline(g, x - 6, base - 7, 6, PAL.red[4]); vline(g, x + 6, base - 7, 6, PAL.red[2]);
+  for (let yy = base - 7; yy < base - 1; yy += 2) for (let xx = x - 5; xx < x + 6; xx += 3) px(g, xx + ((yy >> 1) & 1), yy, PAL.red[2]);   // estampado
+  vline(g, x - 1, base - 7, 6, PAL.gold[4]); vline(g, x + 2, base - 7, 6, PAL.gold[3]);                      // la cinta dorada
+  rect(g, x - 5, base - 5, 3, 2, PAL.paper[5]); px(g, x - 5, base - 5, PAL.paper[7]);                        // el celo
+  px(g, x + 5, base - 8, PAL.metal[4]); px(g, x + 6, base - 7, PAL.metal[4]); px(g, x + 6, base - 8, PAL.metal[5]);   // la esquina rota: se ve el cubo
+  rect(g, x - 1, base - 11, 3, 3, PAL.wood[2]); px(g, x - 1, base - 11, PAL.wood[3]);
+  // ramas: cinco pisos [fila de abajo, semiancho, alto]; puntas caídas cada 2 px; luz por la izquierda
+  const pisos = [[base - 10, 9, 7], [base - 16, 8, 6], [base - 21, 6, 6], [base - 26, 4, 5], [base - 30, 2, 4]];
+  const H = [PAL.leaf[1], PAL.leaf[2], PAL.leaf[3], PAL.leaf[4], PAL.leaf[5]];
+  for (const [yb, hw, h] of pisos) {
+    for (let yy = 0; yy < h; yy++) {
+      const w = Math.max(0, Math.round(hw * (yy + 1) / h));
+      for (let xx = -w; xx <= w; xx++) {
+        const luz = 0.62 - (xx + w) / (2 * w + 1) * 0.5 - yy / h * 0.1;
+        px(g, x + xx, yb - h + yy, ditherPick(x + xx, yb - h + yy, H, luz));
+      }
+    }
+    for (let xx = -hw; xx <= hw; xx += 2) px(g, x + xx, yb, xx < 0 ? PAL.leaf[3] : PAL.leaf[1]);              // puntas caídas
+    hline(g, x - hw + 1, yb - 1, hw * 2 - 1, PAL.leaf[1]);
+  }
+  // calvas: dos ramas peladas (alambre)
+  for (const [dx, dy] of [[6, -12], [7, -12], [-5, -19], [-6, -19], [3, -24]]) px(g, x + dx, base + dy, PAL.metal[3]);
+  // la estrella, de plástico, torcida y sujeta con celo
+  const sy = base - 36;
+  px(g, x + 1, sy, PAL.gold[5]); px(g, x, sy + 1, PAL.gold[4]); px(g, x + 1, sy + 1, PAL.gold[6]); px(g, x + 2, sy + 1, PAL.gold[4]);
+  px(g, x - 1, sy + 2, PAL.gold[3]); px(g, x + 1, sy + 2, PAL.gold[4]); px(g, x + 3, sy, PAL.gold[3]); px(g, x, sy + 3, PAL.gold[2]);
+  px(g, x - 1, sy + 3, PAL.paper[5]); px(g, x, sy + 4, PAL.paper[5]);
+  // el espumillón, pelado: dos guirnaldas en comba, a trozos
+  const guirnalda = (y0, hw, comba, hueco) => {
+    for (let xx = -hw; xx <= hw; xx++) {
+      if (Math.abs(xx - hueco) < 2) continue;
+      const yy = y0 + Math.round(Math.sin((xx + hw) / (2 * hw) * Math.PI) * comba);
+      px(g, x + xx, yy, (xx & 1) ? PAL.gold[5] : PAL.gold[3]);
+    }
+  };
+  guirnalda(base - 14, 7, 2, 3); guirnalda(base - 24, 4, 1, -2);
+  // tres bolas: roja, azul y una plateada rota (le falta medio casco)
+  for (const [dx, dy, c] of [[-4, -12, PAL.red], [5, -18, PAL.blue]]) { rect(g, x + dx, base + dy, 2, 2, c[3]); px(g, x + dx, base + dy, c[5]); }
+  px(g, x - 3, base - 23, PAL.metal[6]); px(g, x - 2, base - 22, PAL.metal[4]);
+  // las luces: en espiral, cuatro colores; con corriente «van y vienen» (dos grupos); sin ella, bombillas apagadas
+  const luces = [[-8, -11, 'r'], [-3, -10, 'a'], [3, -11, 'z'], [8, -11, 'v'], [-6, -15, 'z'], [0, -16, 'r'], [6, -16, 'a'],
+    [-4, -20, 'v'], [2, -21, 'z'], [5, -21, 'r'], [-2, -25, 'a'], [3, -26, 'v'], [0, -30, 'r'], [-7, -13, 'a']];
+  const COL = { r: PAL.red[5], a: PAL.gold[6], z: PAL.blue[6], v: PAL.crt[5] };
+  const fase = Math.floor((t || 0) / 700) & 1;
+  luces.forEach(([dx, dy, k], i) => {
+    const lit = on && ((i & 1) === fase || i % 3 === 0);
+    px(g, x + dx, base + dy, lit ? COL[k] : PAL.ink[3]);
+    if (lit) { g.save(); g.globalAlpha = 0.22; rect(g, x + dx - 1, base + dy - 1, 3, 3, COL[k]); g.restore(); }
+  });
+  if (on) glow(g, x, base - 18, 14, 16, PAL.gold[5], 0.08, 3);
+  // el cable de las luces, por el zócalo hasta el ladrón de la pantalla (drawEnchufe)
+  hline(g, x + 7, base - 3, 2, PAL.ink[0]);
+  for (let xx = x + 9; xx < 191; xx++) px(g, xx, Math.max(91, base - 3 - Math.round((xx - x - 9) * 0.16)), PAL.ink[0]);
+}
+
+/** [N11] el cuadrante de guardias de fiestas, en un corcho estrecho sobre la pantalla de métricas (coordenadas de
+ *  800 px). Tres estados por flags: Bruno ×4 (Acto I); cuatro pósits «T3000» encima (desde el Acto II, los pega Íñigo);
+ *  Bruno ×4 otra vez con la salida en valor (`ruben_libre`), y «BRAIS» a rotulador en Reyes (`pecera_reyes_brais`). */
+export const CUADRANTE = { x: 178, y: 14, w: 48, h: 15 };
+function drawCuadrante(g, view) {
+  const { x, y, w, h } = CUADRANTE;
+  const titulator = !!view.flag('acto_2_iniciado') && !view.flag('ruben_libre');
+  const reyes = !!view.flag('pecera_reyes_brais');
+  ditherOverlay(g, x + 1, y + 1, w, h, PAL.shadow, 0.45);
+  rect(g, x, y, w, h, PAL.wood[1]); rect(g, x + 1, y + 1, w - 2, h - 2, PAL.wood[4]); ditherOverlay(g, x + 1, y + 1, w - 2, h - 2, PAL.wood[2], 0.3);
+  rect(g, x + 2, y + 1, w - 4, h - 2, PAL.paper[7]); hline(g, x + 2, y + 1, w - 4, PAL.red[3]);   // el folio, con el filete rojo
+  px(g, x + 3, y + 1, PAL.gold[4]); px(g, x + w - 4, y + 1, PAL.blue[5]);                          // chinchetas
+  vline(g, x + (w >> 1), y + 2, h - 3, PAL.paper[3]); hline(g, x + 2, y + 8, w - 4, PAL.paper[3]);
+  const celdas = [[x + 3, y + 3], [x + 26, y + 3], [x + 3, y + 9], [x + 26, y + 9]];
+  celdas.forEach(([cx, cy], i) => {
+    if (titulator) {                                                                               // el pósit encima
+      rect(g, cx - 1, cy - 1, 21, 6, POSTIT.p); hline(g, cx - 1, cy + 4, 21, shade(POSTIT.p, -0.2));
+      micro(g, 'T3000', cx + 9, cy, PAL.ink[2], { align: 'center' });
+    } else if (i === 3 && reyes) micro(g, 'BRAIS', cx, cy, PAL.red[3]);                              // Reyes, a rotulador
+    else micro(g, 'BRUNO', cx, cy, PAL.ink[2]);
+  });
 }
 
 /** monitor de Yoli (§4.2): el rótulo del CMS, «PUBLICADO» (verde) mientras la pantalla grande está negra y «GUARDANDO»
@@ -751,6 +882,7 @@ function drawMesaGuardia(g) {
   rect(g, x + 9, y - 1, 2, 1, PAL.metal[3]);
   // pósit pequeño en la tapa
   rect(g, x + 18, y - 4, 5, 4, POSTIT.y); hline(g, x + 18, y - 4, 5, '#fff2a0');
+  rosconCaja(g, x + 12, y - 5, { w: 10, h: 4 });                     // [N2] el roscón de Desarrollo (atrezzo, sin abrir)
   // la silla vacía, arrimada
   chairBack(g, x + 12, y + 22, {});
   // el pósit del respaldo: «GUARDIA» (legible) y una raya debajo (el nombre)
@@ -1127,13 +1259,21 @@ const layout = {
   pecera_a_catacumba: { rect: puertaR(PD.pecera_a_catacumba), walkTo: [PD.pecera_a_catacumba[0] + 30, 108], face: 'up' },
   cartel_material: { rect: [CARTEL_LADO[0] + SDX, CARTEL_LADO[1], 46, 22], walkTo: [CARTEL_LADO[0] + SDX + 23, 108], face: 'up' },
   custodia_precinto: { rect: mueveR(SECRETARIA_RECTS.custodia_precinto, SDX), walkTo: [HATCH.x + SDX + 6, 108], face: 'up', priority: 1, draw: desplazado((g, v, t) => drawCustodia(g, v, t), SDX) },
+  // [N6] el termostato, en el muro entre el arco del Vending y la Secretaría
+  termostato: { rect: [TERMOSTATO.x - 1, TERMOSTATO.y - 1, TERMOSTATO.w + 1, TERMOSTATO.h + 1], walkTo: [312, 108], face: 'right', draw: drawTermostato },
   timbre_secretaria: { rect: mueveR(SECRETARIA_RECTS.timbre_secretaria, SDX), walkTo: [HATCH.x + SDX + 23, 108], face: 'up', priority: 2 },
   // DE WEB A DESARROLLO: coordenadas de la sala de 800 px; `mover` les suma D (rects, walkTo, at, poly y el dibujo)
   ...mover({
   // WEB
     pantalla_metricas: { rect: [176, 29, 100, 42], walkTo: [226, 112], face: 'up', draw: drawMetricas },
+    // [N11] el cuadrante de guardias, en un corcho estrecho sobre la pantalla
+    cuadrante_guardias: { rect: [178, 14, 48, 15], walkTo: [202, 110], face: 'up', priority: 1, draw: drawCuadrante },
+    // [N3] el árbol, en el rincón de la pilastra, enchufado al ladrón de la pantalla
+    arbol_navidad: { rect: [148, 60, 20, 38], walkTo: [160, 110], face: 'up', priority: 1, draw: drawArbol },
     enchufe_pantalla: { rect: [174, 72, 46, 22], walkTo: [196, 110], face: 'up', priority: 1, draw: drawEnchufe },
     sillas_con_chaqueta: { rect: [218, 64, 36, 40], walkTo: [236, 112], face: 'up' },
+    // [N2] el roscón de la guardia, en la mesa, bajo el monitor de Yoli (a la izquierda de donde ella está)
+    roscon_guardia: { rect: [ROSCON_GUARDIA.x - 1, ROSCON_GUARDIA.y - 3, 13, 10], walkTo: [268, 122], face: 'right', priority: 2, draw: drawRosconGuardia },
     figurantes_web: { rect: [254, 60, 30, 44], walkTo: [268, 112], face: 'up', draw: drawFigurantes },
     monitor_yoli: { rect: [284, 62, 22, 13], walkTo: [282, 122], face: 'up', priority: 2, draw: drawMonitorYoli },
     // ENMIENDA E4 S3: la hoja impresa «TOP» (la pinta el fondo, rect(g, 286, 47, 18, 16)); se solapa 2 px con el monitor
@@ -1144,7 +1284,10 @@ const layout = {
     chaqueta_ramirez_hotspot: { rect: [355, 84, 20, 16], walkTo: [362, 122], face: 'up', priority: 2, layer: 'sorted', zy: 113, draw: drawChaqueta },
     taza_abandonada: { rect: [368, 64, 14, 14], walkTo: [378, 120], face: 'up', priority: 1, draw: drawTaza },
     // INFOGRAFÍA
-    mesa_dibujo: { rect: [388, 60, 46, 36], walkTo: [404, 118], face: 'up', draw: drawMesaDibujo },
+    // ([N2] tanda 3: la caja empieza en 405; el roscón de Infografía ocupa la repisa de la izquierda)
+    mesa_dibujo: { rect: [405, 60, 29, 36], walkTo: [418, 118], face: 'up', draw: drawMesaDibujo },
+    // [N2] el roscón de Infografía, en la repisa de la mesa de dibujo (Leoncio queda a la derecha)
+    roscon_infografia: { rect: [ROSCON_INFO.x - 1, ROSCON_INFO.y - 3, 14, 10], walkTo: [380, 120], face: 'right', priority: 2, draw: drawRosconInfo },
     herminia_portatil: { rect: [440, 52, 42, 32], walkTo: [460, 120], face: 'up', draw: drawHerminia },
     cartel_frontera: { rect: [456, 34, 34, 19], walkTo: [470, 116], face: 'up', draw: drawCartelFrontera },
     // la cinta, en el suelo (debajo de los actores)
@@ -1158,8 +1301,8 @@ const layout = {
     taza_no: { rect: [604, 68, 13, 14], walkTo: [610, 120], face: 'up', priority: 1, draw: drawTazaNo },
     coro_desarrollo: { rect: [618, 58, 52, 38], walkTo: [644, 116], face: 'up', draw: drawCoro },
     // PNJ (docs/GUIA_REDISENO.md §10): Bruno siempre a un lado, a ≥ 24 px
-    yoli_tendencias: { at: [309, 116, 'down'], walkTo: [284, 126], face: 'right' },
-    leoncio_quesitos: { at: [434, 114, 'down'], walkTo: [410, 126], face: 'right' },
+    yoli_tendencias: { at: [309, 116, 'down'], walkTo: [274, 126], face: 'right' },   // (Navidad t4: de 284 a 274, para no tapar el roscón de la guardia)
+    leoncio_quesitos: { at: [434, 114, 'down'], walkTo: [410, 138], face: 'right' },   // (Navidad t4: más abajo, de y 126 a 138, para no tapar el roscón de Infografía; a 24 px, de lado)
     // E2 §2.6.5: donde estaba Nemesio, su mesa vacía (sin sprite): «GUARDIA: ANSELMO»
     mesa_guardia: { rect: [592, 84, 26, 30], walkTo: [628, 124], face: 'up', draw: drawMesaGuardia },
     anselmo_monolito: { at: [672, 118, 'left'], walkTo: [696, 128], face: 'left' },

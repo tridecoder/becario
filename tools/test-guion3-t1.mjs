@@ -210,7 +210,7 @@ try {
   await shot('ordenador-borrador');
   await rapido(true); await idle(); await seguir();
   for (const t of ['Con silla, el correo se ve. Ramírez, en 2019: «¿Has podido verlo?».', 'En borradores, mi respuesta: «Poder, he podido».',
-    'Nunca la mandé. La apunto.', 'Y una autorrespuesta de Brais: «Estoy fuera de la oficina desde julio».'])
+    'Nunca la mandé. La apunto.', 'Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».'])   // [N10] (Navidad, tanda 3)
     ok(await logHas(t), `ordenador de Bruno: «${t}»`);
   ok(await flag('rep_11'), 'R11 aprendida');
   await verb('mirar', 'ordenador_bruno');
@@ -391,7 +391,7 @@ try {
   step('[P9] [P14] [P15] D4: Íñigo con voz propia; «¿Evaristo? ¿Otra vez?»; créditos sin el móvil de Borja');
   await clearLog();
   await jugarHasta(49, 47);
-  for (const t of ['Estamos analizando todas las opciones. Con un framework propio.', 'Hay que poner las luces largas, Vacante. Visión 2030.',
+  for (const t of ['Estamos analizando todas las opciones. Con un framework propio.', 'El Plan Cero Papel hay que cerrarlo antes de fiestas. Es un quick win.',
     'Vacante, no es un despido: es una salida en valor.', 'Esto, entre nosotros, es confidencial. Que no salga de esta sala.',
     'Eso es un detalle sin importancia, Vacante. No escala.', '¿A cuántos días por año?', 'Eso es una filtración. Lo pongo en rojo.',
     'Me lo estás diciendo en un responder a todos.', '¿Evaristo? ¿Otra vez?'])

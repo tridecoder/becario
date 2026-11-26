@@ -16,6 +16,7 @@
 // Paleta: lila y fucsia (Marketing), ciruela y granate (Eventos), naranja melocotón (Comercial), verde oliva (pasillo).
 import { PAL, px, rect, hline, vline, frameRect, line, poly, ellipse, paint, ditherPick, ditherOverlay, glow, gradV,
   rng, hash2, shade, shadowEllipse, bevel, vignette, mug, label } from '../../../engine/draw.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
 import { drawText } from '../../../engine/font.js';
 import { nucleoGeom } from '../../lib/edificio.js';
@@ -527,6 +528,7 @@ export default {
     drawMesaMaripaz(g);
     corrido(drawPasillo)(g);
     drawPufs(g);
+    decorado(g, 'ecosistema');             // [N1] [N2] tanda 3
     luces(g);
     vignette(g, W, 144, 0.4);
   },

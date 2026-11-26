@@ -158,7 +158,7 @@ export const TOPES_E2_JUEGO = [
     txt: '«lo único / la única…» (E3 §2)' },
   { re: /\bno se (?:l[aeo]s? |me |te )?\p{L}+(?: \p{L}+){0,5}\s*[.:;,]\s*(?:y )?se (?:l[aeo]s? |me |te )?\p{L}+/giu, max: 6,
     fuera: FUERA_EVENTOS, txt: '«X no se coge. Se Y.» (E3 §2)' },
-  { re: /\bprimera vez\b/gi, max: 5, fuera: FUERA_EVENTOS, txt: '«primera vez» (E3 §2)' },
+  { re: /\bprimera vez\b/gi, max: 6, fuera: FUERA_EVENTOS, txt: '«primera vez» (E3 §2)' },   // [N12] [N4] Navidad t2: +1, Celestino («…primera vez que me invitan con tarjeta.», texto aprobado)
   { re: /\bmi primer[oa]?\b/gi, max: 6, fuera: FUERA_EVENTOS, txt: '«Mi primer/a…» (E3 §2)' },
   { re: /\bno (?:es|son|era)\s[^.!?;:]{1,45}[.:;,]\s*(?:es|son|era)\s/giu, max: 12, fuera: FUERA_EVENTOS,
     txt: '«No es X. Es Y.» (E3 §1, cuarta fórmula)' },
@@ -356,7 +356,10 @@ export const DUP_PERMITIDAS = ['Bruno Pellejo. Trece con espacios. Cabe.', '¿Y 
   'E-00: DE NADA. ESO TAMBIÉN SE DICE.', 'Ese anuncio en la espalda... se agradece. Pero lo hablamos.',
   // §2.8 (tope «Lo que diga el Lector Medio» ≤ 5): se quedan M25 (opción de la puerta de Despachos) y M24 (Hablar con el
   // Lector en la Sala, con Gervasio delante): dos gestos distintos del mismo personaje, decididos en la tabla de tics
-  'Lo que diga el Lector Medio.'];
+  'Lo que diga el Lector Medio.',
+  // [N4] Navidad, tanda 2: la pregunta de Bruno a cada excusa de la cena (Celestino, Gervasio, Begoña, Evaristo; la de
+  // Eutimio es «¿Vienes…?»): la misma pregunta a personas distintas, por guion
+  '¿Viene a la cena de Navidad?'];
 
 const filtroCadenas = (rel) => !(/[\\/]art[\\/]/.test(rel) || /flags\.js$/.test(rel) || /_plantilla/.test(rel));
 /** Cadenas de content/ con su fichero (el corpus de los topes «en todo el juego»). */

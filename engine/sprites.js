@@ -96,6 +96,9 @@ export function paperDoll(p = {}) {
     badges: 1, emblem: null, keys: null, epaulettes: null, scarfStripe: null, crumbs: null, dots: null, untucked: false,
     tieDots: null, loupe: null,       // tieDots: little marks on the tie (Evaristo's commas); loupe: magnifier on a cord
     beltRadio: null,                  // [P12] walkie en el cinturón (color del cuerpo)
+    // [N1] [N6] Navidad (versión barata): `coat` abrigo entero (cuerpo, mangas y faldón hasta media pierna, por encima de
+    // la chaqueta); `manta` manta de cuadros por los hombros ([c1, c2]); `mitones` color de los mitones (las manos)
+    coat: null, manta: null, mitones: null,
     backSign: null, backSignBorder: '#c83030',   // [E2 §4.2.3] adhesivo «SU ANUNCIO AQUÍ» en la espalda (7×5, borde rojo)
     ...p,
   };
@@ -113,9 +116,14 @@ export function paperDoll(p = {}) {
   const lip = P.lipstick || shade(P.skin, -0.4);
   const hair = [shade(P.hair, -0.35), P.hair, shade(P.hair, 0.2)];
   const r3 = c => c ? [shade(c, -0.33), c, shade(c, 0.2)] : null;
-  const shirt = r3(P.shirt), jacket = r3(P.jacket), vest = r3(P.vest), pants = r3(P.pants), shoes = r3(P.shoes), skirt = r3(P.skirt);
+  const shirt0 = r3(P.shirt), jacket0 = r3(P.jacket), vest = r3(P.vest), pants = r3(P.pants), shoes = r3(P.shoes), skirt = r3(P.skirt);
+  // [N1] con abrigo: el abrigo hace de chaqueta y deja ver, en la uve, la chaqueta (o la camisa) de debajo
+  const coat = r3(P.coat);
+  const jacket = coat || jacket0, shirt = coat ? (jacket0 || shirt0) : shirt0;
   const sleeve = jacket || shirt;
   const sleeveShort = !jacket && P.sleeves === 'short';
+  const coatLen = coat ? Math.round(legLen * 0.5) : 0;
+  const hand = (side) => (P.mitones ? (side < 0 ? P.mitones : shade(P.mitones, -0.25)) : (side < 0 ? skin[1] : skin[0]));
 
   let g;
   const R = (x, y, w, h, c) => { if (w > 0 && h > 0 && c) { g.fillStyle = c; g.fillRect(x, y, w, h); } };
@@ -429,7 +437,16 @@ export function paperDoll(p = {}) {
       }
     }
     // belt
-    if (P.untucked && !jacket && !skirt) { R(cx - (ww >> 1), waist, ww, 2, body[1]); R(cx + (ww >> 1) - 2, waist, 2, 2, body[0]); D(cx - 2, waist + 1, body[0]); }
+    if (coat) {
+      // [N1] el faldón del abrigo: se abre un poco hacia abajo; de frente, la abertura del centro
+      for (let i = 0; i <= coatLen; i++) {
+        const w = ww + 2 + Math.floor(i / 3), x0 = cx - (w >> 1);
+        R(x0, waist + i, w, 1, coat[1]); D(x0, waist + i, coat[2]); R(x0 + w - 2, waist + i, 2, 1, coat[0]);
+        if (!back) D(cx - 1, waist + i, coat[0]);
+      }
+      R(cx - ((ww + 2 + Math.floor(coatLen / 3)) >> 1), waist + coatLen, ww + 2 + Math.floor(coatLen / 3), 1, coat[0]);
+      if (!back) { D(cx - 3, tl + 5, coat[0]); D(cx - 3, tl + 10, coat[0]); }   // botones
+    } else if (P.untucked && !jacket && !skirt) { R(cx - (ww >> 1), waist, ww, 2, body[1]); R(cx + (ww >> 1) - 2, waist, 2, 2, body[0]); D(cx - 2, waist + 1, body[0]); }
     else if (!skirt) { R(cx - (ww >> 1), waist, ww, 1, shade(P.pants, -0.45)); if (!back) D(cx, waist, '#c8a040'); }
     if (P.keys && !back) { R(cx + 3, waist + 1, 2, 2, P.keys); D(cx + 4, waist + 3, shade(P.keys, -0.3)); D(cx + 2, waist + 2, shade(P.keys, 0.3)); }
     // [P12] un walkie colgado del cinturón (Íñigo en el clímax): cuerpo 3×4 con canto claro, antena y piloto rojo
@@ -447,17 +464,30 @@ export function paperDoll(p = {}) {
       const off = side < 0 ? swingA : -swingA;
       if (reach && side > 0 && !back) {
         // arm raised forward
-        R(ax, top + 1, 3, 5, sl); R(ax - 1, top + 5, 3, 3, sl); R(ax - 2, top + 7, 3, 2, skin[1]);
+        R(ax, top + 1, 3, 5, sl); R(ax - 1, top + 5, 3, 3, sl); R(ax - 2, top + 7, 3, 2, P.mitones || skin[1]);
         continue;
       }
       const len = armLen + off;
       if (sleeveShort) { R(ax, top + 1, 3, 5, sl); R(ax, top + 6, 3, len - 7, side < 0 ? skin[1] : skin[0]); }
       else R(ax, top + 1, 3, len - 2, sl);
       if (side < 0) D(ax, top + 1, (jacket || shirt)[2]);
-      R(ax, top + len - 1, 3, 2, side < 0 ? skin[1] : skin[0]);
+      R(ax, top + len - 1, 3, 2, hand(side));
       armExtras(ax, top, len, side, back);
     }
+    if (P.manta) mantaFront(back);
     if (!back && P.prop && P.prop !== 'camera') propFront(cx + (sw >> 1) - 1, top + armLen, cx - (sw >> 1) - 2);
+  }
+  /** [N6] la manta de cuadros por los hombros (Teodoro): una capa corta que tapa hombros y brazos hasta el codo. */
+  function mantaFront(back) {
+    const [c1, c2] = P.manta, w = sw + 6, x0 = cx - (w >> 1);
+    for (let yy = top - 1; yy < top + 8; yy++) {
+      const ww2 = yy === top - 1 ? w - 6 : w, xs = cx - (ww2 >> 1);
+      for (let xx = xs; xx < xs + ww2; xx++) {
+        if (!back && yy >= top + 1 && Math.abs(xx - cx + 0.5) < (yy - top) * 0.6) continue;   // se abre por delante
+        D(xx, yy, (((xx - x0) >> 1) + ((yy - top) >> 1)) & 1 ? c1 : c2);
+      }
+    }
+    R(x0, top + 7, w, 1, shade(c2, -0.35));
   }
   function hline2(x, y, w, c) { R(x, y, w, 1, c); }
   function armExtras(ax, tp, len, side, back) {
@@ -540,7 +570,8 @@ export function paperDoll(p = {}) {
     if (P.tie) R(L + sideW - 1, top + 1, 1, 7, P.tie);
     if (P.scarf) R(L + 1, top - 1, sideW, 2, P.scarf);
     if (P.badge) { R(L + sideW - 1, top + 6, 2, 3, '#f4f0e0'); }
-    if (!skirt) R(L, waist, sideW, 1, shade(P.pants, -0.45));
+    if (coat) { for (let i = 0; i <= coatLen; i++) { const w = sideW + 1 + Math.floor(i / 3); R(L - (i >> 2), waist + i, w, 1, coat[1]); D(L - (i >> 2), waist + i, coat[0]); D(L - (i >> 2) + w - 1, waist + i, coat[2]); } }
+    else if (!skirt) R(L, waist, sideW, 1, shade(P.pants, -0.45));
     // [P12] el walkie del cinturón, a la espalda (asoma por detrás de la cadera)
     if (P.beltRadio) {
       R(L - 1, waist - 1, 3, 4, P.beltRadio); R(L - 1, waist - 1, 1, 4, shade(P.beltRadio, 0.55));
@@ -553,14 +584,14 @@ export function paperDoll(p = {}) {
     if (reach) {
       R(ax - 1, top + 1, 3, 3, sleeve[1]);
       R(ax, top + 3, 7, 3, sleeve[1]); R(ax, top + 5, 7, 1, sleeve[0]);
-      R(ax + 7, top + 3, 2, 3, skin[1]);
+      R(ax + 7, top + 3, 2, 3, P.mitones || skin[1]);
     } else {
       for (let i = 0; i < armLen; i++) {
         const t = i / armLen;
         const xx = Math.round(ax + swing * t);
-        const isSkin = i >= armLen - 2 || (sleeveShort && i > 5);
-        R(xx - 1, top + 1 + i, 3, 1, isSkin ? skin[1] : sleeve[1]);
-        D(xx + 1, top + 1 + i, isSkin ? skin[0] : sleeve[0]);
+        const isHand = i >= armLen - 2, isSkin = isHand || (sleeveShort && i > 5);
+        R(xx - 1, top + 1 + i, 3, 1, isHand && P.mitones ? P.mitones : isSkin ? skin[1] : sleeve[1]);
+        D(xx + 1, top + 1 + i, isHand && P.mitones ? shade(P.mitones, -0.25) : isSkin ? skin[0] : sleeve[0]);
       }
       const hx = Math.round(ax + swing), hy = top + armLen;
       if (P.armbands) R(hx - 1, hy - 7, 3, 5, P.armbands);
@@ -583,6 +614,11 @@ export function paperDoll(p = {}) {
     if (P.badge) { const n = Math.max(1, P.badges | 0); for (let i = 1; i < Math.min(n, 4); i++) R(L + sideW - 1, top + 6 + i * 2, 2, 2, ['#c03030', '#3070c0', '#e0b030'][i % 3]); }
     if (P.neckphones) R(L + 1, top - 1, sideW - 1, 2, P.neckphones);
     if (P.untucked && !jacket && !skirt) R(L, waist, sideW, 2, (shirt)[1]);
+    if (P.manta) {
+      const [c1, c2] = P.manta;
+      for (let yy = top - 1; yy < top + 8; yy++) for (let xx = L - 2; xx < L + sideW + 1; xx++) D(xx, yy, (((xx - L) >> 1) + ((yy - top) >> 1)) & 1 ? c1 : c2);
+      R(L - 2, top + 7, sideW + 3, 1, shade(c2, -0.35));
+    }
   }
 
   function draw(ctx, anim, dir, frame) {

@@ -189,7 +189,7 @@ try {
   const quien = await G((t) => __game.log.filter(l => l.text === t).map(l => l.who), Y1);
   ok(quien.length === 1 && quien[0] === 'yoli_tendencias', `la dice Yoli (log: ${JSON.stringify(quien)}), una sola vez`);
   ok(await logHas('Plano detalle: ' + CORTE), 'el registro apunta el plano');
-  ok(s.flags.cms_vivo && await logHas('Trescientos dieciocho tickets nuevos') && await logHas('Tengo un hueco. Uno.'), 'después, como hoy: cms_vivo, los +318 y Eutimio que se gira');
+  ok(s.flags.cms_vivo && await logHas('Trescientos dieciocho dicen «el CMS ya va». Uno, «se ha apagado la Navidad».') && await logHas('Tengo un hueco. Uno.'), 'después, como hoy: cms_vivo, los +319 ([N3]) y Eutimio que se gira');
   ok(!s.detalle && s.mode === 'play' && !(await G(() => __game.game.busy)), 'el plano se cierra y vuelve el control');
 
   // ================================================================ 3b · no se repite (ya visto)

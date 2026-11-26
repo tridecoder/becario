@@ -98,7 +98,7 @@ if (content) {
     if (!(rooms[p.room].entries || {}).ascensor) err(`ascensor: la sala ${p.room} no tiene la entrada 'ascensor' en su arte`);
   }
   const reachedBy = (rid) => Object.values(rooms).some(o => (o.objects || []).some(x => x.exit && x.exit.room === rid)) || (liftRooms.includes(rid) && liftRooms.length > 1);
-  for (const [rid] of Object.entries(rooms)) if (rid !== content.game.startRoom && !reachedBy(rid)) warn(`sala ${rid}: ninguna salida lleva a ella`);
+  for (const [rid] of Object.entries(rooms)) if (rid !== content.game.startRoom && !rooms[rid].soloEscena && !reachedBy(rid)) warn(`sala ${rid}: ninguna salida lleva a ella`);
   if (!rooms[content.game.startRoom]) err('game.startRoom desconocida: ' + content.game.startRoom);
 
   // ---------------------------------------------------------------- 3. static scan of the sources

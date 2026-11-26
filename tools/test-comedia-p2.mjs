@@ -110,7 +110,7 @@ async function principal() {
     HERMINIA + 'cinta de Desarrollo · tiras: 1 · motivo: no consta', 'Coste cero, disponibilidad total. Te tengo en la matriz, Vacante.'], '7.2');
   must(!(await T.logHas('Vengo a reimaginar el perímetro.')), '7.2: E5 R4 fuera «Vengo a reimaginar el perímetro.»');
   let lg = await T.log();
-  must(lg.length <= 19, `7.2: ${lg.length} líneas (guion: 17)`);
+  must(lg.length <= 21, `7.2: ${lg.length} líneas (guion: 19: [N5] [N4] Navidad t2, +2 de la cena)`);
   must(!lg.some(l => /Diseño/.test(l.text) || l.who === 'valentin_reticula' || l.who === 'coro_desarrollo'), '7.2: Diseño, Valentín o el coro en la escena');
   must(!(await T.logHas('Las seis y media. Se ha ido todo el mundo.')), '7.2: sigue el cierre de Bruno');
   await sinNemesio('7.2');
@@ -309,8 +309,9 @@ async function principal() {
   await T.expectFlags({ pieza_escrita: true, herminia_midio: true }, 'paso 34');
   await T.expectInv(['pieza_opa'], [], 'paso 34');
   // [P11] «Herminia mide la pieza», en 7 líneas: la medición, «Quitar…», la frase de Anselmo (si no se oyó) y la salida
-  await T.musts([HERMINIA + 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobra: 26 %',
-    '¿Y quién quita un 26 %?', 'Ella no. Ella mide. Quitar siempre es de otro departamento.',
+  // [N15] [N16] Navidad, tanda 1: Herminia mide en líneas y quitar le toca al que escribe
+  await T.musts([HERMINIA + 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobran: 8',
+    '¿Y quién quita ocho líneas?', 'Ella no. Ella mide. Quitar le toca al que escribe.',
     '¿Y vosotros no usáis IA de fuera?', 'El modelo es de fuera. El prompt es de dentro.', 'Eso lo hace nuestro.',
     'A un metro de mi cinta. Fuera.', 'Uno era yo, comprobando.'], 'paso 34 (E4 S4: la prueba A/B de Yoli)');
   for (const t of ['Ya te la ha leído.', 'infografía de la opa', 'Cuatro décimas.', 'Hecha con una IA de fuera.', 'Encintar, no: aislar el componente.', 'El prompt de Herminia lo escribí yo.'])
@@ -329,7 +330,7 @@ async function principal() {
   await T.hablar('leoncio_quesitos');
   await T.opcion('¿Y esos gráficos de Anselmo en tu sección?');
   await T.opcion('Me voy.');
-  await T.musts(['Dos tiras de cinta de Desarrollo. Por debajo, la IA sigue haciendo gráficos.', HERMINIA + 'pieza_opa · ya medida · sobra: 26 %',
+  await T.musts(['Dos tiras de cinta de Desarrollo. Por debajo, la IA sigue haciendo gráficos.', HERMINIA + 'pieza_opa · ya medida · sobran: 8 líneas · sin cambios',
     'Notas de gasto generativas para Begoña.', 'Ya te lo he dicho. Lo escribí yo. En mayúsculas.',
     'Invadir, no. Desplegar capacidad.', 'Un quesito que suma 130 %. Yo los hacía de 100.'], 'tras el paso 34');
   await sinNemesio('paso 34');

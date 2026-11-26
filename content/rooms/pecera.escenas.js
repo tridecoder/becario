@@ -1,7 +1,8 @@
 // SALA `pecera` (Redacción) — ESCENAS. Paquete P2 del plan de comedia. Importado desde ./pecera.js; las escenas son
 // globales: api.scene('<nombre>').
 //   presentacion_villano   escena 7.2 (E2 §2.3.1: Íñigo, el Titulator y la IA de Leoncio; sin Valentín ni coro)
-//   pecera_parpadeo        [P4] la pantalla parpadea (pista del enchufe; primera entrada del Acto II con el CMS colgado)
+//   pecera_parpadeo        [P4] [N3] las luces del árbol y la pantalla parpadean (pista del enchufe; primera entrada del
+//                          Acto II con el CMS colgado)
 //   pecera_inigo_prescindible  [P11] Íñigo pasa a Bruno a «Prescindible» (primera entrada del Acto II con la FIRMA)
 //   pecera_apagon          Tirar enchufe_pantalla: la escalada de apagones (§4.2 + E1.7; [P11] fuera el ticket nº 3); el
 //                          primero, JUGABLE a oscuras (ENMIENDA E5 §2.2, §3.2: interceptor, ventana de 12 s, `apagonCierre`)
@@ -107,8 +108,11 @@ async function presentacionVillano(api) {
     api.cameraTo(232 + D);
     await api.anim(Y, 'reach', 700);
     await api.sayAs(Y, '¡No entra nada! El CMS, el programa de publicar, lleva dos horas colgado.');
-    // (Las luces parpadean. Entra Íñigo con un portátil plateado bajo el brazo.)
+    // (Las luces del árbol parpadean. Entra Íñigo con un portátil plateado bajo el brazo.)  [N3]
+    api.setState('arbol_navidad', 'parpadea');
     for (let i = 0; i < 2; i++) { await api.fadeOut(70); await api.fadeIn(70); }
+    await api.wait(300);
+    api.setState('arbol_navidad', null);
     const door = art.layout.pecera_a_vestibulo.walkTo || [25, 108];
     const at = SITIO_IN;
     api.placeActor(I, 'pecera', door[0] + 6, door[1] + 4, 'right');
@@ -153,7 +157,7 @@ async function presentacionVillano(api) {
     api.faceActor(L, 'down');
     api.faceActor(I, 'down');
     await talk(api, [[I, 'A las nueve, la Reunión de Dirección aprueba el Plan Cero Papel.'],
-      [I, 'Y a las nueve y cinco, brindis en Eventos. Con croquetas.'],          // [P12] siembra la noche de Pilar
+      [I, 'Y a las nueve y media, brindis en Eventos. Antes de fiestas. Con croquetas.'],   // [N5] [N4] la hora de la cena
       ['B', '¿Sin papel? Pero si mañana firmo yo en papel.']]);
     api.faceActor(I, api.player);
     await api.wait(500);
@@ -164,6 +168,11 @@ async function presentacionVillano(api) {
     await talk(api, [[I, 'Coste cero, disponibilidad total. Te tengo en la matriz, Vacante.']]);
     // (Sale hacia los Despachos.)
     const exitP = art.layout.pecera_a_pajarera.walkTo || [196, 108];
+    await api.walkActor(I, at[0] - 30, at[1]);                                  // (se para a un lado de Bruno: no le tapa)
+    // [N5] [N4] la cena tiene villano: gana con los datos del becario (el sondeo de la cena)
+    await talk(api, [['B', 'A las nueve y media es la cena de Navidad.']]);
+    api.faceActor(I, api.player);
+    await talk(api, [[I, 'Lo sé. He visto tu sondeo: a esa hora no tiene nadie nada.']]);
     await api.walkActor(I, at[0] - 190, at[1]);
     api.placeActor(I, 'pecera', exitP[0] + 150, at[1], 'left');
     api.cameraTo(exitP[0] + 60);
@@ -428,18 +437,25 @@ async function parpadeo(api) {
       await encuadre(api, 676);                        // la pantalla de métricas y el monitor de Yoli, en plano
       api.setState('monitor_yoli', 'guardando');      // (en el monitor de Yoli: GUARDANDO…)
       await api.wait(900);
+      // [N3] lo que lo dispara a la vista son las luces del árbol: un parpadeo largo, y la pantalla, en el mismo ladrón,
+      // se queda en negro con ellas un segundo
+      api.setState('arbol_navidad', 'parpadea');
+      await api.wait(700);
       api.sfx('click');
+      api.setState('arbol_navidad', 'apagado');
       api.setState('pantalla_metricas', 'negra');     // (la pantalla parpadea y se queda en negro un segundo)
       await api.wait(450);
       api.sfx(PLIN); api.setState('monitor_yoli', 'publicado');   // (PLIN. PUBLICADO.)
       await api.sayAs(Y, '¡Ha entrado una pieza!');
       api.sfx('click');
-      api.setState('pantalla_metricas', null);        // (la pantalla vuelve a encenderse)
+      api.setState('pantalla_metricas', null);        // (vuelven las luces; vuelve la pantalla)
+      api.setState('arbol_navidad', null);
       api.setState('monitor_yoli', 'guardando');
       await api.wait(500);
       await api.sayAs(Y, '...Ya no va.');
     });
   } finally {
+    api.setState('arbol_navidad', null);
     api.setState('pantalla_metricas', null);
     api.setState('monitor_yoli', null);
     api.cameraFollow();
@@ -489,9 +505,9 @@ async function herminiaMide(api) {
     // (Pitido. Entre la cinta, la pantalla de Herminia se enciende.)
     api.sfx('beep');
     await api.wait(300);
-    await talk(api, [['H', 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobra: 26 %']]);
+    await talk(api, [['H', 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobran: 8']]);   // [N16]
     api.faceActor(L, api.player);
-    await talk(api, [['B', '¿Y quién quita un 26 %?'], [L, 'Ella no. Ella mide. Quitar siempre es de otro departamento.']]);
+    await talk(api, [['B', '¿Y quién quita ocho líneas?'], [L, 'Ella no. Ella mide. Quitar le toca al que escribe.']]);   // [N15]
     // (Anselmo cruza la cinta y llega a la mesa. Segunda vuelta de cinta. Rasss. Estado cinta_2.)
     await anselmoALaMesa(api);
     await api.anim(A, 'reach', 600);

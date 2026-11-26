@@ -15,6 +15,7 @@ import * as kit from '../../lib/kit.js';
 import { nucleoGeom } from '../../lib/edificio.js';
 import { sevenSeg } from './lib-vestibulo-micro.js';
 import { drawText } from '../../../engine/font.js';
+import { cajasAplastadas, rosconCaja, decorado } from './lib-navidad.js';
 
 const W = 320, FL = 94;
 const N = nucleoGeom('cpd', FL);
@@ -262,6 +263,16 @@ function nidoRuben(g, x, y, w, h, libre, t) {
   // pósit «Gracias, Tadeo» pegado por dentro
   rect(g, x + 20, y + 31, 7, 6, '#f0e050'); hline(g, x + 21, y + 33, 5, PAL.ink[3]); hline(g, x + 21, y + 35, 4, PAL.ink[3]);
   sillaPlegable(g, x + 2, y + h - 4);
+  // [N2] las catorce habas de Brais, en fila en el suelo del armario (de los roscones de los proveedores)
+  for (let k = 0; k < 14; k++) { px(g, x + 3 + k * 2, y + h - 13, PAL.paper[6]); px(g, x + 3 + k * 2, y + h - 12, PAL.wood[4]); }
+}
+/** [N2] Las catorce cajas de roscón, vacías y aplastadas, apiladas junto al 27 (Actos I-II; en el Acto III se recogen). */
+export const CAJAS = { x: 149, y: 90 };
+function drawCajasRoscon(g, view) {
+  if (view.flag && view.flag('acto_3_iniciado')) return;
+  shadowEllipse(g, CAJAS.x + 8, CAJAS.y + 2, 10, 2, 0.5);
+  cajasAplastadas(g, CAJAS.x, CAJAS.y, 14);
+  rosconCaja(g, CAJAS.x + 1, CAJAS.y - 18, { w: 14, h: 4, abierta: true });          // la de arriba, abierta por dentro
 }
 /** [P12] [P14] La silla 112 de Eventos: plegable, granate como las de la Sala Polivalente, con su cruz de cinta pegada a
  *  las patas (la pista visible de la 112). (x, fy) = esquina izquierda de las patas, en el suelo del armario. */
@@ -766,6 +777,8 @@ const layout = {
   regleta_r3: { rect: [REG.x - 1, REG.y - 1, REG.w + 2, REG.h + 2], walkTo: [96, 108], face: 'right', priority: 2,
     sprites: { encendida: (g, v, t) => drawRegleta(g, v, t), apagada: (g, v, t) => drawRegleta(g, v, t), default: (g, v, t) => drawRegleta(g, v, t) } },
   rejilla_cpd: { rect: [112, 121, 36, 15], walkTo: [130, 116], face: 'down', cache: true, draw: (g) => drawRejilla(g) },
+  // [N2] las cajas de roscón vacías, junto al 27 (entre el regletero y el armario; Actos I-II)
+  cajas_roscon: { rect: [147, 72, 22, 19], walkTo: [134, 110], face: 'right', priority: 1, draw: (g, v) => drawCajasRoscon(g, v) },
   carro_kvm: { rect: [144, 90, 28, 36], layer: 'sorted', zy: 125, prop: true, draw: (g, v, t) => drawCarro(g, v, t) },
   // Paco, SENTADO tras su mesa (la mesa le tapa de la cintura abajo); Bruno le habla desde la izquierda, de perfil
   paco_ticket: { at: [277, 96, 'down'], pose: 'sentado', walkTo: [246, 126], face: 'right' },
@@ -787,7 +800,7 @@ export default {
   ],
   entries: { vestibulo: N.ascensor.entrada, ascensor: N.ascensor.entrada },
   layout,
-  draw(g) { paintBackground(g); },
+  draw(g) { paintBackground(g); decorado(g, 'cpd'); },   // [N1] tanda 3
   foreground(g) { foreground(g); },
   animate(g, view, t) { animateLeds(g, view, t); },
   overlay(g, view, t) {

@@ -36,6 +36,10 @@ export const ADENDA_FLAGS = [
   'ecosistema_interstitial', 'pantalla_comercial_n', 'bruno_con_banner',
   // ENMIENDA E4 §3bis.7 (Discover y el titulador): `str` empieza en '' y `int` en 0
   'discover_ganador', 'opa_posit',
+  // NAVIDAD · tanda 1 ([N15] [N-FAX]): el recorte y la hoja del fax (contadores a 0, booleanos a false)
+  'catacumba_tecla2', 'catacumba_presentado', 'catacumba_corta_tu', 'catacumba_monton', 'catacumba_monton_no', 'catacumba_monton_begona', 'catacumba_cuadernillo',
+  // NAVIDAD · tanda 2 ([N4]): el patrocinio de la cena
+  'cena_patrocinada', 'movil_cena_n',
   // ENMIENDA E5 §2 (I1): booleanos a false y `columna_kanban` (str) a ''
   'sala_becario_sin_turno', 'gertrudis_pregunta', 'vio_pegatina_fax', 'album_validado', 'columna_kanban',
   // ENMIENDA E7 (I1)
@@ -139,7 +143,7 @@ export default {
   eventos_falta_112: 'bool · [P12] · eventos · Pilar dice que falta la 112 (1.ª «¿Cuántas sillas hay?» o la entrada del Acto III) · pajarera (Íñigo, «¿Se llevó usted una silla de Eventos?»)',
   eventos_acto3_entrada: 'bool · [P12] · eventos · primera entrada del Acto III («La 112, sin aparecer», la trituradora) · pistas (álbum → silla de Pilar)',
   silla_112_vista: 'bool · [P12] [P14] · cpd · Mirar silla_armario o a Brais «¿De dónde es esa silla?» · eventos (abre «Creo que sé dónde está tu 112.»), pistas',
-  pilar_nego_album: 'bool · [P12] · eventos · Pilar, «¿Me prestas el álbum?»: «Hoy no» (la trituradora, 21:04) · eventos (la repetición), pistas',
+  pilar_nego_album: 'bool · [P12] · eventos · Pilar, «¿Me prestas el álbum?»: «Hoy no» (la trituradora, 21:00) · eventos (la repetición), pistas',
   eventos_album_dado: 'bool · [P12] · eventos · Pilar da el álbum («…Entonces se sentó.», la 112 encontrada) · eventos (recuento, croqueta, arte), cpd, pistas',
 
   // ---------------------------------------------------------------- ascensor con botonera (content/lib/ascensor.js)
@@ -147,7 +151,7 @@ export default {
   ascensor_negativas_n: 'int · común (lib/ascensor.js) · +1 por planta denegada · rotación de las negativas',
 
   // ---------------------------------------------------------------- el móvil de Bruno (content/lib/movil.js)
-  movil_leidos: 'int · común (lib/movil.js) · bits de los correos leídos en el móvil (0-2 RV: de Tadeo, 3-6 Evaristo, 8-10 fijos, 11 «CONFIRMADO» de Pilar) · el menú del móvil',
+  movil_leidos: 'int · común (lib/movil.js) · bits de los correos leídos en el móvil (0-2 RV: de Tadeo, 3-6 Evaristo, 7 y 12 la cena [N4], 8-10 fijos, 11 «CONFIRMADO» de Pilar) · el menú del móvil',
   // [coherencia] quién ha convocado a Bruno a Controlling y los correos de Evaristo que han llegado de verdad
   evaristo_convoco: "str · común (game.js L2; administracion Begoña) · '' | 'llamada' (L2) | 'begona' (B_EJEMPLAR, sin L2) · administracion («¿Para qué me ha llamado?»), ficha",
   evaristo_correos: "str · común (lib/movil.js) · correos de Evaristo llegados, en orden: '1@k,2@k,3@k,G@k' (k = RV: de Tadeo ya llegados); 'g' = el de agradecimiento, prometido · bandeja del móvil",
@@ -189,6 +193,19 @@ export default {
   columna_kanban: "str · PB · pecera · salida(api): 'salida' ('' sin columna, §2.5.5; [P12] la otra palabra ya no existe) · PB (arte del kanban, Mirar kanban)",
   // ---------------------------------------------------------------- ENMIENDA E7 (I1)
   oyo_papel_begona: 'bool · E7 · catacumba (Aurora, «¿De dónde saco papel…?») o administracion (Begoña, «¿Me da unos folios?») · items.js (ficha: FIRMA)',
+  // ---------------------------------------------------------------- NAVIDAD · tanda 1 ([N15] el recorte, [N-FAX] la hoja)
+  // (empiezan a 0 / false en cada partida: `ADENDA_FLAGS`; una partida guardada sin `catacumba_monton` es del juego
+  // anterior y game.js `migrarPartida` los pone)
+  catacumba_tecla2: 'bool · N15 · catacumba · tecla 2 del fax probada: la pieza, devuelta por triplicado · administracion (pared), migración',
+  catacumba_presentado: 'bool · N-FAX · catacumba · la presentación: «No.» y el piloto SIN PAPEL (no queda pendiente) · catacumba',
+  catacumba_corta_tu: 'bool · N15 · catacumba · Dar la pieza a Teodoro: «…Corta tú.» (la 2.ª vez, el corte) · items.js (ficha: PIEZA)',
+  catacumba_monton: 'int · N-FAX · engine/hoja.js (ancla del fax) · hojas caídas al montón del suelo; 0 al grapar (7.3a) · arte (4 estados)',
+  catacumba_monton_no: 'bool · N-FAX · catacumba · en el montón solo está la hoja del «No.» · Mirar el montón',
+  catacumba_monton_begona: 'bool · N-FAX · engine/hoja.js (estilo administracion `marca`) · hojas de Administración en el montón · Mirar',
+  catacumba_cuadernillo: 'bool · N-FAX · catacumba · 7.3a: el montón grapado, «PELLEJO, B.» · el cuadernillo (estantería)',
+  // ---------------------------------------------------------------- NAVIDAD · tanda 2 ([N4] la cena, [N11] [N12] [N3])
+  cena_patrocinada: 'bool · N4 · ecosistema · Maripaz, tras el D1: «Siestatón: faldón en el menú» · epílogo (el menú lleva faldón)',
+  movil_cena_n: 'int · N4 · lib/movil.js · lecturas del hilo de la cena (rota la respuesta que enseña) · el móvil',
   // también prefijos reservados del motor: obj:<objetivo> (api.objetivo.marcar), obj:hora, ambient:<sala>.<id>
 
   // ---------------------------------------------------------------- réplicas del duelo (§6.3 + adenda 7.1)

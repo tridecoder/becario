@@ -23,6 +23,7 @@ import ecosistema from './rooms/ecosistema.js';
 import eventos from './rooms/eventos.js';
 import administracion from './rooms/administracion.js';
 import cpd from './rooms/cpd.js';
+import meson from './rooms/meson.js';                 // [N14] solo el epílogo (sin salidas)
 
 export default {
   game,
@@ -30,7 +31,7 @@ export default {
   items: [items],
   duels: [duelo],
   flags: [flags],
-  rooms: [vestibulo, pecera, office, catacumba, pajarera, sala_amazonas, ecosistema, eventos, administracion, cpd],
+  rooms: [vestibulo, pecera, office, catacumba, pajarera, sala_amazonas, ecosistema, eventos, administracion, cpd, meson],
   dialogs: [],
   music: [],
   sfx: [],

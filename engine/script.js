@@ -6,6 +6,7 @@ import * as Detalle from './detalle.js';
 import { itemIconCanvas } from './ui.js';
 import * as Fx from './efectos.js';
 import * as Obj from './objetivos.js';
+import * as Hoja from './hoja.js';
 
 function pick(arr) { return Array.isArray(arr) ? arr[Math.floor(Math.random() * arr.length)] : arr; }
 
@@ -73,10 +74,20 @@ export function makeApi(game, ctx = {}) {
         await game.speak(null, l, { blocking, at: [cx, top - 2], color: opts.color || d.color || '#e8e8e8', who: d.id, ...(amb ? { ambient: true } : {}), ...opts });
       }
     },
+    /** [N-FAX] HOJA (engine/hoja.js): lo que dice un aparato con papel sale impreso en una hoja que sube por su ranura,
+     *  línea a línea en matricial, y cae al montón. Una hoja por turno: `lines` (texto o lista) van en la misma.
+     *  opts: estilo, inserto, teclea, timbre, copias, lineMs, ms, desborda, cuelga, destino. Ver la cabecera de hoja.js. */
+    hoja: async (objId, lines, opts = {}) => {
+      if (gone()) return;
+      if (amb && !(await Fx.waitQuiet(game, gone))) return;
+      await Hoja.decir(game, api, objId, lines, { blocking, ...(amb ? { ambient: true } : {}), ...opts });
+    },
+    /** [N-FAX] La pantallita del aparato (sobre la ranura): `text` durante `ms` («SIN PAPEL · EN MEMORIA: 2»). */
+    hojaPantalla: (objId, text, ms, opts) => Hoja.pantalla(game, objId, text, ms, opts),
     /** PANTALLA DE UN OBJETO (ENMIENDA E2 §2.2, §3.1, §4.4): como `sayFrom`, pero con el prefijo y el color que el juego
      *  registra para ese objeto en `game.js` → `pantallas` (p. ej. `herminia_portatil` → «HERMINIA (IA) › », #FF8C3C).
      *  Si el texto ya empieza por «›», no se duplica. opts: los de sayFrom (`prefijo` y `color` mandan sobre el registro).
-     *    await api.pantalla('herminia_portatil', 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobra: 26 %');
+     *    await api.pantalla('herminia_portatil', 'tu pieza · 31 líneas · hueco de la página 7: 23 · sobran: 8');
      *    → «HERMINIA (IA) › tu pieza · 31 líneas · …» */
     pantalla: async (objId, text, opts = {}) => {
       const R = ((game.G.pantallas || {})[objId]) || {};

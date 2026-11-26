@@ -10,6 +10,7 @@ import {
   PAL, mix, shade, rect, hline, vline, frameRect, line, px, poly, ellipse, paint, gradV, gradH, bevel, noise, hash2,
   ditherOverlay, ditherPick, glow, vignette, shadowEllipse, trashBin, floorTiles,
 } from '../../../engine/draw.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
 
 const W = 320;
@@ -192,6 +193,14 @@ function corkboard(g) {
   poly(g, [[tx, y + h], [tx + 8, y + h], [tx + 10, y + h + 7], [tx + 3, y + h + 8], [tx - 2, y + h + 4]], PAL.paper[6]);
   for (let ly = y + h + 1; ly < y + h + 7; ly += 2) hline(g, tx + 1, ly, 6, PAL.ink[3]);
   rect(g, tx + 1, y + 1, 6, 2, PAL.red[3]);   // «RE: RE: RE:»
+  // [N9] encima, clavada, la tira de «RE: RE: RE: Felices fiestas» (cuarenta respuestas): más larga, hasta el zócalo
+  const fx = tx + 4, fy = y - 1, fl = h + 18;
+  ditherOverlay(g, fx + 1, fy + 2, 10, fl, PAL.ink[0], 0.35);
+  rect(g, fx, fy, 10, fl, PAL.paper[7]); vline(g, fx + 9, fy, fl, PAL.paper[4]);
+  rect(g, fx + 1, fy + 1, 8, 6, PAL.red[3]); kit.micro(g, 'RE', fx + 2, fy + 1, PAL.paper[7]);
+  for (let ly = fy + 9; ly < fy + fl - 1; ly += 2) hline(g, fx + 1 + (ly % 5 === 0 ? 2 : 0), ly, 7 - (ly % 5 === 0 ? 2 : 0), ly % 7 === 0 ? PAL.leaf[4] : PAL.ink[3]);
+  poly(g, [[fx, fy + fl], [fx + 10, fy + fl], [fx + 12, fy + fl + 5], [fx + 2, fy + fl + 6]], PAL.paper[6]);   // la punta, doblada
+  px(g, fx + 5, fy, PAL.leaf[5]); px(g, fx + 5, fy + 1, PAL.leaf[3]);                                          // chincheta verde
   kit.cantoVivo(g, x - 2, y - 2, 24, h + 4);
   // porra del garaje (hoja grapada con columnas a boli) sobre el corcho
   const px0 = x + 17, py0 = y + 3;
@@ -451,7 +460,7 @@ export default {
   ],
   entries: { pecera: [30, 112, 'right'] },
   layout,
-  draw(g) { paintBackground(g); },
+  draw(g) { paintBackground(g); decorado(g, 'office'); },   // [N1] tanda 3
   foreground(g) { foreground(g); },
   animate(g, view, t) { animateOffice(g, view, t); },
   overlay(g, view, t) { drawEmision(g, view, t); },

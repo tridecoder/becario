@@ -41,7 +41,7 @@ const M = {      // §8.2: la meta en la voz de Bruno (qué quiere ahora, nunca 
   fuente: 'Un fax anónimo y una nota con reverso. Dos fuentes, si alguien las contrasta.',
   firma: 'Teodoro no firma a nadie de la web. Habrá que contestarle mejor que él.',
   pieza: 'Ya tengo fuente. Falta escribir la pieza, y tengo silla para hacerlo.',
-  recorte: 'Mi pieza tiene 31 líneas y el hueco, 23. Alguien tiene que cortar.',
+  recorte: 'Mi pieza tiene 31 líneas y el hueco, 23. Sobran ocho, y Teodoro solo mide.',   // [N15]
 };
 
 // [bloqueos] niveles 1-3: el 1 sugiere, el 2 dice quién o dónde, el 3 (Bruno al colgar) dice sitio, objeto y verbo.
@@ -151,10 +151,11 @@ export const OBJETIVOS = [
     '¿Y has escrito ya? Siéntate en tu silla y escribe.',
     'Lo de escribir, en tu mesa. Que te ha costado la silla.',
     ['Escribe en tu máquina, hijo, que lo entienda tu abuela.', 'Redacción: Usar mi ordenador. A escribir.']] },
-  { id: 'recorte', acto: 2, hecho: 'pieza_recortada', activo: 'pieza_escrita', salas: ['catacumba', 'administracion'], meta: M.recorte, niveles: [
-    'Si te sobra, dáselo a quien corta. La que me hace los bajos no pregunta.',
-    'La de la ventanilla no lee: corta. Y el fax llega a todas partes.',
-    ['Mándaselo a la que corta, por la máquina o en mano.', 'Redacción de papel: la pieza al fax, tecla 2. O en mano, a Begoña.']],
+  // [N15] [N17] el corte lo hace Bruno, por abajo, con el tipómetro de Teodoro (Redacción de papel)
+  { id: 'recorte', acto: 2, hecho: 'pieza_recortada', activo: 'pieza_escrita', salas: ['catacumba'], meta: M.recorte, niveles: [
+    'Cuando a tu abuelo le sobraba pantalón, lo cortaba él. Por el bajo.',
+    'El señor del fax tiene una regla para medir. Te la deja.',
+    ['Corta lo de abajo, hijo. Con su regla.', 'Redacción de papel: la pieza con el tipómetro. Las ocho de abajo.']],
     // E1.4.1: con `herminia_midio`, antes del nivel 1
     previa: { si: 'herminia_midio', nivel: 1, abuela: 'Hasta la maquinita de los dibujos sabe cuánto te sobra, hijo.' } },   // E2 §10.3
   { id: 'cierre', acto: 2, hecho: 'pagina_cerrada', activo: ['casilla_hueco', 'casilla_fuente', 'casilla_firma', 'pieza_recortada'], salas: ['*'], meta: M.cierre, niveles: [
@@ -171,12 +172,12 @@ export const OBJETIVOS = [
     activo: 'ruben_encontrado', salas: ['eventos', 'cpd'], meta: M.baja, niveles: [
     'Para que dejen irse a alguien, hay que demostrar que estuvo.',
     'Las fotos de las fiestas las guarda la que las organiza.',
-    ['Sube a ver a la de las fiestas, hijo, y escúchala. Algo le falta.', 'Eventos: ver a Pilar antes de las 21:04. El álbum está en su trituradora.']] },
+    ['Sube a ver a la de las fiestas, hijo, y escúchala. Algo le falta.', 'Eventos: ver a Pilar antes de las nueve. El álbum está en su trituradora.']] },
   // [P12] [P14] [P15] «La silla de Pilar» (aprobado en [P15]; aquí porque sin él el álbum quedaba sin orientación): desde
   // que Pilar cuenta al entrar que le falta la 112 (o desde su negativa) hasta tener el álbum. Sin mirar la silla del
   // armario (ni preguntarle a Brais), la abuela manda a la silla; con eso, a Pilar.
   { id: 'silla_pilar', acto: 3, hecho: tieneAlbum, activo: (api) => !!api.flag('ruben_encontrado') && (!!api.flag('eventos_acto3_entrada') || !!api.flag('pilar_nego_album')),
-    salas: ['eventos', 'cpd'], meta: 'El álbum va a la trituradora a las 21:04. Y a Pilar le falta una silla.', niveles: SILLA_PILAR,
+    salas: ['eventos', 'cpd'], meta: 'El álbum va a la trituradora a las 21:00. Y a Pilar le falta una silla.', niveles: SILLA_PILAR,
     sub: [
       { si: ['silla_112_vista', 'pilar_nego_album'], meta: NEGATIVA, niveles: SILLA_PILAR_VISTA },
       { si: 'silla_112_vista', niveles: SILLA_PILAR_VISTA },
@@ -243,7 +244,7 @@ export function actoActual(api) {
  *  crítica 3 · N1: dónde se aprende cada réplica (flag → [abuela, nivel 2-3; Bruno al colgar, nivel 3: sitio y objeto]).
  *  Si cambia dónde se aprende una réplica (content/flags.js, descripción de `rep_XX`), se cambia aquí. */
 export const DONDE = {
-  rep_01: ['En el cuarto del café hay un corcho con cartas. Léelo, que es gratis.', 'Vending: Mirar el tablón. El hilo del yogur.'],
+  rep_01: ['En el cuarto del café hay un corcho con cartas. Léelo, que es gratis.', 'Vending: Mirar el tablón. El hilo de Felices fiestas.'],   // [N9]
   rep_02: ['La del boli rojo y el del fax no se hablan. Pregúntale por qué.', 'Redacción de papel: a Aurora, por qué no se habla con Teodoro.'],
   rep_03: ['La cafetera esa cuenta chismes si la saludas, hijo.', 'Vending: «Buenas noches, Gertrudis», el primer chisme.'],
   rep_04: ['A esa cafetera salúdala otra vez, hijo, que le quedan chismes.', 'Vending: saludar otra vez a Gertrudis. Suelta todos los chismes.'],

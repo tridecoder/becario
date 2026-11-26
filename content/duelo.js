@@ -26,7 +26,8 @@ export default {
     { id: 'R09', flag: 'rep_09', attack: 'Ese dato está sacado de contexto.', reply: 'Claro que lo saqué. El contexto no cabía en la pieza.' },
     { id: 'R10', flag: 'rep_10', attack: 'Estamos analizando todas las opciones.', reply: 'O sea, que no sabéis qué hacer, pero en tabla dinámica.' },
     { id: 'R11', flag: 'rep_11', attack: '¿Has podido verlo?', reply: 'Poder, he podido.' },
-    { id: 'R12', flag: 'rep_12', attack: 'Hay que poner las luces largas.', reply: 'Puestas. Ahora se ve perfectamente que no hay carretera.' },
+    // [N13] R12 nueva («Luces largas» chocaba en Navidad con las luces del árbol)
+    { id: 'R12', flag: 'rep_12', attack: 'Esto hay que cerrarlo antes de fiestas.', reply: 'Antes de fiestas es después de Reyes.' },
     { id: 'R13', flag: 'rep_13', attack: 'No es un despido: es una salida en valor.', reply: '¿A cuántos días por año?' },
     { id: 'R14', flag: 'rep_14', attack: 'Esto lo podemos ver en una reunión rápida.', reply: 'Perfecto. ¿Te va en marzo? Es cuando acaban las rápidas.' },
     // adenda 7.1: solo las usa D4 (Íñigo), al final del mazo
@@ -67,7 +68,7 @@ export default {
       R05: '...Se ha... se ha enviado solo.' },
     inigo: {
       R10: 'Interesante. Lo pongo en azul.',
-      R12: '...Eso es una visión muy pesimista de la carretera.',
+      R12: '...Reyes no estaba en mi roadmap.',   // [N13]
       R13: [['inigo_sinergia', 'Eso lo escribió alguien brillante.'], ['ruben', 'Yo. Perdón.']],
       R15: [['inigo_sinergia', '...Brais, ¿tú le has contado algo?'], ['ruben', 'TODO. Se me escapa todo.']],
       R16: 'Esa coma no estaba en mi framework.',

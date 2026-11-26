@@ -4,7 +4,7 @@
 //   - fuera las líneas tachadas enteras (texto, viñetas, filas de tabla, el diagrama viejo);
 //   - fuera los trozos tachados dentro de una línea, y los separadores « · » o « / » que quedan huérfanos;
 //   - fuera las secciones cuyo encabezado está tachado (lo que queda dentro son notas sobre lo quitado);
-//   - fuera las notas que solo cuentan qué texto viejo se ha tachado (lista NOTAS_FUERA, abajo);
+//   - fuera las notas que solo cuentan qué texto viejo se ha tachado (lista NOTAS_FUERA, abajo; la de la ronda en curso);
 //   - fuera los encabezados que se quedan sin contenido y las viñetas o números vacíos;
 //   - listas numeradas renumeradas.
 // No toca la propuesta. Con --check solo comprueba que la copia está al día (exit 1 si no).
@@ -20,58 +20,15 @@ const DST = path.join(root, 'docs', 'GUION_PROPUESTA_LIMPIO.md');
 // Notas que solo dicen qué se ha tachado (se identifican por un trozo literal de su texto).
 // Las notas que explican una regla nueva, una condición o un motivo se quedan.
 const NOTAS_FUERA = [
-  'El micropuzle de la silla 113 se va: la silla que importa ahora',
-  'Este primer esquema es el de hoy y queda sustituido entero',
-  'En el diagrama, el nodo de Pilar decía',
-  'El ejemplo cambia porque «Encintar, no: aislar el componente»',
-  'Se quita «Sistemas no atiende»: el CMS ya no es su llave.',
-  'Se quita «Sistemas no atiende»: Sistemas atiende siempre.',
-  'Fuera la nota «La coma de Evaristo, a Aurora»',
-  'Fuera el camino alternativo del ticket nº 3 (ver *II.1*)',
-  'Fuera la variante del ticket nº 3.',
-  'Fuera la variante de la otra palabra: la columna solo puede ser',
-  'Inalcanzable: el rotulador llega siempre con el D1',
-  'Fuera los tirones 3.º y 4.º',
-  'Fuera la variante «CMS ya arreglado arriba»',
-  'Referencia: el clímax es la III.6',
-  'La línea del medio cruasán, que era una de las cuatro salidas',
-  'Se va con el micropuzle de la silla 113.',
-  'Evaristo entrega el correo él mismo: fuera «dudo de mi propia coma»',
-  'Fuera «Envíelo» (Evaristo ya lo ha dado)',
-  'Fuera el faldón de Comercial: era el cuarto golpe',
-  'El contagio de titulares sale de la escena automática',
-  'La L4 se adelanta al principio del Acto III (antes de encontrar a Brais).',
-  '«Bueno, una» chocaba con el álbum',
-  'La crisis de la 113 se va con su micropuzle',
-  'Fuera la cena de Navidad: Brais entró en julio. Ya estaba en el juego.',
-  'Brais entró en julio: no pudo salir en la cena de Navidad.',
-  'El «cincuenta y seis» chocaba con el recuento nuevo',
-  'Fuera la opción de la otra palabra.',
-  'Solo queda una palabra buena.',
-  'Fuera la variante de la otra palabra; las líneas de SALIDA EN VALOR',
-  'El pósit ya está en «Prescindible» desde la FIRMA (ver *II.7*): fuera el gesto.',
-  'Quedan tres llamadas: fuera la L3 y la L5',
-  'Fuera la L3: no aportaba nada',
-  'Fuera la L5: «el momento oportuno»',
-  'Fuera: es uno de los cinco avisos del armario 27',
-  'El título decía «tres» y la lista tiene ya cuatro',
-  'Variante inalcanzable: el atasco ya no es jugable',
-  'Dos variantes inalcanzables: el rotulador llega siempre',
-  'El titular contaba el tercer tirón',
-  // [P9]: notas de la lista de réplicas que solo dicen que la réplica (o el ataque) ha cambiado
-  'Cambian ataque y réplica. El sitio no cambia (Aurora).',
-  'Cambia la réplica. En el chisme ataca Gervasio; en el D3',
-  'Cambian ataque y réplica. En el chisme ataca Maripaz (antes Gervasio).',
-  'Cambia la réplica. El chisme de Celestino pasa a ser un correo',
-  'Cambian ataque y réplica. El sitio no cambia (el fax enmarcado',
-  '> NOTA: [P9] Cambia la réplica.',
-  'Cambia la réplica, larga y corta (antes, corta',
-  'Cambian ataque y réplica, y el rótulo del sitio',
-  'Cambia la réplica. En el chisme ataca Maripaz y contesta Begoña.',
-  // [P15]: R06 vuelve a la de hoy; estas notas solo cuentan que se tacha lo de [P9]
-  'R06 vuelve a la de hoy: el texto del fax enmarcado',
-  'R06 vuelve a la de hoy, ataque y réplica.',
-  'Vuelve la reacción de hoy con R06; las de R02 y R09 no cambian.',
+  // Ronda de Navidad ([N1]–[N16], [N-FAX]): notas que solo dicen que algo se ha tachado o que solo cambia una cifra.
+  '> NOTA: [N5] Solo cambia la hora',
+  '> NOTA: [N16] Sin porcentaje.',
+  '> NOTA: [N16] Herminia mide en líneas.',
+  '> NOTA: [N10] Solo cambia la fecha de la autorrespuesta de Brais.',
+  '> NOTA: [N9] Solo cambia la fuente; la pareja no cambia.',
+  '> NOTA: [N15] [N16] Fuera la escena: Begoña ya no corta piezas',
+  '> NOTA: [N5] Cambia la hora del brindis y entra la cena; el paso no cambia.',
+  '> NOTA: [N9] Cambia la nota de Bruno (y la pista de la libreta)',
 ];
 
 const STRUCK_LINE = /^(\s*)(?:- |\d+\. |\| )?~~.*~~(?: \|)?\s*$/;       // línea tachada entera

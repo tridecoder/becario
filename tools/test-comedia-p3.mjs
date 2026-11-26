@@ -231,8 +231,8 @@ try {
   await clearLog();
   await shotDuring('fax-vomita', () => G(() => __game.doVerb('usar', 'fax', 'copias_rechazadas')), [3400, 7000]);
   await R.check({ flags: ['fax_con_papel'], tiene: ['mensaje_fp'], notiene: ['copias_rechazadas'] });
-  ok(await logHas('18:01. RESPUESTA A AURORA') && await logHas('18:42.') && await logHas('18:55.') && await logHas('19:10. RESPUESTA A TODO LO DEMÁS') && await logHas('19:12. BENITA'),
-    'con tres intentos: las cuatro respuestas atrasadas + la Benita');
+  ok(await logHas('18:01. RESPUESTA A AURORA') && await logHas('RESPUESTA A «¿HOLA?»: NO.') && await logHas('RESPUESTA A «¿ME OYE?»: SÍ. POR DESGRACIA.') && await logHas('RESPUESTA A TODO LO DEMÁS') && await logHas('19:12. BENITA')
+    && !(await logHas('18:42.')), 'con tres intentos: las cuatro respuestas atrasadas + la Benita ([N17] las de Bruno, sin hora fija)');
   ok(await logHas('nadie le había dado papel') && await logHas('MÍO, TODO LO DEMÁS'), 'Aurora y el «ESE NO ES MÍO» de F.P.');
   ok((await G(() => __game.state().objects['catacumba.fax'])).state === 'con_papel', 'el fax queda con_papel');
   await R.run(['verbo', 'mirar', 'mensaje_fp']);
@@ -301,12 +301,12 @@ try {
   await R.check({ flags: ['duelo_teodoro_ganado', 'casilla_firma'] });
   ok(await logHas('ESTOY FUERA DE LA OFICINA') && !(await logHas('ANTEAYER, EN PLOMO')), 'paso 36 (E6): D2 ganado con tres aciertos (R09 corta) y el manual (sin R03), casilla_firma');
 
-  step('Paso 35 · golpe B: la pieza viaja por fax (teclas 1, 3 y 2) y la factura ([P11] sin el faldón de Comercial)');
+  step('Paso 35 · las tres teclas del fax ya no cortan: orientan ([N15] [N16]); el corte, con el tipómetro (Navidad, tanda 1)');
   await setFlags({ casilla_hueco: true, pieza_escrita: true });
   await give('pieza_opa');
   await clearLog();
   await verb('dar', 'teodoro_cuerpodoce', 'pieza_opa');
-  ok(await logHas('ME SOBRAN OCHO. NO RECORTO: YO SOLO MIDO.'), 'Dar pieza a Teodoro: «ME SOBRAN OCHO» por fax');
+  ok(await logHas('SOBRAN OCHO. NO CORTO: YO SOLO MIDO. CORTA TÚ.'), '[N15] Dar pieza a Teodoro: «SOBRAN OCHO… CORTA TÚ.», en una hoja del fax');
   await G(() => __game.doVerb('usar', 'fax', 'pieza_opa'));
   for (let k = 0; k < 50 && !(await opts()); k++) await page.waitForTimeout(20);
   ok(JSON.stringify(await opts()) === JSON.stringify(['1: BENITA', '2: ADMINISTRACIÓN', '3: CONTROLLING', 'Mejor no.']), 'menú de las tres teclas');
@@ -316,23 +316,27 @@ try {
   ok(await logHas('TE MIDO LA MANO') && await flag('fax_tecla_n') === 1, 'tecla 1 otra vez: «TE MIDO LA MANO»');
   await clearLog();
   await verb('usar', 'fax', 'pieza_opa'); await choose('3: CONTROLLING');
-  ok(await flag('fax_tecla_n') === 2 && await logHas('No recorto: yo solo leo') && await logHas('recorte sin leer'), 'tecla 3: Evaristo llama; «alguien que recorte sin leer»');
+  ok(await flag('fax_tecla_n') === 2 && await logHas('Todas en su sitio. Yo solo leo.') && await logHas('Todo el mundo lee y nadie corta. Me va a tocar a mí.'), '[N15] tecla 3: Evaristo llama («Yo solo leo.»); «…Me va a tocar a mí.»');
   ok(!(await flag('pieza_recortada')), 'sin pieza_recortada tras 1 y 3 (XM5)');
   await verb('usar', 'fax', 'pieza_opa'); await choose('Mejor no.');
   ok(await logHas('un número mal marcado también llega. A otro.'), '«Mejor no.»');
   await clearLog();
   await shotDuring('fax-begona', async () => { await R.run(['usar', 'pieza_opa', 'fax']); await chooseNoWait('2: ADMINISTRACIÓN'); }, [3600, 7800, 16000, 49000, 55000, 60500]);
-  await R.check({ flags: ['pieza_recortada', 'catacumba_factura'], tiene: ['pieza_opa'] });
-  ok(await logHas('BEGOÑA (fax): ADMINISTRACIÓN. RECIBIDO A LAS 19:07') && await logHas('CABE, CABE Y CABE') && await logHas('0,26 euros') && await logHas('acaba en un juzgado'),
-    'paso 35: Begoña recorta por fax, triplicado, cuarta hoja con la factura');
+  await R.check({ flags: ['catacumba_factura', 'catacumba_tecla2'], tiene: ['pieza_opa'] });
+  ok(!(await flag('pieza_recortada')) && await logHas('ADMINISTRACIÓN. RECIBIDO A LAS 19:07. ESTO NO ES UNA NOTA DE GASTO.') && await logHas('NO CABE, NO CABE Y NO CABE.') && await logHas('0,40 euros') && await logHas('acaba en un juzgado')
+    && !(await logHas('BEGOÑA (fax)')), '[N15] [N16] tecla 2: Administración devuelve la pieza por triplicado (hoja, sin prefijo) y factura 0,40 €; no la corta');
   ok(!(await logHas('cero setenta y cuatro')), '§7.4 paso 35: fuera la cuenta de Bruno');
   ok(!(await logHas('faldón de Comercial')) && !(await logHas('EL ANUNCIO MIDE CUARENTA LÍNEAS')), '[P11] fuera el faldón de Comercial (el cuarto golpe tras el recorte)');
   ok(((await G(() => __game.state().objects['catacumba.fax'])) || { state: 'con_papel' }).state === 'con_papel', 'el fax queda con_papel');
   ok(await G(() => __game.state().objects['catacumba.factura_fax'] ? __game.state().objects['catacumba.factura_fax'].visible !== false : true), 'la factura queda grapada en la pared');
   if (SHOTS) { await G(() => __game.skipText(false)); await page.waitForTimeout(300); await page.screenshot({ path: path.join(here, 'shots', 'e2-p3-factura.png') }); await G(() => __game.skipText(true)); }
+  // [N15] el corte: la pieza con el tipómetro → «Las ocho de abajo.»
+  await R.run(['usar', 'pieza_opa', 'tipometro']); await R.run(['opcion', 'Las ocho de abajo.']); await idle();
+  await R.check({ flags: ['pieza_recortada'], tiene: ['pieza_opa'] });
+  ok(await logHas('POR ESO ESTABA ABAJO.') && await logHas('VEINTITRÉS. CABE.'), '[N15] el corte: «Las ocho de abajo.» → «POR ESO ESTABA ABAJO.»');
   await clearLog();
   await verb('usar', 'fax', 'pieza_opa');
-  ok(await logHas('Begoña recorta el recorte'), 'la pieza recortada no se vuelve a enviar');
+  ok(await logHas('Ya cabe. Si la mando otra vez, alguien la va a querer cortar más.'), 'la pieza cortada no se vuelve a enviar');
 
   step('Paso 36 · Dar ficha a Teodoro → 7.3a ([P11] la amenaza, de Íñigo en persona; la línea de Controlling, §5.7)');
   await clearLog();
@@ -352,14 +356,14 @@ try {
   await verb('hablar', 'begona_triplicado');
   ok(await logHas('Te quedan ocho minutos'), 'onStart: las 19:07');
   await choose('Begoña, con todo el respeto, yo solo venía a preguntarle si...');
-  ok(await logHas('¿Me ha recortado una pregunta?') && await logHas('No lo sabremos nunca'), '[3·desc]: el recorte del 26 % en directo');
+  ok(await logHas('Las preguntas, por escrito. Impreso F-1. Por triplicado.') && await logHas('No lo sabremos nunca') && !(await logHas('¿Me ha recortado una pregunta?')), '[3·desc] [N16]: Begoña corta la pregunta con su procedimiento (sin el 26 %)');
   await choose('Llevan siendo las 19:07 toda la tarde.');          // [guion3 t4] [P15] las 19:07 → la pared
   await choose('Vengo a ver la pared. Dicen que es un museo de facturas.');
   ok(await logHas('el ministro pagó') && !(await logHas('Dirección')), '[4·abs]: la pared, sin «Dirección»');
   await choose('Nada. Me iba.');
   await clearLog();
   await R.run(['verbo', 'hablar', 'begona_triplicado']);
-  for (const t of ['Quiero presentar una nota de gasto.', 'Café para entender el capitalismo.', 'Lo que sea.',
+  for (const t of ['Quiero presentar una nota de gasto.', 'La señal de la cena de Navidad.', 'Lo que sea.',
     'Aquí tiene. Un sobre de azúcar. Es casi un ticket.', 'Pues enséñeme cómo es una nota bien hecha']) await R.run(['opcion', t]);
   await R.run(['cerrar']); await idle();
   await R.check({ tiene: ['fotocopia_nota_direccion', 'copias_rechazadas'], flags: ['nota_gasto_presentada'], notiene: ['sobre_azucar'] });
@@ -370,17 +374,17 @@ try {
   ok(await logHas('Y pase por Controlling. Don Evaristo le espera. Escúchele hasta el final.'), '§5.2: Begoña manda a Bruno a Controlling');
   await clearLog();   // (E5, decisión del dueño: fuera «¿Usted ha sido feliz alguna vez?» del árbol de Begoña)
   await verb('mirar', 'cartel_recorte');
-  ok(await logHas('Firmado: Administración') && !(await logHas('Dirección')), 'el cartel del recorte lo firma Administración');
+  ok(await logHas('«Firmado: Administración. Original, duplicado y triplicado».') && !(await logHas('Dirección')), '[N16] el cartel del triplicado lo firma Administración');
 
-  step('Administración · camino antiguo del recorte, la pared con la factura y Evaristo (§5.13, §6.4)');
+  step('Administración · la pieza a Begoña ya no se recorta (orienta), la pared con la factura y Evaristo (§5.13, §6.4)');
   await give('pieza_opa');
   await clearLog();
   await verb('dar', 'begona_triplicado', 'pieza_opa');
-  ok(await flag('pieza_recortada') === true && await logHas('Recortado.') && await logHas('Ni un céntimo menos'), 'Dar la pieza a Begoña en persona sigue valiendo');
+  ok(!(await flag('pieza_recortada')) && await logHas('Aquí no se cortan líneas, niño. Se rechazan gastos.') && await logHas('Las líneas, a quien las mide.'), '[N15] Dar la pieza a Begoña: orienta a Teodoro (no la recorta)');
   await setFlags({ catacumba_factura: true });
   await clearLog();
   await verb('mirar', 'pared_rechazadas');
-  ok(await logHas('Fax de la Redacción de papel, 0,26 €. Motivo: lo pagó Teodoro'), 'pared: entrada nueva con la factura del fax');
+  ok(await logHas('Fax de la Redacción de papel, 0,40 €. Motivo: lo pagó Teodoro'), 'pared: entrada nueva con la factura del fax ([N15] la devolución, 0,40 €)');
   await clearLog();
   await verb('mirar', 'administracion_a_ecosistema');
   ok(await logHas('de vuelta a Marketing'), 'pasillo: «Marketing», sin apodo');

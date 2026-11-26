@@ -13,6 +13,9 @@
 //  - frontera_carrocero: solo recta; con `infografia_integrada`, marca de pegamento (E1.3.4).
 //  - pantalla_anselmo: DENEGADO · REVOCADO con `ruben_libre` (cambia sola en la salida en valor, E2 §2.6.4) · OK con integrada.
 //  - mesa_guardia (E2 §2.6.5): la mesa vacía donde estaba Nemesio, con la silla vacía y sus pósits de guardia.
+//  - [N3] arbol_navidad: luces encendidas (CMS colgado), apagadas con `cms_vivo` o con la pantalla 'negra'; estados de
+//    escena 'parpadea' y 'apagado' (la pista del CMS). [N11] cuadrante_guardias: por flags (acto_2_iniciado, ruben_libre,
+//    pecera_reyes_brais).
 //  - kanban: columna SALIDA EN VALOR con `posit_descopeado` (id técnico: el pósit ya ha salido). silla_ramirez / ordenador_bruno: `silla_libre`.
 import { buildRoom } from '../lib/room.js';
 import art from './art/pecera.art.js';
@@ -53,7 +56,17 @@ async function leerCorreoRamirez(api) {
   await api.say(['Con silla, el correo se ve. Ramírez, en 2019: «¿Has podido verlo?».',
     'En borradores, mi respuesta: «Poder, he podido».', 'Nunca la mandé. La apunto.']);
   api.learnReply('rep_11');
-  await api.say(['Y una autorrespuesta de Brais: «Estoy fuera de la oficina desde julio».', '«Bueno, fuera no. Dentro. Muy dentro».']);
+  await api.say(['Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».', '«Bueno, fuera no. Dentro. Muy dentro».']);
+}
+
+// [N11] el cuadrante de guardias, por estados (el arte lee los mismos flags)
+async function mirarCuadrante(api) {
+  if (api.flag('pecera_reyes_brais')) await api.say('Reyes: Brais. A rotulador de Comercial. Es su primer turno.');
+  else if (api.flag('ruben_libre')) await api.say(['El pósit del Titulator, arrancado. Debajo, otra vez: Bruno, Bruno, Bruno, Bruno.',
+    'Vuelvo a tener las cuatro guardias. Es lo que tiene constar.']);
+  else if (api.flag('acto_2_iniciado')) await api.say(['Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000».',
+    'Es lo primero que me quitan que no quería.']);
+  else await api.say(['Guardias de fiestas: Nochebuena, Navidad, Nochevieja y Reyes.', 'Las cuatro: Pellejo.']);
 }
 
 // crítica 3 · N11: el coro (D1-D3) solo habla con Bruno cerca de su zona (umbral en x desde el centro de su mesa; la
@@ -117,7 +130,7 @@ async function portatilPieza(api) {
   if (api.flag('pieza_recortada')) {
     await talk(api, [['H', 'pieza_opa · 23 líneas · hueco: 23 · cabe'], [L, 'Cabe. Ni ella ni yo hemos tocado nada.']]);
   } else {
-    await talk(api, [['H', 'pieza_opa · ya medida · sobra: 26 % · sin cambios'], [L, 'Medida dos veces, mismo resultado. Eso, en mi época, era un milagro.']]);
+    await talk(api, [['H', 'pieza_opa · ya medida · sobran: 8 líneas · sin cambios'], [L, 'Medida dos veces, mismo resultado. Eso, en mi época, era un milagro.']]);
   }
 }
 
@@ -127,6 +140,9 @@ export default buildRoom({
   music: 'm_pecera',
   flags: {
     pecera_prompt_oido: 'bool · bloqueos · la frase del prompt de Anselmo, ya oída · el eco',
+    pecera_ordenador_n: 'int · [N4] · Mirar mi ordenador ya leído (rota con el sondeo de la cena)',
+    pecera_reyes_brais: 'bool · [N11] · rotulador en el cuadrante: Reyes, para Brais · arte',
+    pecera_termostato_n: 'int · [N6] · Mirar el termostato (rota: 15 grados / el cierre)',
     pecera_figurantes_n: 'int · P2 · +1 por Mirar figurantes_web (monitores)',
     pecera_sillas_n: 'int · P2 · +1 por Mirar sillas_con_chaqueta',
     pecera_pantalla_anselmo_n: 'int · P2 · +1 por Mirar pantalla_anselmo (rotación Acto II)',
@@ -175,6 +191,11 @@ export default buildRoom({
       empujar: 'Está abierta. Empujarla sería meterme en la guerra fría a traición.',
     } },
     ...objetosSecretaria,
+    // [N6] el termostato, junto al arco del Vending (Mirar rota): la calefacción, apagada por ahorro
+    { id: 'termostato', name: 'termostato', handlers: {
+      mirar: async (api) => api.say(api.inc('pecera_termostato_n') % 2 === 1 ? 'Termostato: 15 grados. Pósit: «AHORRO. LO PIDE EL LECTOR MEDIO».'
+        : 'El cierre es a las 21:00. El termostato no lo sabe.'),
+    } },
     // crítica 3 §9.8: el directorio con atajos (content/lib/directorio.js): Ir a / Usar / Mirar abren la lista de las salas
     // ya pisadas; la 1.ª vez, Mirar dice antes lo de siempre
     { id: 'directorio_planta', name: 'directorio con atajos', parada: true, defaultVerb: 'usar', color: DIRECTORIO_COLOR, handlers: {
@@ -238,6 +259,30 @@ export default buildRoom({
       // [bloqueos] apagarla es razonable (la pista del CMS): no tiene botón, tiene un enchufe
       cerrar: async (api) => api.say(api.flag('cms_vivo') ? 'Ya está apagada. Que no se entere Yoli.' : 'No tiene botón. Solo un cable que baja a un enchufe.'),
     } },
+    // [N11] el cuadrante de guardias de fiestas (no es paso): Bruno ×4 → los pósits del Titulator (Acto II; los pegó
+    // Íñigo: ver su árbol) → Bruno ×4 otra vez con la salida en valor; con el rotulador, Reyes para Brais (una vez)
+    { id: 'cuadrante_guardias', name: 'cuadrante de guardias', handlers: {
+      mirar: mirarCuadrante,
+      'usar:rotulador_rojo': async (api) => {
+        if (!api.flag('ruben_libre') || api.flag('pecera_reyes_brais') || api.flag('lector_derribado')) { await mirarCuadrante(api); return; }
+        await api.anim(api.player, 'reach', 500);
+        api.setFlag('pecera_reyes_brais', true);
+        await api.say('Tacho «Bruno» en Reyes y pongo «Brais».');
+        await api.sayAs(R, 'Me han dado Reyes. Es lo primero que me dan con fecha.');
+      },
+    } },
+    // [N3] el árbol de Navidad: sus luces van al ladrón de la pantalla (se apagan con ella; la R-3 los apaga a los dos)
+    { id: 'arbol_navidad', name: 'árbol de Navidad', nameDark: 'algo con espumillón', handlers: {
+      mirar: async (api) => api.say(api.flag('cms_vivo') ? 'Apagado. Ahora es un perchero con espumillón.'
+        : 'Árbol de plástico. El espumillón está pelado. Las luces van y vienen.'),
+      coger: async (api) => { await api.sayAs(A, 'Ese árbol lleva once años enchufado. Ya es de la casa.'); },
+    } },
+    // [N2] el roscón de la guardia: la regla del haba la cuenta Bruno (por eso organiza él la cena)
+    { id: 'roscon_guardia', name: 'roscón', handlers: {
+      mirar: async (api) => api.say(['Un roscón de agencia, sin abrir. Aquí nadie corta: el haba organiza la cena.', 'Lo sé porque el año pasado corté yo.']),
+      usar: 'No lo corto. Ya organizo la de este año.',
+      coger: 'No lo corto. Ya organizo la de este año.',
+    } },
     { id: 'monitor_yoli', name: 'monitor de Yoli', parada: true, handlers: {
       mirar: async (api) => {
         if (api.flag('cms_vivo')) await api.say('El monitor de Yoli: «PUBLICADO». Y otra. Y otra. Ella no se fía.');
@@ -253,7 +298,7 @@ export default buildRoom({
     { id: 'lista_mas_leidas', name: 'lo más leído', handlers: { mirar: mirarHoja } },
     { id: 'enchufe_pantalla', name: 'enchufe', handlers: {
       mirar: async (api) => {
-        await api.say(['Cinta: «NO DESENCHUFAR». Y una brida que baja por la pared.', 'Etiqueta de la brida: «R-3, SISTEMAS. EUTIMIO».']);
+        await api.say(['Cinta: «NO DESENCHUFAR». Un ladrón: la pantalla y las luces del árbol.', 'Etiqueta de la brida: «R-3, SISTEMAS. EUTIMIO».']);   // [N3]
       },
       tirar: async (api) => {
         if (api.flag('cms_vivo')) { await api.say('Ya está fuera, y el CMS, dentro.'); return; }
@@ -278,6 +323,11 @@ export default buildRoom({
       mirar: 'Una mesa de dibujo inclinada. Tiene polvo con forma de regla.',
       usar: 'Dibujo un quesito. El portátil de al lado lo corrige en una décima.',
       empujar: 'Está inclinada. Si la enderezo, Leoncio tendría que volver a dibujar.',
+    } },
+    // [N2] el roscón de Infografía: Herminia calcula el riesgo (el 8,3 % es la probabilidad del haba; después de la mesa:
+    // se pinta encima de su repisa)
+    { id: 'roscon_infografia', name: 'roscón de Infografía', handlers: {
+      mirar: async (api) => { await talk(api, [['H', 'roscón · porciones: 12 · con haba: 1 · riesgo: 8,3 %'], [L, 'No me la juego.']]); },
     } },
     { id: 'herminia_portatil', name: 'Herminia, la IA de Infografía', parada: true, color: '#FF8C3C', handlers: {
       mirar: async (api) => {
@@ -322,7 +372,9 @@ export default buildRoom({
         if (!api.flag('rep_11')) {                                          // paso 13 (E2 §7.4)
           await leerCorreoRamirez(api);
         } else {
-          await api.say(['Bandeja de entrada. Ramírez sigue preguntando si he podido.', 'Y Brais sigue fuera de la oficina. Bueno, dentro. Muy dentro.']);
+          // [N4] [N17] rota con el sondeo de la cena (el que ha visto Íñigo)
+          if (api.inc('pecera_ordenador_n') % 2 === 0) await api.say('Mi sondeo de fechas para la cena: cuatro días, cero votos.');
+          else await api.say(['Bandeja de entrada. Ramírez sigue preguntando si he podido.', 'Y Brais sigue fuera de la oficina. Bueno, dentro. Muy dentro.']);
         }
       },
       usar: async (api) => {
@@ -484,7 +536,7 @@ export default buildRoom({
       mirar: seq([['B', 'Calendario de Ferretería Hermanos Tornillo. Anselmo solo se fía de este.'], ['B', 'Trae santoral, fases de la luna y una oferta de tacos del 8.']]),
       tirar: async (api) => api.sayAs(A, '¡Quieto! Es de fuera, pero trae tacos del 8. Tiene permiso.'),
       coger: 'Si me lo llevo, Anselmo no sabría en qué día vive.',
-      abrir: 'Lo hojeo. En diciembre regalan una llave inglesa. Hay que llegar a diciembre.',
+      abrir: 'Diciembre. Regalan la llave inglesa. Anselmo ya la lleva en el cinto.',   // [N1]
     } },
     // E2 §2.6.5: la mesa vacía de Desarrollo (donde estaba Nemesio). Anselmo hace la guardia. Y la guardia de la guardia.
     { id: 'mesa_guardia', name: 'mesa vacía de Desarrollo', handlers: {
@@ -575,7 +627,7 @@ export default buildRoom({
       'dar:acta_reunion': ley('En tarta: 50 % café, 50 % nada. El gráfico más honesto del año.'),
       'dar:pieza_opa': async (api) => {
         if (api.flag('pieza_recortada')) await api.sayAs(L, 'Veintitrés líneas. Cabe. Ella lo dijo antes que Teodoro.');
-        else await api.sayAs(L, 'Sobra un 26 %. Te la ha medido ella. Yo te la sostengo, que pesa.');
+        else await api.sayAs(L, 'Sobran ocho. Te las ha medido ella. Yo te la sostengo, que pesa.');   // [N16]
       },
       'dar:*': ley('Herminia ya lo ha contado. Yo lo sostengo. Es mi parte.'),
       empujar: 'No. Está mirando a Herminia trabajar.',

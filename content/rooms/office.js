@@ -292,9 +292,13 @@ export default buildRoom({
       coger: 'Si me llevo el microondas, nueve tuppers me denuncian.',
     } },
     { id: 'tablon', name: 'tablón', handlers: {
+      // [N9] la fuente de la R01 es el hilo de «Felices fiestas» (cuarenta respuestas), clavado encima del del yogur; la
+      // pareja no cambia. Después, el del yogur, debajo, como decorado.
       mirar: async (api) => {
+        if (api.flag('rep_01')) { await api.say('Debajo, el hilo del yogur. Doscientas catorce respuestas. Sigue abierto.'); return; }
         await api.say([
-          'Un hilo impreso: «RE: RE: RE: ¿De quién es el yogur?». 214 respuestas.',
+          'Un hilo impreso: «RE: RE: RE: Felices fiestas». Cuarenta respuestas.',
+          'En la veinte, uno aprovecha para pedir el informe de cierre. A todos.',
           'Uno: «Como ya comenté en mi anterior correo, que parece que nadie ha leído...»',
           'Respuesta: «Lo leímos todos. Por eso no contestó nadie».',
         ]);

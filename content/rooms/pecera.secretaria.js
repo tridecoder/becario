@@ -42,6 +42,9 @@ export const dialogoCustodia = {
             await cu(api, 'Pues acábela. Las libretas a medias son de los que no acaban.');
           } },
         { id: 'cara', text: '¿Por qué no se le ve la cara?', once: true, tras: 'libreta', do: async (api) => { await cu(api, 'Porque la cara no es material. Siguiente.'); } },
+        // [N8] [N17] la lotería, una línea, en el mismo hueco (libreta → cara → lotería)
+        { id: 'loteria', text: '¿Me vende una participación de lotería?', once: true, tras: 'cara',
+          do: async (api) => { await cu(api, 'El 20.959. Nadie lo cambia: el año que lo cambiemos, toca.'); } },
         { id: 'buenas', text: 'Buenas noches.', once: true, do: async (api) => { await cu(api, 'Las buenas noches, a la cafetera. A mí tráigame un motivo.'); } },
         { id: 'emergencia', text: 'Por favor. Es una emergencia.', once: true, tras: 'buenas',
           do: async (api) => { await cu(api, ['Una emergencia es que se pare la rotativa.', 'Lo suyo es un capricho con prisa.']); } },

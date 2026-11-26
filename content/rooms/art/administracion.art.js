@@ -1,19 +1,29 @@
 // SALA `administracion` — Administración, «La Ventanilla». Arte y geometría (rediseño, docs/GUIA_REDISENO.md §4, §10).
 // Biblia §3.8 + adenda §3.8. Oficina institucional verde sanatorio, fluorescente enfermo. Cuatro zonas con su suelo, filete y
 // pilastra: ESPERA (la boca del pasillo, sin puerta, con la placa «2 MARKETING ◄ / Y COMERCIAL», horario, dispensador de turnos, pared de
-// trofeos de notas rechazadas sobre el aviso del 26 % y el banco), VENTANILLA (cabina de cristal con BEGOÑA sentada tras el
+// trofeos de notas rechazadas sobre el cartel del triplicado y el banco), VENTANILLA (cabina de cristal con BEGOÑA sentada tras el
 // mostrador y el agujerito a 14 px de su cara), CONTROLLING (despacho acristalado: don EVARISTO sentado con su lupa, la coma
 // enmarcada como una coma y las torres de contratos leídos) y ARCHIVO (EJEMPLARES entero).
 import { PAL, px, rect, hline, vline, frameRect, line, poly, ellipse, paint, ditherPick, ditherOverlay, noise, glow, gradV,
   rng, hash2, shade, mix, shadowEllipse, bevel, vignette, floorTiles, fluorescent, wallClock, glaze, lightCone } from '../../../engine/draw.js';
 import { greek, cap, pin, stain, dropShadow, miniText } from './lib-catacumba-util.js';
 import * as kit from '../../lib/kit.js';
+import { rosconCaja, decorado } from './lib-navidad.js';
 
 const W = 320;
 const FL = 97;                                                                              // línea pared / suelo
 const WALLU = [PAL.green[3], PAL.green[4], PAL.green[5], PAL.green[6], PAL.green[7]];      // parte alta: verde sanatorio claro
 const WALLL = [PAL.green[1], PAL.green[2], PAL.green[3], PAL.green[4]];                    // zócalo oscuro
 const BENCH_ZY = 109, BOOTH_ZY = 100, DESK_ZY = 101;
+/** [N7] la cesta de Navidad de este año: un sobre blanco con una pegatina de código (barras) y una cinta roja. */
+function drawSobreCesta(g) {
+  const x = 160, y = 79;
+  rect(g, x + 1, y + 5, 10, 1, PAL.ink[1]);
+  rect(g, x, y, 10, 5, PAL.paper[7]); hline(g, x, y + 4, 10, PAL.paper[3]); px(g, x + 9, y, PAL.paper[4]);
+  px(g, x + 1, y + 1, PAL.paper[4]); px(g, x + 2, y + 2, PAL.paper[4]); px(g, x + 8, y + 1, PAL.paper[4]); px(g, x + 7, y + 2, PAL.paper[4]);   // la solapa
+  for (let k = 0; k < 4; k++) vline(g, x + 4 + k, y + 2, 2, k % 2 ? PAL.paper[6] : PAL.ink[2]);   // el código
+  vline(g, x + 2, y, 5, PAL.red[3]);
+}
 
 const layout = {
   administracion_a_ecosistema: { rect: [4, 8, 38, 90], walkTo: [26, 112], face: 'left' },
@@ -24,8 +34,12 @@ const layout = {
   // la cabina: cristal y rótulo (el mostrador lo pinta el frente, ordenado por z, delante de Begoña)
   ventanilla: { rect: [164, 34, 58, 38], walkTo: [193, 114], face: 'up' },
   mostrador_ventanilla: { rect: [160, 34, 66, 70], layer: 'sorted', zy: BOOTH_ZY, prop: true, cache: true, cachePad: 8, draw: (g) => drawBoothFront(g) },
+  // [N7] el sobre de la cesta, en el canto izquierdo del mostrador; [N2] el roscón de Begoña, en el derecho
+  sobre_cesta: { rect: [159, 76, 12, 10], walkTo: [146, 114], face: 'right', priority: 2, layer: 'sorted', zy: BOOTH_ZY + 1, draw: (g) => drawSobreCesta(g) },
+  roscon_begona: { rect: [215, 76, 12, 10], walkTo: [240, 116], face: 'left', priority: 2, layer: 'sorted', zy: BOOTH_ZY + 1, draw: (g) => rosconCaja(g, 216, 79, { w: 10, h: 5, sellos: true }) },
   sellos: { rect: [168, 73, 22, 11], walkTo: [178, 114], face: 'up', priority: 1, layer: 'sorted', zy: BOOTH_ZY - 2, cache: true, cachePad: 4, draw: (g) => drawSellos(g, 168, 73) },
-  tazas_begona: { rect: [203, 73, 20, 11], walkTo: [212, 114], face: 'up', priority: 1, layer: 'sorted', zy: BOOTH_ZY - 2, cache: true, cachePad: 4, draw: (g) => drawTazas(g, 203, 73) },
+  // ([N7] [N2] tanda 3: la caja de las tazas acaba en 217; a su derecha, el roscón de los tres sellos)
+  tazas_begona: { rect: [203, 73, 14, 11], walkTo: [212, 114], face: 'up', priority: 1, layer: 'sorted', zy: BOOTH_ZY - 2, cache: true, cachePad: 4, draw: (g) => drawTazas(g, 203, 73) },
   puerta_controlling: { rect: [226, 42, 20, 56], walkTo: [238, 114], face: 'up' },
   contratos_evaristo: { rect: [262, 58, 12, 40], walkTo: [266, 114], face: 'up', priority: 1 },
   coma_enmarcada: { rect: [250, 33, 18, 20], walkTo: [258, 114], face: 'up', priority: 1 },
@@ -35,7 +49,7 @@ const layout = {
   mesa_evaristo: { rect: [226, 78, 48, 22], layer: 'sorted', zy: DESK_ZY, prop: true, cache: true, cachePad: 10, draw: (g) => drawEvaristoDesk(g) },
   // Begoña, SENTADA tras el mostrador. Bruno le habla desde la izquierda de la cabina, de perfil, junto al agujerito
   // (nunca delante de ella): el agujero está a 14 px de su cara
-  begona_triplicado: { at: [196, 98, 'down'], pose: 'tras_mesa', walkTo: [158, 120], face: 'right' },
+  begona_triplicado: { at: [196, 98, 'down'], pose: 'tras_mesa', walkTo: [150, 120], face: 'right' },   // ([N7] tanda 3: de 158 a 150, para no tapar el sobre de la cesta)
   // Evaristo, SENTADO dentro de su despacho (lupa en la mesa); `puerta`: sale a la puerta de cristal, de pie, cuando se le llama
   evaristo_salvedad: { at: [256, 99, 'down'], pose: 'sentado', walkTo: [226, 126], face: 'right',
     positions: { despacho: { at: [256, 99, 'down'], pose: 'sentado' }, puerta: { at: [238, 107, 'left'], walkTo: [212, 114], face: 'right' } } },
@@ -216,23 +230,26 @@ function drawRechazadas(g) {
 }
 
 function drawRecorte(g) {
-  // aviso del recorte del 26 % (pista de P11): entero, con la firma «— ADMINISTRACIÓN (TAMBIÉN RECORTADA)» en 2 líneas
-  // (nunca «LA DIRECCIÓN»: el juego no alude a ninguna dirección de periódico)
+  // [N15] [N16] el cartel del TRIPLICADO (sustituye al aviso del recorte): «TODA NOTA DE GASTO, POR TRIPLICADO. SIN
+  // EXCEPCIONES» y la firma de Administración, con tres sellos (original, duplicado, triplicado). Nunca «LA DIRECCIÓN».
   const x = 79, y = 39, w = 78, h = 52;
+  // detrás asoman otros dos iguales («debajo hay otro igual. Y debajo, otro.»)
+  rect(g, x + 3, y + 3, w, h, PAL.paper[4]); rect(g, x + 2, y + 2, w, h, PAL.paper[5]);
   dropShadow(g, x, y, w, h, 2, 2, 0.5);
-  rect(g, x, y, w, h, PAL.paper[6]); frameRect(g, x, y, w, h, PAL.red[3]); hline(g, x + 1, y + h - 2, w - 2, PAL.paper[4]);
-  rect(g, x + 2, y + 2, w - 4, 7, PAL.red[3]); hline(g, x + 2, y + 2, w - 4, PAL.red[5]);
+  rect(g, x, y, w, h, PAL.paper[6]); frameRect(g, x, y, w, h, PAL.purple[3]); hline(g, x + 1, y + h - 2, w - 2, PAL.paper[4]);
+  rect(g, x + 2, y + 2, w - 4, 7, PAL.purple[3]); hline(g, x + 2, y + 2, w - 4, PAL.purple[5]);
   kit.texto(g, 'AVISO AL PERSONAL', x + 2, y + 3, w - 4, 6, { color: PAL.paper[7], fuente: 'micro', pad: 0 });
-  kit.texto(g, 'TODA PIEZA O NOTA', x + 2, y + 9, w - 4, 6, { color: PAL.ink[1], fuente: 'micro', pad: 0 });
-  kit.texto(g, 'SUFRE EL RECORTE', x + 2, y + 15, w - 4, 6, { color: PAL.ink[1], fuente: 'micro', pad: 0 });
-  kit.texto(g, 'ESTÁNDAR (26 %)', x + 2, y + 20, w - 4, 10, { color: PAL.red[3], fuente: 'juego', pad: 0 });
+  kit.texto(g, 'TODA NOTA', x + 2, y + 9, w - 4, 6, { color: PAL.ink[1], fuente: 'micro', pad: 0 });
+  kit.texto(g, 'DE GASTO, POR', x + 2, y + 15, w - 4, 6, { color: PAL.ink[1], fuente: 'micro', pad: 0 });
+  kit.texto(g, 'TRIPLICADO', x + 2, y + 20, w - 4, 10, { color: PAL.red[3], fuente: 'juego', pad: 0 });
   kit.texto(g, 'SIN EXCEPCIONES', x + 2, y + 31, w - 4, 6, { color: PAL.ink[1], fuente: 'micro', pad: 0 });
   hline(g, x + 6, y + 37, w - 12, PAL.paper[3]);
-  kit.texto(g, '- ADMINISTRACIÓN', x + 2, y + 39, w - 4, 6, { color: PAL.metal[3], fuente: 'micro', pad: 0 });
-  kit.texto(g, '(TAMBIÉN RECORTADA)', x + 1, y + 44, w - 2, 6, { color: PAL.metal[3], fuente: 'micro', pad: 0 });
+  kit.texto(g, '- ADMINISTRACIÓN', x + 2, y + 38, w - 4, 6, { color: PAL.metal[3], fuente: 'micro', pad: 0 });
+  for (let i = 0; i < 3; i++) {                       // los tres sellos, torcidos: original, duplicado, triplicado
+    const sx = x + 8 + i * 22, sy = y + 44 + (i & 1);
+    frameRect(g, sx, sy, 16, 6, PAL.red[3]); hline(g, sx + 2, sy + 2, 12, PAL.red[4]); hline(g, sx + 3, sy + 3, 9 - i * 2, PAL.red[2]);
+  }
   pin(g, x + 3, y + 4, PAL.metal[7]); pin(g, x + w - 4, y + 4, PAL.metal[7]);
-  // el aviso ya está recortado por abajo: borde dentado
-  for (let i = 0; i < w - 2; i += 3) px(g, x + 1 + i, y + h - 1, PAL.paper[2]);
   kit.cantoVivo(g, x, y, w, h);
 }
 
@@ -421,6 +438,7 @@ export default {
     kit.pilastra(g, 157, 15, FL, { w: 5 });
     kit.pilastra(g, 274, 15, FL, { w: 4 });
     drawQueue(g);
+    decorado(g, 'administracion');             // [N1] tanda 3
     drawLights(g);
     vignette(g, W, 144, 0.5);
   },

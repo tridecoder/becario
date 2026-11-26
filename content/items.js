@@ -228,7 +228,8 @@ export const FICHA = {
   pieza: ['PIEZA: sin escribir. Primero las fuentes; luego, mi ordenador.',
     'PIEZA: treinta y una líneas. El hueco, veintitrés. Me sobran ocho.',                    // E2 L34
     'PIEZA: veintitrés líneas. Lista para Teodoro.',
-    'PIEZA: treinta y una líneas. Sobra un 26 %, dice Herminia. ¿Quién recorta?'],      // E1.4.1 (herminia_midio)
+    'PIEZA: sobran ocho, dice Herminia. Y quitar me toca a mí.',                        // [N16] (herminia_midio)
+    'PIEZA: el tipómetro está en la mesa de Teodoro.'],                                  // [N15] tras el «Corta tú» de Teodoro
   // E2 §10.4: notas a lápiz de la trama de la coma (Evaristo)
   evaristo: ['Al margen, a lápiz: «Evaristo me espera. Planta 2. Escucharle entero».',
     'Al margen, a lápiz: «El correo, en el momento oportuno».',
@@ -244,7 +245,7 @@ export function fichaViva(api) {
   out.push(FICHA.fuente[f('casilla_fuente') ? 2 : (api.has('fotocopia_nota_direccion') || api.has('mensaje_fp')) ? 1 : 0]);
   out.push(f('casilla_firma') ? FICHA.firma[2] : f('fax_con_papel') ? FICHA.firma[1] : f('oyo_papel_begona') ? FICHA.firmaPapel : FICHA.firma[0]);
   if (sinWeb) out.push(FICHA.margen);                 // [P14] solo después de oír a Maripaz
-  if (f('casilla_fuente') || f('pieza_escrita')) out.push(FICHA.pieza[f('pieza_recortada') ? 2 : f('pieza_escrita') ? (f('herminia_midio') ? 3 : 1) : 0]);
+  if (f('casilla_fuente') || f('pieza_escrita')) out.push(FICHA.pieza[f('pieza_recortada') ? 2 : f('pieza_escrita') ? (f('catacumba_corta_tu') ? 4 : f('herminia_midio') ? 3 : 1) : 0]);
   // E2 §10.4: la coma de Evaristo (una nota como mucho)
   // [P11] fuera «La coma de Evaristo, a Aurora» (escucharle entero ya da el correo)
   if (api.has('correo_evaristo') && !f('duelo_inigo_ganado')) out.push(FICHA.evaristo[1]);
@@ -341,7 +342,7 @@ export default {
   },
   copias_rechazadas: {
     name: 'duplicado y triplicado', icon: icons.copias_rechazadas,
-    handlers: { mirar: 'Duplicado y triplicado de mi nota de gasto, con dos sellos de RECHAZADA.' },
+    handlers: { mirar: say(['Duplicado y triplicado de mi nota de gasto: un taco.', 'Cada hoja, con su sello de RECHAZADA.']) },   // [N17] un taco de copias
   },
   fotocopia_nota_direccion: {
     name: 'fotocopia de la nota de Gervasio', icon: icons.fotocopia_nota_direccion,
@@ -366,7 +367,7 @@ export default {
     iconKey: (v) => (v.flag('pieza_recortada') ? 'recortada' : '') + (v.flag('opa_posit') === 2 ? '_posit_tachado' : v.flag('opa_posit') === 1 ? '_posit' : ''),
     handlers: {
       mirar: async (api) => {
-        if (api.flag('pieza_recortada')) await api.say(['Veintitrés líneas exactas. Begoña ha quitado la conclusión.', 'Y una coma que le caía mal.']);
+        if (api.flag('pieza_recortada')) await api.say('Veintitrés líneas. Las ocho de abajo, en la papelera de Teodoro.');   // [N15]
         else await api.say('Mi exclusiva. Treinta y una líneas. El hueco tiene veintitrés.');   // E2 C10: «faldón» → «hueco»
       },
     },

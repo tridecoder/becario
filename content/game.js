@@ -198,6 +198,7 @@ const afterEnter = (api) => avisos(api);
 // Objetos y flags retirados en la reescritura de comedia y en la E2. Idempotente: el motor la llama en cada carga.
 const FLAGS_RETIRADOS = ['leoncio_acepta_alta', 'bandeja_diseno_abierta', 'rumor_atun_n', 'rumor_plaza_n', 'gertrudis_error_indice',
   'evaristo_lc',                                          // E2 §5.3: la LC ya no existe
+  'cpd_taper_pedido',                                     // Navidad t4: Brais ya no pide el táper al despedirse
   'rumor_firma_n', 'planta_oyo',                          // E2 fase B (1): el rumor A desaparece
   'pecera_nemesio_saludo',                                // E2 §10.2: sin lector (Nemesio ya no existe; `evaristo_convoco` vuelve con la L2)
   'oyo_descopear', 'eventos_silla_devuelta'];             // [P12] fuera la otra palabra del kanban y la silla 113
@@ -266,8 +267,9 @@ function migrarPartida(st) {
   if (fl.casilla_hueco && !fl.ruben_libre && !inv.includes('rotulador_rojo')) inv.push('rotulador_rojo');
   // · Maripaz ya no tiene que decir lo de la web si el CMS va; si la partida vieja ya tiene el hueco, tampoco
   if (!('maripaz_pide_web' in fl)) fl.maripaz_pide_web = false;
-  // · fuera el «RV x5» de Tadeo del Acto III (la L4 de Evaristo ocupa su sitio): como mucho dos «RV:»
-  if (Number(fl.tadeo_rv_n) > 2) fl.tadeo_rv_n = 2;
+  // · fuera el «RV x5» de Tadeo del Acto III (la L4 de Evaristo ocupa su sitio). [N9] Navidad, tanda 2: vuelven a ser tres
+  //   (el de las cuarenta páginas pasa al Acto III): como mucho tres «RV:»
+  if (Number(fl.tadeo_rv_n) > 3) fl.tadeo_rv_n = 3;
   // · Eutimio tiene un solo árbol (antes P0 con el CMS caído y P1 con el CMS vivo): las opciones ya gastadas se conservan
   if (st.dialogs) for (const k of Object.keys(st.dialogs)) { const m = /^paco\.P[01]\.(.+)$/.exec(k); if (m) st.dialogs['paco.P.' + m[1]] = true; }
   // [P12] guion nuevo, tanda 3 (Eventos), partidas del juego anterior (las que no tienen `eventos_falta_112`):
@@ -296,6 +298,21 @@ function migrarPartida(st) {
   // [P11] tanda 4: el fax ya no tiene los estados del faldón de Comercial
   const fax = st.objects && st.objects['catacumba.fax'];
   if (fax && ['faldon', 'tragando'].includes(fax.state)) fax.state = 'con_papel';
+  // [N-FAX] Navidad, tanda 1: tampoco el estado «imprimiendo» (lo que dice el fax es una hoja, engine/hoja.js)
+  if (fax && fax.state === 'imprimiendo') fax.state = fl.fax_con_papel ? 'con_papel' : 'sin_papel';
+  // [N15] [N-FAX] Navidad, tanda 1 (partidas del juego anterior, las que no tienen `catacumba_monton`):
+  if (!('catacumba_monton' in fl)) {
+    // · quien ya habló con Teodoro (le dejó algo en memoria) o le dio papel ya le conoce: no hay presentación a destiempo
+    if (Number(fl.teodoro_intentos_n) > 0 || fl.fax_con_papel) fl.catacumba_presentado = true;
+    // · el montón del suelo: con papel, el de la tarde (unas pocas); tras el D2, le tapa los zapatos; desde la página 7
+    //   cerrada, grapado en el cuadernillo
+    fl.catacumba_monton = fl.pagina_cerrada ? 0 : fl.duelo_teodoro_ganado ? 25 : fl.fax_con_papel ? 5 : 0;
+    fl.catacumba_monton_no = false; fl.catacumba_monton_begona = false;
+    fl.catacumba_cuadernillo = !!fl.pagina_cerrada;
+    // · la pieza recortada por la vía vieja (Begoña, por fax o en persona) se queda cortada (`pieza_recortada`, el mismo
+    //   flag); la factura de la tecla 2 vieja pasa a ser la de la devolución: la tecla ya está probada
+    if (fl.catacumba_factura) fl.catacumba_tecla2 = true;
+  }
   // [P15] tanda 4: el enchufe de la Redacción ya no tiene el estado del camino antiguo (la excepción del ticket nº 3)
   const enchufe = st.objects && st.objects['pecera.enchufe_pantalla'];
   if (enchufe && enchufe.state === 'con_ticket') delete enchufe.state;
@@ -306,6 +323,17 @@ function migrarPartida(st) {
       ids.forEach((id, i) => { const k = nodo + '.' + i; if (st.dialogs[k]) { st.dialogs[nodo + '.' + id] = true; delete st.dialogs[k]; } });
     }
   }
+  // [N14] Navidad, tanda 4: el epílogo es en el mesón (sala `meson`), a las 0:50. El Vestíbulo ya no amanece ni se tacha el
+  // cuadro de llaves (Celestino tacha en su libreta), y el fardo no cae en el mostrador. Una partida guardada a mitad del
+  // epílogo viejo (en el Vestíbulo, con el Lector Medio ya en el suelo) vuelve a ver el epílogo entero: su sala pasa a ser
+  // el mesón, que lo lanza al cargar (meson.js `onEnter`).
+  if (st.objects) {
+    const pc = st.objects['vestibulo.puerta_calle'], cp = st.objects['vestibulo.cuadro_plazas'];
+    if (pc && pc.state === 'amanecer') pc.state = 'noche';
+    if (cp && cp.state === 'tachado') cp.state = 'normal';
+    delete st.objects['vestibulo.fardo_periodicos'];
+  }
+  if (fl.lector_derribado && st.room === 'vestibulo') st.room = 'meson';
   for (const k of FLAGS_RETIRADOS) delete fl[k];
   if (st.actors) for (const id of ['nerea_backlog', 'borja_engagement']) delete st.actors[id];   // E2 §2.6 y §3: ya no existen
   return st;
@@ -323,6 +351,12 @@ const OPCIONES_POR_POSICION = {
   'gervasio_reunion.GV_REUNION': ['decide', 'pagina', 'presidir', 'votamos', 'pasos', 'reservada', 'adios'],
   'maripaz.M0': ['vende', 'mevende', 'lenta', 'abuela', 'gong', 'periodico', 'siestaton', 'adios'],
   'begona.B0': ['nota', 'folios', 'hora', 'respeto', 'pared', 'recortar', 'custodia', 'raro', 'nada'],
+  // [N11] Navidad, tanda 2: Gervasio en su mesa recibe una opción en el hueco de los marrones (antes, sin ids)
+  'gervasio_puerta.GV_PUERTA': ['acta', 'decide', 'marrones', 'escrito', 'escribo'],
+  // [N4] el impreso de la nota: entra «La señal de la cena de Navidad.» (el café era la posición 1 y no era de una vez)
+  'begona.B_NOTA': ['cero', 'cafe_viejo', 'varios', 'representacion'],
+  // [N4] Evaristo recibe la excusa de la cena tras «¿Begoña trabaja para usted?» (antes, sin ids)
+  'evaristo.E0': ['para', 'que', 'llama', 'carpetas', 'contrato', 'begona'],
 };
 
 // flags de la adenda: contadores a 0, booleanos a false (adenda 11.2)
@@ -469,6 +503,16 @@ export default {
     aro_borja: { color: '#4FD8E8' },                                        // §3.1: sin prefijo; el texto empieza por «Publicando:»
     // ([P12] fuera `eventos_a_ecosistema`: el móvil de Borja ya no se oye desde Eventos)
     pantalla_comercial: { color: '#FF8A60' },                               // §4.4: el vídeo que se pone solo
+  },
+  // [N-FAX] lo que dice el fax es una HOJA (engine/hoja.js, api.hoja): cada remitente, su papel. Teodoro teclea y su
+  // cabecera es siempre la de las 20:59; Administración llega sola, con membrete y sello (y por triplicado: `copias`);
+  // la respuesta automática sale sin que nadie teclee; el fax de F.P., en papel continuo de matricial.
+  hojas: {
+    teodoro: { nombre: 'Teodoro', cabecera: '20:59 · CIERRE', teclea: true },
+    administracion: { nombre: 'Administración', membrete: 'ADMINISTRACIÓN · 19:07', sello: 'DEVUELTO', papel: '#efe8f4', papelSombra: '#c4b8d0',
+      bandaMembrete: '#5a3a86', marca: 'catacumba_monton_begona' },
+    automatica: { nombre: 'Respuesta automática', cabecera: 'RESPUESTA AUTOMÁTICA', tintaCabecera: '#4a4438' },
+    fp: { nombre: 'F.P.', continuo: true, papel: '#eef0e6', papelSombra: '#b8bcae' },
   },
   afterEnter,           // motor: tras el onEnter de cada sala (avisos de la adenda §2)
   migrarPartida,        // motor (core.load): partidas guardadas con objetos/flags retirados (plan §3.4)

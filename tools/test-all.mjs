@@ -2,7 +2,7 @@
 // TODAS LAS PRUEBAS con una tabla de resumen. Cada herramienta levanta su propio servidor en un puerto libre, así que
 // varios agentes pueden lanzarlas a la vez (y este script las lanza en paralelo: --jobs).
 //
-//   node tools/test-all.mjs                      todo (29 pruebas; ≈ 30 min con 3 en paralelo: test-e5, test-e6 y test-bloqueos pasan de 10)
+//   node tools/test-all.mjs                      todo (36 pruebas; ≈ 30 min con 3 en paralelo: test-e5, test-e6 y test-bloqueos pasan de 10)
 //   node tools/test-all.mjs --rapido             muestra: smoke sin dispositivos ni llamadas en tiempo real, play-mouse
 //                                                solo geometría, fuzz --rapido (≈ 2 min)
 //   node tools/test-all.mjs --sala=pecera        lo que toca a esa sala: check, motor, vista previa (tools/sala.mjs),
@@ -75,12 +75,16 @@ if (salas) {
   add('guion3-t2', 'test-guion3-t2.mjs', [], 1800);   // guion nuevo, tanda 2: la historia (CMS como condición del HUECO, manual en la R-3, correo de Evaristo, opa, pósit, amenaza, L4, atasco, clímax)
   add('guion3-t3', 'test-guion3-t3.mjs', [], 1800);   // guion nuevo, tanda 3: Eventos (la 112, la trituradora, el álbum, el rider, el brindis, el walkie; fuera «descopear»)
   add('guion3-t4', 'test-guion3-t4.mjs', [], 1800);   // guion nuevo, tanda 4: seis opciones como mucho (todas las rutas), pistas hacibles en cada estado, pistas nuevas, auditoría, partidas viejas, armario 27
+  add('nav-t1', 'test-nav-t1.mjs', [], 1500);         // Navidad, tanda 1: el recorte (Teodoro mide, Bruno corta con el tipómetro; fuera el 26 %) y la hoja del fax (presentación, memoria, montón, cuadernillo, inserto)
+  add('nav-t2', 'test-nav-t2.mjs', [], 1800);         // Navidad, tanda 2: la cena (intro, nota de gasto, Pilar, Maripaz, correo), el árbol del CMS, el cuadrante, los regalos, la R12, las horas; órdenes y partidas viejas
+  add('nav-t3', 'test-nav-t3.mjs', [], 1500);         // Navidad, tanda 3: decorado y abrigos, el gorro, los roscones y el haba, termostato, manta, cesta, lotería, respuestas automáticas; sin solapes de clic; partidas viejas; capturas de las diez salas
+  add('nav-t4', 'test-nav-t4.mjs', [], 1500);         // Navidad, tanda 4: el epílogo en el mesón con el ratón (cada momento), la cadena final literal contra la copia limpia, variantes de opcionales, partidas viejas (también a mitad del epílogo)
   add('coherencia', 'test-coherencia.mjs', [], 1200);  // lo que el juego da por hecho, pasa (Evaristo y su L2, correos que llegan, presuposiciones, sillas, Gervasio que insiste, partidas sin L2)     // puertas ocultas: cada paso sin cada requisito, pistas por sub-estado, los tres casos del dueño, partidas antiguas
 }
 const solo = args.solo ? String(args.solo).split(',') : null;
 const plan = solo ? T.filter(t => solo.some(s => t.name.startsWith(s) || t.file.startsWith(s))) : T;
 // las largas primero (mejor reparto en paralelo)
-const WEIGHT = { 'guion3-t1': 4, 'guion3-t2': 4, 'guion3-t3': 3, 'guion3-t4': 3, e6: 7, e5: 6, bloqueos: 6, e7: 5, fuzz: 5, 'play-mouse': 4, smoke: 4, e4: 3, motor: 2, fase0: 2, 'comedia-p1': 2, 'comedia-p2': 2, 'text-audit': 3 };
+const WEIGHT = { 'nav-t1': 3, 'nav-t3': 2, 'nav-t4': 2, 'guion3-t1': 4, 'guion3-t2': 4, 'guion3-t3': 3, 'guion3-t4': 3, e6: 7, e5: 6, bloqueos: 6, e7: 5, fuzz: 5, 'play-mouse': 4, smoke: 4, e4: 3, motor: 2, fase0: 2, 'comedia-p1': 2, 'comedia-p2': 2, 'text-audit': 3 };
 plan.sort((a, b) => (WEIGHT[b.name.split(' ')[0]] || 1) - (WEIGHT[a.name.split(' ')[0]] || 1));
 if (args.lista) { for (const t of plan) console.log(`${t.name.padEnd(22)} node tools/${t.file} ${t.args.join(' ')}`); process.exit(0); }
 

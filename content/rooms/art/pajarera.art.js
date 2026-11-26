@@ -20,6 +20,7 @@ import {
   glow, lightCone, shadowEllipse, ditherPick, hash2, rng, fadeRows, vignette, rug, cityWindow, plant, shade, label,
 } from '../../../engine/draw.js';
 import { postit, POSTIT, lcd, JACKETS, chairBack, blinds, rainOnGlass, rainyGlassStatic, cable, deskFront } from './lib-oficina.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
 
 const W = 320;
@@ -283,6 +284,7 @@ function drawRoom(g) {
   mesaDireccion(g);
   perchero(g);
   puertaSala(g);
+  decorado(g, 'pajarera');               // [N1] [N2] tanda 3
   // lámpara de latón colgada sobre la mesa grande
   vline(g, 197, 12, 14, PAL.gold[2]);
   poly(g, [[190, 26], [204, 26], [208, 32], [186, 32]], (xx) => (xx < 197 ? PAL.gold[5] : PAL.gold[3])); hline(g, 186, 32, 22, PAL.gold[2]);

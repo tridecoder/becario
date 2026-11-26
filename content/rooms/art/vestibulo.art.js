@@ -16,6 +16,23 @@ import * as kit from '../../lib/kit.js';
 import { nucleoGeom } from '../../lib/edificio.js';
 
 const W = 320, FL = 94;
+/** [N1] [N12] el cartel de temporada sobre los tornos: una pancarta de tela gastada colgada de dos cordeles, «FELICES
+ *  FIESTAS» en letras de fieltro y, debajo, el año tachado y reescrito cuatro veces (cuatro cifras tachadas y una a boli). */
+export const CARTEL_FF = { x: 176, y: 4, w: 64, h: 13 };
+function drawCartelFiestas(g) {
+  const { x, y, w, h } = CARTEL_FF;
+  line(g, x + 4, 0, x + 6, y, PAL.metal[3]); line(g, x + w - 4, 0, x + w - 6, y, PAL.metal[3]);       // los cordeles
+  ditherOverlay(g, x + 2, y + 2, w, h, PAL.shadow, 0.45);
+  rect(g, x, y, w, h, PAL.red[2]); hline(g, x, y, w, PAL.red[4]); hline(g, x, y + h - 1, w, PAL.red[0]);
+  for (let i = 0; i < w; i += 3) px(g, x + i, y + h, PAL.red[1]);                                  // el bajo, deshilachado
+  ditherOverlay(g, x + 1, y + 1, w - 2, h - 2, PAL.red[1], 0.18);
+  kit.micro(g, 'FELICES FIESTAS', x + (w >> 1), y + 1, PAL.gold[5], { align: 'center' });
+  // el año: cuatro tachados y el bueno, a boli, torcido
+  const ys = y + 8;
+  for (let k = 0; k < 4; k++) { const xx = x + 5 + k * 11; rect(g, xx, ys, 8, 3, PAL.paper[5]); hline(g, xx - 1, ys + 1, 10, PAL.ink[1]); }
+  rect(g, x + w - 14, ys - 1, 10, 4, PAL.paper[6]); hline(g, x + w - 13, ys, 3, PAL.blue[3]); hline(g, x + w - 9, ys + 1, 4, PAL.blue[3]);
+  px(g, x + 2, y + 2, PAL.metal[5]); px(g, x + w - 3, y + 2, PAL.metal[5]);
+}
 const N = nucleoGeom('vestibulo', FL);
 const INK = kit.INK;
 const mc = (g, t, cx, y, c, o = {}) => kit.micro(g, t, cx, y, c, { align: 'center', ...o });
@@ -638,51 +655,43 @@ function drawBancadaDelantera(g) {
   kit.texto(g, 'AVERIADO', cx, cy, cw, ch, { color: PAL.red[2] });
 }
 
-// ------------------------------------------------------------------ fardo de periódicos y caja de Íñigo (epílogo, 7.5)
-function drawFardo(g) {
-  const x = 159, y = CT.y;                                  // sobre el mostrador, delante de la cintura de Celestino
-  shadowEllipse(g, x + 9, y + 1, 11, 2, 0.5);
-  for (let i = 0; i < 5; i++) {
-    const yy = y - (i + 1) * 2;
-    rect(g, x + (i % 2), yy, 18, 2, i % 2 ? PAL.paper[4] : PAL.paper[5]);
-    hline(g, x + (i % 2), yy + 1, 18, PAL.paper[2]);
+// ------------------------------------------------------------------ [N12] la pila de regalos de Ramírez (mostrador)
+/** Encima del mostrador, a la izquierda de Celestino: tres paquetes con lazo, todos «D. Ramírez, Bolsa». Desde el
+ *  Acto II crece: un jamón con lazo (Hidrovoltia) y, encima, un roscón (Banco Robledal); y el sobre de Optimal Brains. */
+function drawPila(g, view) {
+  const x = 158, y = CT.y;
+  const crece = !!view.flag('acto_2_iniciado');
+  shadowEllipse(g, x + 6, y, 8, 2, 0.5);
+  const caja = (cx, cy, w, h, c, cinta) => {
+    rect(g, cx, cy, w, h, c); hline(g, cx, cy, w, shade(c, 0.25)); hline(g, cx, cy + h - 1, w, shade(c, -0.35));
+    vline(g, cx + (w >> 1), cy, h, cinta); hline(g, cx, cy + (h >> 1), w, cinta);
+  };
+  caja(x, y - 6, 13, 6, PAL.red[4], PAL.gold[5]);                    // abajo, la grande (roja, cinta dorada)
+  caja(x + 1, y - 11, 10, 5, PAL.blue[4], PAL.paper[7]);             // azul, cinta blanca
+  caja(x + 3, y - 15, 7, 4, PAL.leaf[4], PAL.red[4]);                // verde, con lazo rojo
+  px(g, x + 5, y - 16, PAL.red[5]); px(g, x + 7, y - 16, PAL.red[5]); px(g, x + 6, y - 16, PAL.red[3]);
+  rect(g, x + 9, y - 5, 3, 2, PAL.paper[7]);                         // la etiqueta («D. Ramírez, Bolsa»)
+  if (!crece) return;
+  // el jamón de Hidrovoltia, tumbado sobre la pila (asoma a la izquierda: no tapa a Celestino), con su lazo y su pezuña
+  const jx = x - 6, jy = y - 18;
+  for (let i = 0; i < 14; i++) {
+    const h = Math.max(1, Math.round(3.4 * Math.sin(Math.PI * Math.min(1, (i + 2) / 13))));
+    vline(g, jx + i, jy - h + 2, h + 1, i < 3 ? PAL.wood[2] : ditherPick(jx + i, jy, [PAL.wood[3], PAL.wood[4], PAL.red[3]], 0.3 + i / 30));
   }
-  rect(g, x + 1, y - 10, 16, 2, '#f8f2de');
-  hline(g, x + 3, y - 10, 8, PAL.ink[2]); px(g, x + 13, y - 10, PAL.red[4]); px(g, x + 14, y - 10, PAL.red[4]);
-  vline(g, x + 8, y - 10, 10, PAL.wood[3]); hline(g, x + 1, y - 5, 17, PAL.wood[3]);                          // el cordel
-  glow(g, x + 9, y - 6, 18, 8, '#fff0c0', 0.12, 3);
-}
-/** La caja de cartón de Íñigo (api.sostener): pósits, matriz y portátil asomando, y la taza «MEJOR BECARIO». */
-export function drawCajaInigo(g, x, y, s) {
-  const bw = 14, bh = 10, bx = Math.round(x - bw / 2), by = Math.round(y - bh + 2);
-  rect(g, bx, by, bw, bh, '#c8944c'); hline(g, bx, by, bw, '#e8b86c'); vline(g, bx, by, bh, '#e8b86c'); vline(g, bx + bw - 1, by, bh, '#8a5c2c'); hline(g, bx, by + bh - 1, bw, '#8a5c2c');
-  rect(g, bx + 4, by + 3, 6, 2, '#a87430');                                                                   // el asa
-  rect(g, bx + 1, by - 4, 5, 4, '#f2e27a'); rect(g, bx + 2, by - 6, 4, 3, '#f2a0c8');                          // pósits
-  rect(g, bx + 7, by - 5, 6, 5, PAL.metal[5]); frameRect(g, bx + 7, by - 5, 6, 5, PAL.metal[2]);              // portátil
-  rect(g, bx + 9, by - 8, 3, 3, PAL.paper[6]); px(g, bx + 10, by - 7, PAL.red[4]);                             // taza
+  hline(g, jx + 4, jy - 1, 8, PAL.wood[5]);
+  px(g, jx - 1, jy + 1, PAL.wood[1]); px(g, jx - 2, jy + 1, PAL.wood[1]);
+  vline(g, jx + 8, jy - 2, 4, PAL.red[5]); px(g, jx + 7, jy - 3, PAL.red[5]); px(g, jx + 9, jy - 3, PAL.red[5]);
+  // encima, el roscón del Banco Robledal: un anillo dorado con fruta
+  const rx = jx + 2, ry = jy - 4;
+  hline(g, rx + 1, ry, 8, PAL.gold[3]); hline(g, rx, ry + 1, 10, PAL.gold[4]); hline(g, rx + 1, ry + 2, 8, PAL.gold[2]);
+  px(g, rx + 4, ry + 1, PAL.gold[1]); px(g, rx + 5, ry + 1, PAL.gold[1]);
+  px(g, rx + 2, ry, PAL.red[5]); px(g, rx + 7, ry, PAL.leaf[6]); px(g, rx, ry + 1, PAL.paper[7]); px(g, rx + 9, ry + 1, PAL.red[4]);
+  // el sobre de Optimal Brains, apoyado en la pila
+  rect(g, x - 3, y - 9, 4, 6, PAL.paper[6]); frameRect(g, x - 3, y - 9, 4, 6, PAL.metal[4]); px(g, x - 2, y - 7, PAL.teal[5]);
 }
 
-/** [P1] El cruasán mordido de Ramírez (api.sostener, epílogo §9). */
-export function drawCruasan(g, x, y) {
-  const cx = Math.round(x), cy = Math.round(y);
-  ellipse(g, cx, cy, 4, 2, '#c8843c'); ellipse(g, cx - 1, cy - 1, 3, 1, '#e8b060');
-  px(g, cx - 3, cy + 1, '#a86a2c'); px(g, cx + 3, cy + 1, '#a86a2c');
-  rect(g, cx + 2, cy - 2, 2, 2, '#1c1828');                                                                   // el mordisco
-}
-
-/** [P1] E2 §4.5: el periódico de Maripaz, abierto por la página 7 (api.sostener, epílogo). Con `banner`, el anuncio que
- *  dibuja a rotulador entre dos líneas (naranja de Comercial) y el rotulador en la mano. */
-export function drawPeriodicoMaripaz(g, x, y, s, dir, banner = false) {
-  const w = 13, h = 9, bx = Math.round(x - (dir === 'left' ? w - 3 : 3)), by = Math.round(y - h + 3);
-  rect(g, bx, by, w, h, '#ece4cc'); vline(g, bx + (w >> 1), by, h, '#c8bea0');                                // doble página
-  frameRect(g, bx, by, w, h, '#a89c80');
-  hline(g, bx + 1, by + 1, 5, PAL.ink[1]); hline(g, bx + 1, by + 2, 4, PAL.ink[2]);                          // titular de la 7
-  for (let i = 0; i < 3; i++) { hline(g, bx + 1, by + 4 + i * 2, 5, '#9a907a'); hline(g, bx + 7, by + 2 + i * 2, 5, '#9a907a'); }
-  if (banner) {
-    rect(g, bx + 1, by + 5, 5, 1, '#FF8A60'); px(g, bx + 1, by + 5, '#d0402a'); px(g, bx + 5, by + 5, '#d0402a');   // el banner, a rotulador
-    vline(g, bx + w, by - 2, 4, '#d0402a'); px(g, bx + w, by + 2, PAL.ink[1]);                                   // el rotulador
-  }
-}
+// (el fardo de periódicos, la caja de Íñigo, el cruasán de Ramírez y el periódico de Maripaz se han ido al mesón del
+// epílogo con él: content/rooms/art/meson.art.js, [N14])
 
 // ------------------------------------------------------------------ primer plano: poste y cordón de seguridad
 function foreground(g) {
@@ -722,10 +731,13 @@ const layout = {
     layer: 'sorted', zy: 124, draw: (g, v, t) => drawTorno(g, v, t),
   },
   torno_luces: { rect: [196, 72, 60, 48], layer: 'back', prop: true, draw: (g, v, t) => drawTornoLuces(g, v, t) },
+  // [N1] [N12] el cartel «FELICES FIESTAS», colgado del techo sobre los tornos (encima del ascensor y del altavoz: sin solapes)
+  cartel_fiestas: { rect: [CARTEL_FF.x, CARTEL_FF.y, CARTEL_FF.w, CARTEL_FF.h + 3], walkTo: [214, 110], face: 'up', cache: true, draw: (g) => drawCartelFiestas(g) },
   torno_bancada: { rect: [226, 108, 36, 36], layer: 'sorted', zy: 145, prop: true, draw: (g) => drawBancadaDelantera(g) },
   paraguero: { rect: [43, 70, 18, 32], layer: 'sorted', zy: 103, prop: true, cache: true, draw: (g) => drawParaguero(g) },
   cartel_suelo: { rect: [86, 94, 20, 20], layer: 'sorted', zy: 113, prop: true, cache: true, draw: (g) => drawSueloMojado(g) },
-  fardo_periodicos: { rect: [157, 66, 22, 20], layer: 'sorted', zy: 105, draw: (g) => drawFardo(g) },
+  // [N12] la pila de regalos de Ramírez, en el mostrador, delante de Celestino (crece en el Acto II)
+  pila_regalos: { rect: [156, 60, 15, 25], walkTo: [148, 112], face: 'up', priority: 2, layer: 'sorted', zy: 105, draw: (g, v) => drawPila(g, v) },
   logo_pared: { rect: [50, 13, 80, 17], walkTo: [74, 108], face: 'up' },
   // el NÚCLEO del kit: coordenadas del contrato (nucleoGeom, FL = 94)
   ascensor_vestibulo: { rect: N.ascensor.rect, walkTo: N.ascensor.walkTo, face: 'up' },
@@ -735,27 +747,9 @@ const layout = {
   evaristo_salvedad: { at: [196, 113, 'left'], walkTo: [186, 118], face: 'right' },
 };
 
-// Epílogo (§7.5, sábado 6:00): sitios del reparto del amanecer (los usa content/escenas/final.js). Rubén junto al
-// organigrama mirando la luz de la calle; Íñigo y Maripaz salen del ascensor (`from`), cruzan el torno ya abierto y se
-// paran ante el mostrador (a un lado: nadie tapa a Celestino); salen por la puerta de la calle (`salida`). Bruno
-// espera entre el cuadro de llaves y el organigrama; el fardo de periódicos está sobre el mostrador y Bruno lo lee a un lado.
-const epilogo = {
-  ruben: [64, 116, 'right'],
-  bruno: [112, 124, 'left'],
-  inigo_sinergia: { from: [N.ascensor.entrada[0], N.ascensor.entrada[1], 'left'], at: [150, 118, 'right'] },
-  // [P1] E2 §4.5 (fase B (5)): Gervasio ya no sale en el epílogo; su sitio, del ascensor al mostrador, es de Maripaz
-  maripaz_remitido: { from: [N.ascensor.entrada[0], N.ascensor.entrada[1], 'left'], at: [188, 116, 'left'] },
-  salida: [10, 118],
-  periodicos: [150, 122],
-  // [P1] plan §9: Ramírez entra por la puerta de la calle y sube por la escalera; Yoli baja por ella y sale a la calle
-  ramirez: { from: [14, 120, 'right'], at: [92, 118, 'right'] },
-  yoli_tendencias: { from: [N.escaleras.sube.entrada[0], N.escaleras.sube.entrada[1], 'left'], at: [176, 120, 'left'] },
-};
-
 export default {
   room: 'vestibulo',
   rediseno: true,
-  epilogo,
   width: W,
   scale: { yFar: 100, far: 0.86, yNear: 142, near: 1.0 },
   // `entrada` (lado de la calle) y `interior` (núcleo) solo se unen por el carril del torno, y solo con el torno abierto

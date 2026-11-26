@@ -110,7 +110,7 @@ try {
   const sub0 = I.subject, cc0 = I.cc;
   await G(() => { __game.clearLog(); __game.skipText(false); });   // con texto normal, para ver los 1,2 s del corte
   await clickOpt(iL);
-  const cortado = (prep.reply.toUpperCase()).slice(0, 38) + '—';
+  const cortado = (prep.reply.toUpperCase()).slice(0, 38);   // [N-FAX] por fax, sin «—»: lo que no cabe se sale del papel
   ok(await until(G, (c) => { const d = __game.game.duelInfo; return d && d.body === c && d.phase === 'larga'; }, cortado, 15000), `el cuerpo enseña lo que cabe: «${cortado}»`);
   await sleep(300);
   await shot(page, 'larga');

@@ -7,12 +7,13 @@
 // 112) · altavoces · mesa de sonido con el
 // cargador de walkies · [P12] la trituradora del rider (desde el Acto II) · mesa de acreditaciones (cajas de lanyards, el
 // álbum) · catering con las croquetas bajo campana
-// («21:05»). Arriba, de lado a lado, la barra de focos: conos de luz con trama, brillo de lente y dos focos que
+// («21:30»). Arriba, de lado a lado, la barra de focos: conos de luz con trama, brillo de lente y dos focos que
 // parpadean (el tres del photocall y el del atril). Cruces de cinta americana por todo el suelo.
 // Paleta: ciruela oscuro y terciopelo negro, moqueta azul noche, oro de foco, rojo alfombra, cromo de truss.
 import { PAL, px, rect, hline, vline, frameRect, line, poly, ellipse, paint, ditherPick, ditherOverlay, noise, glow, gradV,
   hash2, shade, mix, shadowEllipse, bevel, vignette, bayer } from '../../../engine/draw.js';
 import { cap, dropShadow, fabric, miniText } from './lib-catacumba-util.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
 
 const W = 512;
@@ -595,10 +596,10 @@ function drawCatering(g, view) {
     for (let xx = -hw; xx <= hw; xx++) px(g, cx + xx, cy - 1 - yy, ditherPick(cx + xx, cy - yy, [PAL.metal[3], PAL.metal[5], PAL.metal[6], PAL.metal[7]], 0.85 - (xx + 10) / 20 * 0.6 + (yy / 10) * 0.1));
   }
   ellipse(g, cx, cy - 11, 2, 1, PAL.metal[6]); px(g, cx - 4, cy - 8, PAL.white); px(g, cx - 5, cy - 6, PAL.white);
-  // cartel doblado «21:05»
+  // cartel doblado «21:30» ([N5])
   poly(g, [[cx - 11, y + 2], [cx + 11, y + 2], [cx + 10, y - 6], [cx - 10, y - 6]], PAL.paper[6]); hline(g, cx - 10, y - 6, 21, PAL.white);
   hline(g, cx - 11, y + 2, 23, PAL.paper[3]);
-  kit.micro(g, '21:05', cx, y - 4, PAL.red[3], { align: 'center' });
+  kit.micro(g, '21:30', cx, y - 4, PAL.red[3], { align: 'center' });
   // servilletas y vasos
   rect(g, x + 20, y + 4, 3, 2, PAL.paper[6]); for (const gx of []) { rect(g, gx, y - 5, 2, 5, ICE); px(g, gx, y - 5, PAL.white); }
   void view;
@@ -680,6 +681,7 @@ export default {
     drawHaze(g);
     drawChairs(g, view);
     drawCruz112(g, view);
+    decorado(g, 'eventos');             // [N1] tanda 3
     vignette(g, W, 144, 0.5);
   },
   animate(g, view, t) {

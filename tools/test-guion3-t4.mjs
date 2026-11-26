@@ -251,10 +251,11 @@ const HACIBLE = async () => {
     'Redacción de papel: a Teodoro, «Quiero firmar». Remate: el manual.': () => opcion('teodoro', 'T0', 'Quiero firmar en tu página 7.') && has('manual_fax'),
     'Sistemas: el manual lo tiene Eutimio. Me lo da con su hueco, al apagar la R-3.': () => !f('cms_vivo') && !f('paco_dio_manual') && obj('cpd', 'regleta_r3'),
     'Redacción: Usar mi ordenador. A escribir.': () => obj('pecera', 'ordenador_bruno') && f('casilla_fuente'),
-    'Redacción de papel: la pieza al fax, tecla 2. O en mano, a Begoña.': () => has('pieza_opa') && (f('fax_con_papel') || opcion('begona', 'B0', 'Necesito recortar ocho líneas.')),
+    // [N15] el corte, con el tipómetro de Teodoro (Navidad, tanda 1)
+    'Redacción de papel: la pieza con el tipómetro. Las ocho de abajo.': () => has('pieza_opa') && f('fax_con_papel') && obj('catacumba', 'tipometro'),
     'Redacción de papel: Dar la ficha a Teodoro.': () => has('ficha_pagina_7') && f('fax_con_papel'),
     'Sistemas: tirar del papel continuo del 27.': () => obj('cpd', 'papel_continuo'),
-    'Eventos: ver a Pilar antes de las 21:04. El álbum está en su trituradora.': () => actor('eventos', 'pilar_escaleta') && obj('eventos', 'album_trituradora'),
+    'Eventos: ver a Pilar antes de las nueve. El álbum está en su trituradora.': () => actor('eventos', 'pilar_escaleta') && obj('eventos', 'album_trituradora'),
     'Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.': () => obj('cpd', 'silla_armario'),
     'Eventos: a Pilar, «Creo que sé dónde está tu 112». En el armario 27.': () => opcion('pilar', 'PE0', 'Creo que sé dónde está tu 112.'),
     'Redacción: Dar el álbum a Anselmo.': () => has('album_eventos'),
@@ -320,6 +321,12 @@ try {
     ok(A.faltan.length === 0, `auditoría (a): ninguna línea del guion falta en el juego${A.faltan.length ? ': ' + A.faltan.slice(0, 5).map(x => 'L' + x.n + ' ' + x.texto).join(' | ') : ''}`);
     ok(A.puntuacion.length === 0, `auditoría (a'): ninguna difiere en puntuación${A.puntuacion.length ? ': ' + A.puntuacion.slice(0, 5).map(x => 'L' + x.n + ' ' + x.texto).join(' | ') : ''}`);
     ok(A.restos.length === 0, `auditoría (c): ningún resto de lo quitado${A.restos.length ? ': ' + A.restos.map(x => x.f + ' ' + x.texto).join(' | ') : ''}`);
+    // NAVIDAD: lo que falta y es de las tandas 2-4 está en la lista explícita (audit-guion3.mjs `PENDIENTE_NAVIDAD`); la
+    // lista no puede tener líneas que ya estén en el juego (cada tanda borra las suyas; la 4 la deja vacía)
+    ok(A.pendienteHecho.length === 0, `auditoría (Navidad): la lista de pendientes no tiene líneas ya hechas${A.pendienteHecho.length ? ': ' + A.pendienteHecho.slice(0, 5).map(x => x.nota + ' ' + x.texto).join(' | ') : ''} (pendientes: ${A.pendientes.length})`);
+    // Navidad, tanda 4: la lista de pendientes, vacía; y ningún texto del juego fuera del guion sin justificar
+    ok(A.pendientes.length === 0, `auditoría (Navidad, tanda 4): nada pendiente${A.pendientes.length ? ': ' + A.pendientes.slice(0, 5).map(x => 'L' + x.n + ' ' + x.texto).join(' | ') : ''}`);
+    ok(A.sobran.length === 0, `auditoría (b): ningún texto del juego fuera del guion sin justificar (${A.justificadas.length} justificados: arte, interfaz)${A.sobran.length ? ': ' + A.sobran.slice(0, 5).map(x => x.f + ' ' + x.texto).join(' | ') : ''}`);
   }
 
   // ====================================================================== tope de seis, camino principal, bloqueos

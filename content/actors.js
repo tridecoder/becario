@@ -88,6 +88,7 @@ function lectorFront(g, jacket) {
   px(g, 16, 9, C.skinD); px(g, 16, 10, C.skinD);                                                                   // nariz
   hline(g, 13, 11, 6, '#9a3a3a'); hline(g, 14, 12, 4, '#fdfdf8'); px(g, 13, 12, C.skinD); px(g, 18, 12, C.skinD);   // sonrisa con dientes
   px(g, 12, 11, C.skinD); px(g, 19, 11, C.skinD);
+  gorroPapaNoel(g);
   // altavocito pegado con celo en el hombro
   rect(g, 7, 15, 6, 5, C.spk); frameRect(g, 7, 15, 6, 5, C.spkD);
   px(g, 9, 17, C.spkD); px(g, 11, 17, C.spkD); px(g, 10, 18, C.spkD); px(g, 8, 16, '#8a8e98');
@@ -99,6 +100,17 @@ function lectorFront(g, jacket) {
   rect(g, 22, 33, 8, 11, C.paper); frameRect(g, 22, 33, 8, 11, C.paperD); hline(g, 23, 35, 6, C.ink); hline(g, 23, 37, 6, C.paperD);
   hline(g, 23, 39, 5, C.paperD); hline(g, 23, 41, 6, C.paperD); vline(g, 26, 34, 9, C.paperD);
   rect(g, 24, 32, 4, 3, C.skin); hline(g, 24, 34, 4, C.skinD);                                                      // la mano que lo sujeta
+}
+/** [N3] el gorro de Papá Noel del Lector Medio: ribete blanco sobre la frente, la punta caída hacia su izquierda y la
+ *  borla junto a la oreja (dentro del lienzo de 32×66: no cambia la caja ni la caída). */
+const GORRO = { r: '#c8302a', rD: '#8a1c1c', rL: '#e85a48', w: '#f6f2ea', wD: '#c8c2b4' };
+/** Donde acaba el gorro del Lector Medio tras rodar: a los pies de Íñigo (sitio de la Sala, art: inigo_sinergia [222, 122]). */
+const GORRO_FIN = [208, 120];
+function gorroPapaNoel(g) {
+  rect(g, 11, 0, 10, 3, GORRO.r); hline(g, 12, 0, 6, GORRO.rL); px(g, 20, 1, GORRO.rD);
+  rect(g, 20, 1, 3, 2, GORRO.r); rect(g, 22, 2, 2, 3, GORRO.r); px(g, 23, 4, GORRO.rD); px(g, 21, 2, GORRO.rD);
+  rect(g, 10, 3, 12, 2, GORRO.w); hline(g, 10, 4, 12, GORRO.wD); px(g, 10, 3, GORRO.wD);
+  rect(g, 23, 5, 3, 3, GORRO.w); px(g, 25, 7, GORRO.wD); px(g, 23, 5, '#ffffff');                    // la borla
 }
 const lectorBase = defineSprite({
   w: 32, h: 66, ox: 16, oy: 65, headY: 0, hitW: 26,
@@ -219,15 +231,17 @@ export default {
     doll: {
       skin: '#e8b48c', hair: '#6a4026', hairStyle: 'cowlick', shirt: '#9cc8ec', untucked: true,
       badge: '#c83030', backpack: '#4a6070', pants: '#3a4562', shoes: '#c8c0b0', build: 'slim', height: 1.02,
+      coat: '#4a5a46',   // [N1] [N6] abrigo entero (versión barata): Bruno, Yoli, Celestino y Gervasio
     },
     // plan §4.3: con la chaqueta de Ramírez puesta (flag `bruno_con_chaqueta`, o api.vestir('bruno', 'con_chaqueta'))
     // E2 §4.2.3: el adhesivo «SU ANUNCIO AQUÍ» de Maripaz en la espalda (flag `bruno_con_banner`: lo pone P4 al ganar D1,
     // lo quita Aurora, P3). Se combina con la chaqueta: la chaqueta manda en la ropa y el adhesivo va encima, en la
     // espalda (`con_chaqueta_banner`). Se ve de espaldas y de perfil (de frente, no).
     variants: {
-      con_chaqueta: { doll: { jacket: '#c8b48a', backpack: null, badge: null, cuffs: '#c8b48a' } },
+      // (con la chaqueta de Ramírez, sin el abrigo: la chaqueta tiene que verse)
+      con_chaqueta: { doll: { jacket: '#c8b48a', backpack: null, badge: null, cuffs: '#c8b48a', coat: null } },
       con_banner: { doll: { backSign: '#ffffff' } },
-      con_chaqueta_banner: { doll: { jacket: '#c8b48a', backpack: null, badge: null, cuffs: '#c8b48a', backSign: '#ffffff' } },
+      con_chaqueta_banner: { doll: { jacket: '#c8b48a', backpack: null, badge: null, cuffs: '#c8b48a', backSign: '#ffffff', coat: null } },
       // epílogo (§9): la bufanda del Ibex que le enrolla Celestino (la de Celestino: verde con la raya roja)
       con_bufanda: { doll: { scarf: '#2a8a3a', scarfStripe: '#d03030' } },
     },
@@ -251,6 +265,7 @@ export default {
       skin: '#d8a07a', hair: '#cfcfd4', hairStyle: 'short', mustache: true, shirt: '#d8d8d0', jacket: '#6a6e78',
       epaulettes: '#e0b840', scarf: '#2a8a3a', scarfStripe: '#d03030', earpiece: '#202020',
       pocketItem: '#303034', pocketKind: 'radio', pants: '#5a5e68', shoes: '#1a1a1e', height: 0.96, build: 'normal', belly: true,
+      coat: '#2c3446',   // [N1] con abrigo bajo la bufanda
     },
     variants: { sin_bufanda: { doll: { scarf: null, scarfStripe: null } } },   // epílogo: se la ha dado a Bruno
     // E6 §4.3: fuera las copias que la sala ya declara en su `placement` (el motor usa la de la sala)
@@ -271,18 +286,21 @@ export default {
     doll: {
       skin: '#f0c4a0', hair: '#3a2018', hairStyle: 'highponytail', hairStreak: '#FF78B8', glasses: 'thick', glassesColor: '#1a1418',
       shirt: '#4a5a80', emblem: '#FF78B8', pants: '#2a2a3a', shoes: '#f0f0f0', prop: 'eyedrops', build: 'slim', height: 0.97,
+      coat: '#7a3a5a',   // [N1] abrigo entero
     },
     murmurs: ['Ahí al lado imprimen lo que yo publiqué ayer.'],   // E5 C99 · E6 §4.3: las otras dos viven en pecera.js
   },
   teodoro_cuerpodoce: {
-    // No habla: sus líneas salen del fax (prefijo «TEODORO (fax):», §3.4). Solo habla en voz alta al teléfono rojo.
+    // No habla: lo que dice sale en una HOJA del fax ([N-FAX], engine/hoja.js; sin prefijo). Solo habla en voz alta al
+    // teléfono rojo.
     name: 'Teodoro', color: '#D9CFA6', speed: 44,
     doll: {
       skin: '#e0b090', hair: '#dcdcdc', hairStyle: 'balding', shirt: '#f4f0e8', suspenders: '#8a2a2a', cuffs: '#202848',
       hat: 'visor', hatColor: '#2a8a4a', pocketItem: '#c0a060', pocketKind: 'ruler', pants: '#3a3a42', shoes: '#8a5a4a',
       height: 0.94, build: 'normal',
+      manta: ['#bd4230', '#6a1c1c'],   // [N6] la manta de cuadros del camastro, por los hombros
     },
-    murmurs: ['AL OTRO LADO DEL LATÓN PUBLICAN SIN CERRAR. YO CIERRO SIN PUBLICAR.'],   // E6 §4.3: las del fax viven en catacumba.js
+    murmurs: null,   // [N-FAX] su murmullo («AL OTRO LADO DEL LATÓN…») es una hoja: vive en el objeto `fax` de catacumba.js
     // escena 7.3a: con el teléfono rojo descolgado (la escena pone `auricular` en el actor), el auricular en la oreja
     // y el cable rizado que baja hasta el teléfono de su mesa (catacumba, x≈141 y≈80)
     drawExtra(g, a, t, c) {
@@ -297,6 +315,7 @@ export default {
     doll: {
       skin: '#f0c8a8', hair: '#a8a8b0', hairStyle: 'bun', hairPencil: '#d02020', glasses: 'half', glassesColor: '#6a5040',
       glassesChain: '#d0b060', shirt: '#e8e0d8', jacket: '#7a2234', skirt: '#4a3a40', shoes: '#2a1a20', height: 0.92, build: 'slim',
+      mitones: '#5a7a9a', scarf: '#c8b890',   // [N6] mitones y bufanda
     },
     murmurs: ['«Detrás mío». Ha dicho «detrás mío». En esta planta.', 'Una tilde. Solo pido una tilde.',
       'Por esa puerta entra la web. No se limpia los pies.'],   // E5 C100
@@ -307,6 +326,7 @@ export default {
       skin: '#e0a888', hair: '#3a3030', hairStyle: 'combover', shirt: '#e0e4ec', jacket: '#4a4c56', tie: '#7a1f2c',
       pocketItem: '#202028', pocketKind: 'phones', prop: 'folder', propColor: '#c8a868',
       pants: '#4a4c56', shoes: '#1a1a1e', build: 'heavy', belly: true, height: 1.0,
+      coat: '#8a6a48',   // [N1] abrigo entero (de camello)
     },
     murmurs: [],   // E6 §4.3: los suyos viven en cada sala (Vending, Despachos, Sala); «Diecinueve años. Ni un marrón…», fuera
   },
@@ -315,6 +335,7 @@ export default {
     doll: {
       skin: '#eab894', hair: '#8a3a22', hairStyle: 'bouffant', glasses: 'thick', glassesColor: '#c82020', shirt: '#cdb8e0',
       armbands: '#34343e', prop: 'stamps', skirt: '#3a3448', shoes: '#2a1a24', lipstick: '#b03040', earrings: '#e0c050', height: 0.95,
+      scarf: '#4a6a4a',   // [N1] bufanda (versión barata del «abrigo sobre los manguitos»)
     },
     murmurs: [],   // E6 §4.3: viven en administracion.js
   },
@@ -338,14 +359,14 @@ export default {
     },
     // E2 §4.4: cada píxel es espacio publicitario (uno por visita)
     murmurs: ['Entre línea y línea todavía cabe un banner. Lo he medido.', 'Si la noticia se ve demasiado, se le pone un vídeo encima.',
-      'Te pongo un «ofrecido por» tan pequeño que solo lo verá el supervisor.', '(lee la web) Incendio en un polígono. Y al lado, barbacoas. Lo cambio.'],
+      'En la planta 2 hay calefacción. La paga Comercial.', 'Hidrovoltia manda jamones. Quien manda jamones compra robapáginas.'],   // [N6] [N12]
   },
   paco_ticket: {
     name: 'Eutimio', color: '#92C0FF', speed: 50,
     doll: {
       skin: '#ecdccc', hair: '#4a3a2a', hairStyle: 'short', beard: 'long', glasses: 'square', glassesColor: '#2a2a2a',
       glassesTape: '#f4f4f4', shirt: '#74767e', emblem: '#c8ccd8', keys: '#b8bcc4', pants: '#3a3a44', shoes: '#2a2a2a',
-      build: 'heavy', height: 1.0,
+      build: 'heavy', height: 1.0, sleeves: 'short',   // [N6] en manga corta: en Sistemas calientan los servidores
     },
     murmurs: [],   // E6 §4.3: viven en cpd.js
   },
@@ -397,7 +418,7 @@ export default {
     doll: {
       skin: '#e4b894', hair: '#4a3a30', hairStyle: 'short', shirt: '#f2e6d0', vest: '#e8dfc6', crumbs: '#e0508c',
       emblem: '#3CE0C6', pocketItem: '#c8ccd4', pocketKind: 'ruler', prop: 'folder', propColor: '#e8d49a',
-      sleeves: 'short', pants: '#4e5a48', shoes: '#3a2e26', height: 0.99,
+      sleeves: 'short', pants: '#4e5a48', shoes: '#3a2e26', height: 0.99, scarf: '#d8a040',   // [N1] bufanda
     },
     murmurs: [],   // E2 §2.5 · E6 §4.3: viven en pecera.js
   },
@@ -409,6 +430,7 @@ export default {
     doll: {
       skin: '#dcae88', hair: '#2e2830', hairStyle: 'short', shirt: '#b4503c', vest: '#8c9098', keys: '#e8d8a0',
       prop: 'folder', propColor: '#2f4f86', pants: '#5c5c46', shoes: '#34281c', height: 1.02, build: 'normal',
+      scarf: '#6a4a7a',   // [N1] bufanda
     },
     murmurs: [],   // E2 §2.5 · E6 §4.3: viven en pecera.js
   },
@@ -433,7 +455,7 @@ export default {
       skin: '#eac4a2', hair: '#2c2422', hairStyle: 'short', glasses: 'round', glassesColor: '#0a0a10',
       shirt: '#f8f8fa', jacket: '#2f7058', pants: '#202028', shoes: '#f6f6f6', bracelets: '#c4c8d0',
       headphones: CASCO,     // E6 §6.5: los cascos de los que habla su Mirar («El cable de los cascos no va a nada.»)
-      height: 1.13, build: 'athletic',
+      height: 1.13, build: 'athletic', scarf: '#202028',   // [N1] bufanda
     },
     // E6 §6.5 (N8): `api.vestir(V, 'casco_fuera')` mientras espera la pregunta de Bruno; `api.vestir(V, null)` al volver
     variants: { casco_fuera: { doll: { headphones: null, earpiece: CASCO } } },
@@ -459,19 +481,19 @@ export default {
     name: 'Fermín Plazofijo',   // E5 X01 (§5.2: miedo a que algo se mueva)
     color: '#7CF0C8', speed: 64,
     doll: { skin: '#e4b08c', hair: '#4a3626', hairStyle: 'parted', beard: 'full', shirt: '#d8c49a', tie: '#5a4a3a',
-      pants: '#5a5650', shoes: '#2a2420', height: 1.0, build: 'normal' },
+      pants: '#5a5650', shoes: '#2a2420', height: 1.0, build: 'normal', scarf: '#7a2a2a' },   // [N1] bufanda
   },
   mercados_2: {
     name: 'Rogelio Diferido',   // E5 X02 (siempre con retraso)
     color: '#6EA0FF', speed: 64,
     doll: { skin: '#f0c4a0', hair: '#2a2420', hairStyle: 'short', shirt: '#a8acb4', tie: '#2a3a5a',
-      pants: '#3a3c44', shoes: '#1a1a1e', height: 0.96, build: 'slim' },
+      pants: '#3a3c44', shoes: '#1a1a1e', height: 0.96, build: 'slim', scarf: '#3a5a8a' },   // [N1] bufanda
   },
   mercados_3: {
     name: 'Jacinto Dividendo',   // E5 X03 (quiere cobrar dos veces)
     color: '#FF7EC0', speed: 64,
     doll: { skin: '#d8a07a', hair: '#8a8a90', hairStyle: 'balding', glasses: 'square', glassesColor: '#2a2a2a',
-      shirt: '#7a9ac8', pants: '#3a3a42', shoes: '#2a1a14', height: 1.04, build: 'heavy', belly: true },
+      shirt: '#7a9ac8', pants: '#3a3a42', shoes: '#2a1a14', height: 1.04, build: 'heavy', belly: true, scarf: '#c8c0a8' },   // [N1] bufanda
   },
   // [P4] plan §7.7: Colchones Siestatón al teléfono (derrota de D1). Solo voz por el móvil; su retrato es un colchón.
   siestaton: { name: 'Siestatón', color: '#9FD0FF', hotspot: false, presence: 'voz por teléfono (derrota de D1)', doll: {},
@@ -490,7 +512,7 @@ export default {
   gertrudis: {
     // LCD verde, SIEMPRE EN MAYÚSCULAS. Es un actor para que su texto salga encima con su color.
     name: 'Gertrudis', color: '#39FF14', sprite: gertrudisSprite, scale: 1.5, defaultVerb: 'hablar',
-    murmurs: ['PRECALENTANDO RENCOR...', 'LIMPIEZA AUTOMÁTICA: NADIE ME LIMPIA.'],
+    murmurs: ['PRECALENTANDO RENCOR...', 'SE ME ACERCAN A CALENTARSE LAS MANOS. SALUDAR, NO SALUDA NADIE.'],   // [N6]
   },
   lector_medio: {
     // El Lector Medio (§2.14): solo reproduce su grabación (#E8C8A8; antes #CCCCCC, que se confundía con Gervasio): «A mí lo que me interesa es la economía. Y ahorrar.»
@@ -524,6 +546,19 @@ export default {
       g.fillStyle = '#fbfaf2'; g.fillRect(x0 - 1, y0 - 1, w, 9);
       g.fillStyle = '#b9b1a0'; g.fillRect(x0 - 1, y0 + 7, w, 1);
       tiny(g, 'ATREZO', x0 + 1, y0 + 1, '#c83a3a');
+      // [N3] el gorro sale rodando hasta los pies de Íñigo (su sitio en la Sala, x 222): desde la cabeza del cartón, en
+      // 0,8 s, dando tumbos; luego se queda ahí (Navidad, tanda 4: antes se quedaba quieto junto a la cabeza)
+      const gx0 = a.x + 44 * c.s, gy0 = a.y - 4 * c.s;
+      if (a.gorroT0 == null) a.gorroT0 = t;
+      const k = Math.max(0, Math.min(1, (t - a.gorroT0) / 800)), e = 1 - (1 - k) * (1 - k);
+      const gx = Math.round(gx0 + (GORRO_FIN[0] - gx0) * e), gy = Math.round(gy0 + (GORRO_FIN[1] - gy0) * e - Math.abs(Math.sin(k * Math.PI * 3)) * 2 * (1 - k));
+      if (k < 1 && Math.floor(k * 10) % 2) {                         // del revés (rodando): la borla a la izquierda
+        g.fillStyle = GORRO.r; g.fillRect(gx + 2, gy, 6, 3); g.fillRect(gx - 1, gy + 1, 3, 2);
+        g.fillStyle = GORRO.w; g.fillRect(gx + 2, gy + 2, 7, 2); g.fillRect(gx - 2, gy + 2, 2, 2);
+      } else {
+        g.fillStyle = GORRO.r; g.fillRect(gx, gy, 6, 3); g.fillRect(gx + 5, gy + 1, 3, 2);
+        g.fillStyle = GORRO.w; g.fillRect(gx - 1, gy + 2, 7, 2); g.fillRect(gx + 7, gy + 2, 2, 2);
+      }
     },
   },
 };

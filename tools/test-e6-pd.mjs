@@ -129,7 +129,8 @@ async function settle(ms = 40000) {
   throw new Error('settle: tiempo agotado');
 }
 
-const FAX = 'TEODORO (fax): ';
+// [N-FAX] Navidad, tanda 1: lo que dice Teodoro es una hoja del fax, sin prefijo (el registro: who 'fax', tag 'HOJA')
+const FAX = '';
 // [guion3 t1] [P9]: «SACADO» en el ataque y la corta nueva de la R09
 const ATQ_R09 = 'DATO SACADO DE CONTEXTO. CONTESTA EN UNA LÍNEA: TREINTA Y OCHO CARACTERES.';
 const CORTA = 'Lo saqué yo. No cabía.';
@@ -155,7 +156,8 @@ try {
 
   // ================================================================ fuera de orden
   console.log('\n§5.1 fuera de orden');
-  await partida('catacumba', { ...D2_FLAGS, fax_con_papel: false }, ['ficha_pagina_7', 'manual_fax']);
+  // ([N-FAX] la primera vez que Bruno le habla sin papel es la presentación: aquí ya se conocen)
+  await partida('catacumba', { ...D2_FLAGS, fax_con_papel: false, catacumba_presentado: true }, ['ficha_pagina_7', 'manual_fax']);
   await clicVerboEn('hablar', 'teodoro_cuerpodoce');
   await settle();
   ok(!(await G(() => !!__game.game.duelInfo || !!__game.game.choice)) && await logHas('Sin papel no habla. Es su mejor época.'), 'sin papel: Hablar con Teodoro no abre duelo ni menú (Aurora, E217)');
@@ -185,7 +187,7 @@ try {
   await shot('d2-menu-cabe');
   // larga, 1.ª vez (texto normal, para ver el corte 1,2 s)
   await G(() => { __game.clearLog(); __game.skipText(false); });
-  const cortado = pairs.R09.toUpperCase().slice(0, 38) + '—';
+  const cortado = pairs.R09.toUpperCase().slice(0, 38);   // [N-FAX] sin «—»: se sale del papel
   await clickOpt(iL);
   ok(await until(c => { const d = __game.game.duelInfo; return d && d.phase === 'larga' && d.body === c; }, cortado, 20000), `la larga (clic): el cuerpo enseña lo que cabe «${cortado}»`);
   await sleep(250);
@@ -335,13 +337,15 @@ try {
   // ENMIENDA E7 (tabla_e7.mjs) restaura o cambia algunas de estas filas: las que E7 sustituye ya no son de E6
   const E7 = new Set((await import(path.join(root, 'docs/guion2/e7/tabla_e7.mjs'))).filas.map(r => r.fichero + '|' + r.actual));
   const todas = T.filter(r => r[0] === 'rooms/catacumba.js' || r[0] === 'rooms/pajarera.js');
-  const mios = todas.filter(r => !E7.has(r[0] + '|' + r[2]));
+  // [N6] Navidad, tanda 3: el «Coger» del camastro cambia con el guion (la manta la lleva Teodoro; comprobado en test-nav-t3)
+  const NAVIDAD = new Set(['E240']);
+  const mios = todas.filter(r => !E7.has(r[0] + '|' + r[2]) && !NAVIDAD.has(r[4]));
   const src = Object.fromEntries(['rooms/catacumba.js', 'rooms/pajarera.js'].map(f => [f, fs.readFileSync(path.join(root, 'content', f), 'utf8')]));
   // E177 se borra solo en `grabacion` (en la opción de Gervasio, M25, se queda): se mira el cuerpo de esa función
   const grabacionSrc = (src['rooms/pajarera.js'].match(/async function grabacion[\s\S]*?\n}/) || [''])[0];
   const sigue = (f, act, id) => (id === 'E177' ? /sayAs\(G|gv\(/.test(grabacionSrc) || grabacionSrc.includes(`'${act}'`) : src[f].includes(act));
   const malos = mios.filter(([f, act, nuevo, , id]) => sigue(f, act, id) || (nuevo !== null && !src[f].includes(nuevo)));
-  ok(todas.length === 40 && malos.length === 0, `las ${mios.length} filas de §4.1 (+ ${todas.length - mios.length} que cambia E7): ninguna «actual» queda y todas las nuevas están${malos.length ? ' — mal: ' + malos.map(r => r[4]).join(', ') : ''}`);
+  ok(todas.length === 40 && malos.length === 0, `las ${mios.length} filas de §4.1 (+ ${todas.length - mios.length} que cambian E7 y la Navidad): ninguna «actual» queda y todas las nuevas están${malos.length ? ' — mal: ' + malos.map(r => r[4]).join(', ') : ''}`);
   ok(!src['rooms/catacumba.js'].includes('DATO SIN CONTEXTO. Y DE LA WEB') && !src['rooms/pajarera.js'].includes('No digo quién.'), 'los ataques viejos (R09 de D2, R03 de D3) ya no están');
   // muestra jugada (Papel)
   await partida('catacumba', {}, []);

@@ -11,7 +11,9 @@ import { PAL, px, rect, hline, vline, frameRect, line, poly, ellipse, paint, dit
   rng, hash2, shade, shadowEllipse, bevel, vignette, floorPlanks, desk, wallClock,
   bookshelf, newspaperStack, mug, papers, lightCone, trashBin } from '../../../engine/draw.js';
 import { greek, cap, pin, stain, dropShadow, fabric, cord } from './lib-catacumba-util.js';
+import { decorado } from './lib-navidad.js';
 import * as kit from '../../lib/kit.js';
+import { matricial } from '../../../engine/hoja.js';
 
 const W = 320;
 const TOB = ['#2c2016', '#45321f', '#5f4829', '#7a5f35', '#957845', '#b09457', '#c9ae70']; // pared con nicotina
@@ -26,7 +28,8 @@ const FAX_ENM = { x: 89, y: 40, w: 16, h: 22 };   // crítica 3 · N3: el fax en
 const layout = {
   catacumba_a_pecera: { rect: [3, 26, 42, 72], walkTo: [30, 112], face: 'left' },
   galeradas: { rect: [74, 15, 98, 24], walkTo: [120, 112], face: 'up' },
-  camastro: { rect: [44, 52, 34, 46], walkTo: [62, 112], face: 'up' },
+  camastro: { rect: [44, 52, 34, 33],   // [N15] (hasta la papelera de Teodoro, que va debajo, a la derecha)
+    walkTo: [62, 112], face: 'up' },
   mesa_teodoro: { rect: [98, DESK_Y, 72, 20], layer: 'sorted', zy: DESK_ZY, prop: true, cache: true, cachePad: 6, draw: (g) => drawTeodoroDesk(g) },
   fax: {
     rect: [FAX.x, FAX.y, 26, 17], walkTo: [148, 114], face: 'left',   // [P3] de lado: no tapa el fax ni a Teodoro
@@ -34,8 +37,7 @@ const layout = {
     sprites: {
       sin_papel: (g, v, t) => drawFax(g, FAX.x, FAX.y, false, t),
       con_papel: (g, v, t) => drawFax(g, FAX.x, FAX.y, true, t),
-      // [P3] plan §4.5: imprimiendo (la hoja sale 2 px cada 80 ms, y vuelve a empezar)
-      imprimiendo: (g, v, t) => { drawFax(g, FAX.x, FAX.y, true, t); drawHojaSaliendo(g, FAX.x, FAX.y, t); },
+      // ([N-FAX] fuera el estado «imprimiendo», los 2 px de papel: lo que dice el fax es una hoja, engine/hoja.js)
       // ([P11] tanda 4: fuera los estados del faldón de Comercial por fax, que ya no sale)
       default: (g, v, t) => drawFax(g, FAX.x, FAX.y, false, t),
     },
@@ -48,8 +50,14 @@ const layout = {
   reloj_2147: { rect: [176, 29, 22, 22], walkTo: [187, 114], face: 'up' },
   fotos_jefes_cierre: { rect: [198, 27, 42, 26], walkTo: [214, 114], face: 'up' },
   fax_enmarcado: { rect: [FAX_ENM.x, FAX_ENM.y, FAX_ENM.w, FAX_ENM.h], walkTo: [72, 114], face: 'up' },
-  // [P3] plan §4.5: la factura del envío (0,26 €), grapada en la pared de Teodoro, sobre el fax
+  // [N15] la factura de la devolución por la tecla 2 (0,40 €), grapada en la pared de Teodoro, sobre el fax
   factura_fax: { rect: [107, 56, 12, 13], walkTo: [116, 112], face: 'up', draw: (g) => drawFactura(g, 108, 57) },
+  // [N15] la papelera de Teodoro, junto a su mesa: tras el corte, con las ocho de abajo dentro
+  papelera_teodoro: { rect: [63, 85, 15, 18], walkTo: [70, 116], face: 'up', priority: 2, draw: (g) => drawOchoLineas(g) },
+  // [N-FAX] el montón de hojas del suelo, a los pies de Teodoro (crece toda la noche: 4 estados) y el cuadernillo
+  // «PELLEJO, B.» en la estantería del archivo, desde la página 7 cerrada
+  monton_hojas: { rect: [74, 96, 14, 10], walkTo: [112, 118], face: 'left', layer: 'sorted', zy: 105, draw: (g, v) => drawMonton(g, v.flag('catacumba_monton')) },
+  cuadernillo: { rect: [302, 62, 16, 10], walkTo: [290, 116], face: 'right', draw: (g) => drawCuadernillo(g) },
   cartel_aurora: { rect: [248, 36, 50, 30], walkTo: [266, 114], face: 'up' },
   libro_estilo: { rect: [244, 89, 28, 11], walkTo: [258, 114], face: 'up' },
   bolis_aurora: { rect: [284, 62, 14, 20], walkTo: [290, 114], face: 'up', priority: 1 },
@@ -136,13 +144,96 @@ function drawFax(g, x, y, papel, t) {
   kit.cantoVivo(g, x, y, 26, 17);
 }
 
-/** [P3] La hoja que sale del fax mientras imprime: crece 2 px cada 80 ms hasta 16 px y vuelve a empezar. */
-function drawHojaSaliendo(g, x, y, t) {
-  const h = 2 + ((Math.floor((t || 0) / 80) * 2) % 16);
-  rect(g, x + 3, y + 14, 9, h, PAL.paper[7]); vline(g, x + 11, y + 14, h, PAL.paper[4]);
-  for (let i = 3; i < h - 1; i += 3) hline(g, x + 4, y + 14 + i, 6 - (i % 4), PAL.ink[3]);
+/** [N-FAX] El montón de hojas a los pies de Teodoro: 1 (la hoja del «NO.») · 2-9 (unas pocas) · 10-24 (un montón) ·
+ *  25 o más (le tapa los zapatos: el remate del D2 lo lleva ahí de golpe). Detrás de la línea de paso de Bruno. */
+function drawMonton(g, n) {
+  n = Number(n) || 0;
+  if (n <= 0) return;
+  const B = PAL.paper;
+  const hoja = (x, y, w, h, c) => { rect(g, x, y, w, h, c); hline(g, x, y, w, B[7]); px(g, x + w - 1, y + h - 1, B[3]); hline(g, x + 2, y + 1, Math.max(1, w - 6), PAL.ink[3]); };
+  if (n === 1) { shadowEllipse(g, 81, 105, 6, 1, 0.5); poly(g, [[76, 102], [85, 101], [86, 104], [77, 105]], B[6]); hline(g, 78, 103, 3, PAL.ink[2]); return; }
+  const capas = n < 10 ? 2 : n < 25 ? 4 : 7;
+  shadowEllipse(g, 81, 106, 8 + capas, 2, 0.6);
+  const r = rng(77);
+  for (let i = 0; i < capas; i++) {
+    const y = 104 - i * (n >= 25 ? 1.4 : 1.2), w = 11 + Math.round(r() * 4), x = 75 + Math.round(r() * 3);
+    hoja(x, Math.round(y), w, 3, i % 2 ? B[5] : B[6]);
+  }
+  if (n >= 10) { poly(g, [[84, 99], [90, 98], [91, 101], [85, 102]], B[6]); hline(g, 86, 100, 3, PAL.ink[3]); }   // una suelta, torcida
+  if (n >= 25) { for (let i = 0; i < 3; i++) hoja(86 + i * 6, 101 - (i & 1), 8, 3, B[6]); }                       // le tapan los zapatos
 }
-/** [P3] La factura del fax: papelito con grapa, renglones y sello rojo. */
+/** [N-FAX] El cuadernillo grapado «PELLEJO, B.», tumbado en un estante del archivo. */
+function drawCuadernillo(g) {
+  const x = 303, y = 64;
+  rect(g, x, y, 14, 6, PAL.paper[6]); hline(g, x, y, 14, PAL.paper[7]);
+  for (let i = 1; i < 5; i++) hline(g, x + 1, y + i, 12, i % 2 ? PAL.paper[5] : PAL.paper[4]);
+  rect(g, x, y + 4, 14, 2, PAL.red[3]);                                          // el lomo, con cinta roja
+  px(g, x + 3, y, PAL.metal[6]); px(g, x + 10, y, PAL.metal[6]);                  // grapas
+  hline(g, x + 2, y + 5, 10, PAL.paper[6]);                                       // «PELLEJO, B.», a boli (ilegible a este tamaño)
+}
+/** [N15] Las ocho de abajo, asomando de la papelera de Teodoro (la tira rasgada). */
+function drawOchoLineas(g) {
+  poly(g, [[64, 89], [73, 85], [76, 89], [67, 92]], PAL.paper[6]);
+  hline(g, 66, 88, 6, PAL.paper[7]);
+  for (let i = 0; i < 3; i++) hline(g, 67 + i, 89 - i, 5 - i, PAL.ink[3]);
+  for (let k = 0; k < 4; k++) px(g, 66 + k * 2, 91 - (k & 1), PAL.paper[4]);     // el borde rasgado
+}
+
+/** [N-FAX] PRIMER PLANO DEL FAX (inserto, engine/hoja.js): el teclado, la pantallita, los pilotos y la ranura de la que
+ *  sale la hoja; las dos manos de Teodoro (puños azules, tirantes), que teclean con dos dedos; la visera asomando por
+ *  arriba. `S` = { tecleando, manos, led, pantalla, tiende, colgando }. La ranura está a 36 px del pie del cuadro. */
+export function insertoFax(g, r, t, S) {
+  const { x, y, w, h } = r, B = PAL.paper;
+  gradV(g, x, y, w, h, ['#3a2a1c', '#2c2016', '#241a12']);                     // la pared de nicotina, desenfocada
+  ditherOverlay(g, x, y, w, h, '#120c08', 0.35);
+  const fy = y + h - 36;                                                         // la ranura
+  // el fax, enorme: la boca de la ranura, el frontal y el teclado
+  rect(g, x + 2, fy - 3, w - 4, 6, B[3]); hline(g, x + 2, fy - 3, w - 4, B[5]);
+  rect(g, x + 4, fy - 1, w - 8, 2, PAL.ink[0]);                                  // la ranura
+  bevel(g, x + 2, fy + 3, w - 4, 33, B[4], B[6], B[1]);
+  // teclado (a la izquierda) y teclas de marcación rápida 1 2 3
+  for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
+    const kx = x + 14 + i * 13, ky = fy + 8 + j * 8;
+    rect(g, kx, ky, 10, 6, B[6]); hline(g, kx, ky, 10, B[7]); hline(g, kx, ky + 5, 10, B[2]);
+  }
+  for (let i = 0; i < 3; i++) { const kx = x + 80 + i * 14, ky = fy + 8; rect(g, kx, ky, 11, 7, PAL.metal[5]); hline(g, kx, ky, 11, PAL.metal[7]); kit.micro(g, String(i + 1), kx + 4, ky + 1, PAL.ink[1]); }
+  // pantallita: 20:59 · SIN PAPEL · EN MEMORIA: n · RECIBIENDO
+  const lx = x + w - 112, ly = fy + 9;
+  rect(g, lx - 2, ly - 2, 92, 15, PAL.ink[1]); rect(g, lx, ly, 88, 11, PAL.crt[0]);
+  matricial(g, String(S.pantalla || '20:59'), lx + 3, ly + 1, PAL.crt[5]);
+  // pilotos: verde (línea), rojo (sin papel)
+  const verde = S.led !== 'rojo', on = Math.floor(t / 300) % 2 === 0;
+  rect(g, x + w - 16, fy + 9, 4, 3, verde ? (on ? PAL.crt[5] : PAL.crt[3]) : PAL.crt[1]);
+  rect(g, x + w - 16, fy + 16, 4, 3, !verde ? (on ? '#ff6a52' : PAL.red[3]) : PAL.red[1]);
+  if (!verde && on) glow(g, x + w - 14, fy + 17, 10, 6, '#ff5a40', 0.25, 3);
+  kit.cantoVivo(g, x + 2, fy - 3, w - 4, 39);
+  // la visera de Teodoro asomando por el borde de arriba, a la izquierda
+  poly(g, [[x, y], [x + 46, y], [x + 38, y + 5], [x, y + 7]], '#2a8a4a'); hline(g, x, y, 46, '#4ab06a'); ditherOverlay(g, x, y + 4, 40, 3, '#0e3a1e', 0.5);
+  if (S.colgando) {                                                              // la hoja que dejó colgando sigue ahí
+    rect(g, x + 8, fy - 22, 30, 20, B[6]); vline(g, x + 37, fy - 22, 20, B[3]);
+    for (let i = 0; i < 4; i++) hline(g, x + 11, fy - 19 + i * 4, 20 - (i % 2) * 6, PAL.ink[3]);
+  }
+  if (!S.manos) return;
+  // las manos (desde donde mira Teodoro: entran por abajo): manga blanca, puño azul marino, la mano y el índice, que
+  // pulsa por turnos (dos dedos)
+  const mano = (mx, my, dedo, izq) => {
+    const by = y + h;
+    poly(g, [[mx - 5, my + 9], [mx + 8, my + 9], [mx + 8 + (izq ? -6 : 6), by], [mx - 5 + (izq ? -6 : 6), by]], '#f4f0e8');
+    vline(g, mx + (izq ? -6 : 9), my + 12, by - my - 12, '#c8c0b4');
+    rect(g, mx - 5, my + 6, 13, 4, '#202848'); hline(g, mx - 5, my + 6, 13, '#3a4470');
+    rect(g, mx - 4, my - 2, 11, 9, PAL.skin[4]); hline(g, mx - 4, my - 2, 11, PAL.skin[5]); vline(g, mx + 6, my - 2, 9, PAL.skin[2]);
+    for (let k = 0; k < 3; k++) vline(g, mx - 3 + k * 3, my - 3, 2, PAL.skin[3]);                 // los nudillos
+    const fy = my - 7 + (dedo ? 3 : 0);
+    rect(g, mx + (izq ? 4 : -2), fy, 3, 6, PAL.skin[4]); hline(g, mx + (izq ? 4 : -2), fy, 3, PAL.skin[6]);   // el índice
+  };
+  const f = S.tecleando ? Math.floor(t / 120) % 4 : -1;
+  mano(x + 30, fy + 20, f === 0 || f === 1, true);
+  mano(x + 62, fy + 22, f === 2 || f === 3, false);
+  if (S.tiende) {                                                                // tiende la hoja de lado, sin mirar
+    rect(g, x + w - 30, fy - 16, 10, 8, PAL.skin[4]); hline(g, x + w - 30, fy - 16, 10, PAL.skin[5]); rect(g, x + w - 22, fy - 10, 12, 5, '#202848');
+  }
+}
+/** [N15] La factura del fax: papelito con grapa, renglones y sello rojo. */
 function drawFactura(g, x, y) {
   dropShadow(g, x, y, 9, 11, 1, 1, 0.5);
   rect(g, x, y, 9, 11, PAL.paper[6]); hline(g, x, y, 9, PAL.paper[7]); vline(g, x + 8, y + 1, 10, PAL.paper[4]);
@@ -447,11 +538,10 @@ function drawCamastro(g) {
   rect(g, x + 28, y + 6, 4, 9, PAL.ink[2]); poly(g, [[x + 28, y + 15], [x + 32, y + 15], [x + 34, y + 22], [x + 26, y + 22]], '#3a4650');
   line(g, 50, 84, 48, 92, PAL.metal[2]); line(g, 70, 84, 72, 92, PAL.metal[2]); line(g, 50, 92, 70, 84, PAL.metal[2]);
   rect(g, 46, 80, 28, 5, PAL.metal[3]); hline(g, 46, 80, 28, PAL.metal[5]);
-  poly(g, [[48, 73], [74, 73], [76, 82], [46, 82]], PAL.red[2]);
-  paint(g, 46, 73, 31, 10, (xx, yy) => ((xx >> 2) + (yy >> 1)) % 2 === 0 ? ((xx >> 2) % 2 ? PAL.red[3] : PAL.red[1]) : null);
-  for (let i = 0; i < 6; i++) vline(g, 49 + i * 5, 74, 8, PAL.paper[4]);
-  hline(g, 47, 78, 29, PAL.paper[4]);
-  hline(g, 48, 73, 26, PAL.red[5]); hline(g, 46, 82, 30, PAL.red[0]);
+  // [N6] sin la manta de cuadros (la lleva Teodoro por los hombros): el colchón de rayas, a la vista
+  poly(g, [[48, 73], [74, 73], [76, 82], [46, 82]], PAL.paper[3]);
+  for (let i = 0; i < 7; i++) vline(g, 48 + i * 4, 74, 8, PAL.blue[3]);
+  hline(g, 48, 73, 26, PAL.paper[5]); hline(g, 46, 82, 30, PAL.paper[1]); hline(g, 47, 78, 29, PAL.paper[2]);
   rect(g, 49, 70, 11, 5, PAL.paper[5]); hline(g, 49, 70, 11, PAL.paper[7]); hline(g, 49, 74, 11, PAL.paper[2]); greek(g, 51, 72, 6, 1, PAL.paper[3], 4);
   rect(g, 54, 91, 6, 3, PAL.ink[2]); rect(g, 62, 91, 6, 3, PAL.ink[2]); hline(g, 54, 91, 6, PAL.metal[3]);
   rect(g, 73, 83, 2, 6, PAL.paper[5]); px(g, 73, 88, PAL.paper[3]);
@@ -537,6 +627,7 @@ function foreground(g) {
 
 export default {
   room: 'catacumba',
+  insertoFax,
   width: 320,
   rediseno: true,
   scale: { yFar: 100, far: 0.86, yNear: 142, near: 1.0 },
@@ -571,6 +662,7 @@ export default {
     drawLibroEstilo(g);
     drawCorrector(g);
     drawFloorProps(g);
+    decorado(g, 'catacumba');             // [N1] [N2] tanda 3
     drawLight(g);
     vignette(g, W, 144, 0.55);
   },

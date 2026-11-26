@@ -182,7 +182,8 @@ try {
     ok(!(o('turno').sub || []).some(s => s.si === 'sala_amazonas_atasco'), 'fuera la variante del atasco (ya no es jugable)');
     ok(!(o('columna').sub || []).some(s => s.si === '!has:rotulador_rojo'), 'fuera la variante «sin el rotulador» (llega con el D1)');
     ok(D.wrongObject.inigo.tarjeta_becario === 'Sin foto no estás en mi matriz. Ah, sí: en «Prescindible».' && JSON.stringify(D).includes('Sin foto no estás en mi matriz. Ah, sí: en «Prescindible».'), 'D4: la tarjeta de becario, «en «Prescindible»»');
-    ok(mov.RV_TADEO.length === 2 && !mov.RV_TADEO.some(r => /ARMARIO 27/.test(r[1])), 'fuera el «RV x5» del armario 27 de Tadeo');
+    // [N9] Navidad t2: vuelven a ser tres (el de las cuarenta páginas pasa al Acto III); el «RV x5» sigue fuera
+    ok(mov.RV_TADEO.length === 3 && !mov.RV_TADEO.some(r => /ARMARIO 27/.test(r[1])), 'fuera el «RV x5» del armario 27 de Tadeo (tres «RV:», [N9])');
     const G2 = await import('../content/game.js');
     ok(G2.LLAMADAS.map(l => l.id).join() === 'L1,L2,L4', 'llamadas de Evaristo: L1, L2 y L4');
   }
@@ -225,14 +226,15 @@ try {
   await R.run(['ir', 'office']); await R.run(['ir', 'pecera']); await idle();
   ok(!(await logHas('¡Ha entrado una pieza!')), 'una sola vez');
 
-  step('Acto II · Celestino: la de Hidrovoltia, la primera vez en el Vestíbulo');
+  // [N12] [N17] Navidad, tanda 2: la opa ya no la siembra el Ibex de Hidrovoltia; la siembra la pila de regalos de Ramírez
+  // (el jamón de Hidrovoltia y el roscón del Banco Robledal). Las líneas del Acto II rotan todas.
+  step('Acto II · Celestino: sin la de Hidrovoltia (la siembra son los regalos de Ramírez, [N12])');
   await clearLog();
   await R.run(['ir', 'vestibulo']); await idle();
   const cel = await logOf('celestino');
-  ok(cel.includes('¡Hidrovoltia calienta en la banda! ¡Algo trama el míster!'), `primera entrada del Acto II: «${cel.join(' | ')}»`);
-  await clearLog();
-  await R.run(['ir', 'pecera']); await R.run(['ir', 'vestibulo']); await idle();
-  ok(!(await logOf('celestino')).includes('¡Hidrovoltia calienta en la banda! ¡Algo trama el míster!'), 'después, la rotación de siempre (sin repetirla)');
+  ok(!cel.some(t => /Hidrovoltia/.test(t)), `primera entrada del Acto II: Celestino no nombra a Hidrovoltia («${cel.join(' | ')}»)`);
+  await R.run(['verbo', 'mirar', 'pila_regalos']); await idle();
+  ok(await logHas('Ha llegado un jamón. De Hidrovoltia. Encima, el roscón del Banco Robledal.'), 'Mirar la pila de regalos en el Acto II: el jamón de Hidrovoltia y el roscón del Banco Robledal');
 
   step('Acto II · la Sala con la web caída: Maripaz avisa antes de la estampida');
   await R.run(['ir', 'sala_amazonas']); await idle();
@@ -450,7 +452,7 @@ try {
   step('Acto II · Herminia mide la pieza (corta) · la tecla 3 · el recorte sin faldón y sin L3');
   await clearLog();
   await jugar([37]);
-  ok(await logHas('tu pieza · 31 líneas') && await logHas('Quitar siempre es de otro departamento.') && await logHas('A un metro de mi cinta. Fuera.'), 'la medición, «Quitar siempre…» y «A un metro de mi cinta. Fuera.»');
+  ok(await logHas('tu pieza · 31 líneas') && await logHas('Quitar le toca al que escribe.') && await logHas('A un metro de mi cinta. Fuera.'), 'la medición, «Quitar le toca al que escribe.» ([N15]) y «A un metro de mi cinta. Fuera.»');
   ok(!(await logHas('infografía de la opa')) && !(await logHas('Encintar')) && !(await logHas('Lo que cuenta es lo de dentro')) && !(await logHas('Ya te la ha leído')), 'fuera la infografía de la opa, «Encintar» y la repetición de «lo de dentro»');
   const herm = (await logIdx('A un metro de mi cinta. Fuera.')) - (await logIdx('tu pieza · 31 líneas')) + 1;
   ok(herm === 7, `la escena, en 7 líneas (con la frase de Anselmo, que no se había oído): ${herm}`);
@@ -460,7 +462,7 @@ try {
   ok(await logHas('Diecisiete comas. Todas en su sitio.') && await cuantos('correo_evaristo') === 1, 'tecla 3: Evaristo lee la pieza; ya no da el correo');
   await clearLog();
   await jugar([38]);
-  ok(!(await logHas('faldón de Comercial')) && await logHas('Me ha facturado el recorte.'), 'tecla 2: la factura de 0,26 € se queda; fuera el faldón');
+  ok(!(await logHas('faldón de Comercial')) && await logHas('POR ESO ESTABA ABAJO.'), '[N15] el paso 38 es el corte con el tipómetro; fuera el faldón');
   await R.run(['ir', 'pecera']); await R.run(['ir', 'catacumba']); await idle();
   ok(!(await logHas('Begoña me manda el triplicado')), 'tras el recorte, no suena la L3');
 
@@ -509,8 +511,9 @@ try {
   await clicOpcion('UN BECARIO VIVE EN UN ARMARIO Y FACTURA COMO UN BANCO');
   ok(await logHas('Le falta un número.') && await logHas('UN BECARIO VIVE EN UN ARMARIO. EL 4 TE SORPRENDERÁ') && await logHas('...Ya hablo como tú.'), 'el contagio, en el árbol');
   await clicOpcion('Ahora vuelvo.');
-  ok(await logHas('...Te espero. No me voy. No puedo.') && await logHas('Salir, salgo: a por atún. Irme, no. Sin baja, no consta que me vaya.') && await logHas('¿Me traes un táper, ya que vas?'),
-    'al despedirse: «No me voy. No puedo.», «Salir, salgo…» y, sin preguntarle por el táper, lo pide él');
+  // (Navidad, tanda 4: la copia limpia ya no trae «¿Me traes un táper, ya que vas?»; el táper lo pide «¿Y el táper?»)
+  ok(await logHas('...Te espero. No me voy. No puedo.') && await logHas('Salir, salgo: a por atún. Irme, no. Sin baja, no consta que me vaya.') && !(await logHas('¿Me traes un táper, ya que vas?')),
+    'al despedirse: «No me voy. No puedo.» y «Salir, salgo…» (sin el «¿Me traes un táper…?», que la copia limpia no trae)');
   await clearLog();
   await verb('hablar', 'ruben'); await G(() => __game.chooseText('Ahora vuelvo.')); await idle();
   ok(!(await logHas('Salir, salgo')) && !(await logHas('¿Me traes un táper')), 'la segunda vez, solo «No me voy. No puedo.»');

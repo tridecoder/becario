@@ -414,10 +414,10 @@ try {
   ok((await state()).flags.evaristo_llamadas === 2, 'nunca en sala_amazonas con acto_3_iniciado');
   await G(() => __game.gotoRoom('office'));
   av = await state();
-  // [P11] fuera el «RV x5» del Acto III: dos RV de Tadeo
-  ok(av.flags.evaristo_llamadas === 2 && av.flags.tadeo_rv_n === 2, 'Acto III sin «Dos IAs»: nada suena; los dos RV en el correo ([P11] sin el «RV x5»)');
+  // [P11] fuera el «RV x5» del Acto III; [N9] Navidad t2: el de las cuarenta páginas llega en el Acto III (tres RV)
+  ok(av.flags.evaristo_llamadas === 2 && av.flags.tadeo_rv_n === 3, 'Acto III sin «Dos IAs»: nada suena; los tres RV en el correo ([N9] el de las 40 págs., en el Acto III)');
   await G(() => { __game.doVerb('mirar', 'movil'); });
-  ok(await G(() => __game.log.some(l => l.text.startsWith('Y 2 correos de Tadeo'))), 'Mirar móvil con tadeo_rv_n = 2: «Y 2 correos de Tadeo...»');
+  ok(await G(() => __game.log.some(l => l.text.startsWith('Y 3 correos de Tadeo'))), 'Mirar móvil con tadeo_rv_n = 3: «Y 3 correos de Tadeo...»');
   // [P11] fuera la L3: tras el recorte no suena nada
   await G(() => { __game.setFlag('pieza_recortada', true); __game.setFlag('acto_3_iniciado', false); __game.clearLog(); });
   await G(() => __game.gotoRoom('pecera'));

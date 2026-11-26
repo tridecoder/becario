@@ -110,8 +110,10 @@ try {
     // [bloqueos] filas de pistas.js que la ronda de bloqueos rehace a propósito (el nivel 3 de Bruno dice sitio y verbo)
     const SUSTITUIDAS = new Set(['P-nota3b', 'P-turno3', 'P-acta3b',
       'E183', 'X10',     // [guion3 t1] [P10] «Por eso lleva pop-up.» y [P13] el murmullo de Yoli del nombre nuevo
-      'E124', 'N7', 'N9']);   // [guion3 t2] [P11] Herminia mide, corta (fuera «Ya te la ha leído…»); el CMS, condición del HUECO:
+      'E124', 'N7', 'N9',     // [guion3 t2] [P11] Herminia mide, corta (fuera «Ya te la ha leído…»); el CMS, condición del HUECO:
                               // la meta y la nota al margen nuevas (comprobadas abajo, en el nudo, y en test-guion3-t2)
+      'E040',                 // [N9] Navidad t2: la R01 sale del hilo de «Felices fiestas» (comprobado en test-nav-t2)
+      'TIC-S5']);             // [N6] Navidad t3: sale «Los tickets nunca se van a casa…»; entra la calefacción (test-nav-t3)
     for (const r of filas) {
       if (SUSTITUIDAS.has(r.id)) continue;
       const L = lit(src(r.fichero));
@@ -195,7 +197,7 @@ try {
     // el sobre de azúcar: Dar a Begoña (ratón) → impreso sin saludo
     await G(() => { __game.clearLog(); __game.skipText(true); });
     await raton('dar', 'begona_triplicado', 'sobre_azucar');
-    ok(await untilSkip(() => (__game.currentDialogOptions() || []).includes('Café para entender el capitalismo.'), null, 15000), 'Dar el sobre a Begoña: se abre el impreso (B_NOTA)');
+    ok(await untilSkip(() => (__game.currentDialogOptions() || []).includes('La señal de la cena de Navidad.'), null, 15000), 'Dar el sobre a Begoña: se abre el impreso (B_NOTA)');
     ok(await logIs('¿Un sobre de azúcar? Sin nota de gasto, esto es azúcar.') && await logHas('Uno: concepto. Dos: importe. Tres: justificante.') && !(await logHas('Son las 19:07')), 'la línea de siempre, sin «Son las 19:07…», y el impreso');
     await G(() => { if (__game.game.choice) __game.game.choice.resolve(-1); });
     await until(() => !__game.game.choice && !__game.game.busy, null, 6000); await seguir();
@@ -207,8 +209,8 @@ try {
     // Usar el sobre con la ventanilla → el mismo impreso, y la nota entera por ahí
     await G(() => __game.clearLog());
     await raton('usar', 'ventanilla', 'sobre_azucar');
-    ok(await untilSkip(() => (__game.currentDialogOptions() || []).includes('Café para entender el capitalismo.'), null, 15000) && !(await logHas('Son las 19:07')), 'Usar el sobre con la ventanilla: el impreso, sin saludo');
-    for (const t of ['Café para entender el capitalismo.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar. Es casi un ticket.', 'Pues enséñeme cómo es una nota bien hecha']) ok(await clicOpcion(t), `clic en «${t}»`);
+    ok(await untilSkip(() => (__game.currentDialogOptions() || []).includes('La señal de la cena de Navidad.'), null, 15000) && !(await logHas('Son las 19:07')), 'Usar el sobre con la ventanilla: el impreso, sin saludo');
+    for (const t of ['La señal de la cena de Navidad.', 'Lo que sea.', 'Aquí tiene. Un sobre de azúcar. Es casi un ticket.', 'Pues enséñeme cómo es una nota bien hecha']) ok(await clicOpcion(t), `clic en «${t}»`);
     ok(await untilSkip(() => __game.getFlag('nota_gasto_presentada') === true, null, 20000), 'la nota entera por el sobre: nota_gasto_presentada');
     const inv = await G(() => __game.game.state.inventory.slice());
     ok(inv.includes('fotocopia_nota_direccion') && inv.includes('copias_rechazadas') && !inv.includes('sobre_azucar'), 'fotocopia de Gervasio y copias rechazadas');
