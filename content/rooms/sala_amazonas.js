@@ -23,7 +23,7 @@ import art, { popupComercial, paginaComercial, paginaPopup, POPUP_MS, tabletaEnA
 import { sobres } from '../../engine/duel.js';
 import { SFX as SFX_MOVIL } from '../../engine/phone.js';
 import { gong, SFX, rota } from '../escenas/planta_noble.js';
-import { duelInigo, climaxActivo, climaxEntrada, climaxReintento, climaxEmpujon, replicasD4, PUNTOS_D4 } from '../escenas/climax.js';
+import { duelInigo, climaxActivo, climaxEntrada, climaxReintento, climaxEmpujon } from '../escenas/climax.js';
 import { tambaleo } from '../actors.js';
 import { MEGAFONIA_TAMBALEO, MEGAFONIA_TAMBALEO_S } from '../lib/celestino.js';
 import ITEMS from '../items.js';
@@ -101,11 +101,11 @@ const CARTELES = [
   '«¿QUIÉN HA CAMBIADO LOS CARTELES? – Todos».',
 ];
 
-// §3.0: en el Acto III no se sale hasta ganar (salvo que falten réplicas: sin callejones, §0)
+// §3.0: en el Acto III, ganado el duelo ya no se sale; antes, siempre (sin callejones, §0)
 async function salir(api) {
   if (climaxActivo(api) && !api.flag('lector_derribado')) {
     if (api.flag('duelo_inigo_ganado')) { await api.say('Todavía no. A Íñigo le queda un dato. Asiente junto a la pantalla.'); return; }
-    if (replicasD4(api) >= PUNTOS_D4) { await api.say('No me voy. Íñigo sigue en la 247 y yo sigo en copia.'); return; }
+    // sin callejones: mientras no gane, siempre puede salir a por la réplica o el objeto que le falte
     await api.say('Vuelvo enseguida. La 247 no se va a mover.');
   }
   api.sfx('door');

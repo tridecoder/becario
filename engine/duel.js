@@ -301,7 +301,7 @@ export async function runDuel(game, api, idOrDef) {
         S.body = attack; info.body = attack; info.phase = 'reply'; S.sender = 'rival'; S.mine = null;
         S.largaN = (S.largaN || 0) + 1;
         info.largaN = S.largaN;
-        await say('rival', S.largaN === 1 && cb.noCabe ? cb.noCabe : next('taunt'));
+        await say('rival', S.largaN === 1 && cb.noCabe ? cb.noCabe : next('taunt'));   // a la segunda, la larga deja de ofrecerse
         continue;
       }
       if (ch.kind === 'reply' && ch.pair === pid) {
@@ -450,7 +450,9 @@ export async function runDuel(game, api, idOrDef) {
     // E6 §6.1 (a): `opp.cabe[pid]` = { max, corta, noCabe }. Si la correcta está aprendida, sale dos veces: la larga
     // (`pair.reply`, kind 'larga') y la corta (`corta`, kind 'reply', la que gana). Larga primero en rondas pares.
     const cb = opp.cabe && opp.cabe[pid];
-    if (cb && correct.length) {
+    if (cb && correct.length && (S.largaN || 0) >= 2) {       // dos veces sin caber: solo queda la corta (sin bucle)
+      opts = opts.map(o => o.pair === pid ? { text: cb.corta, pair: pid, kind: 'reply' } : o);
+    } else if (cb && correct.length) {
       const larga = { text: pairs.get(pid).reply, pair: pid, kind: 'larga', cabe: cb };
       const corta = { text: cb.corta, pair: pid, kind: 'reply' };
       opts = opts.flatMap(o => o.pair === pid ? (S.round % 2 === 0 ? [larga, corta] : [corta, larga]) : [o]);
