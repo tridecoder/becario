@@ -1,11 +1,12 @@
-// FE DE ERRATAS — definición global del juego. ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
+// «Becario al borde de un ataque de cierre» — definición global del juego. ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
 // Título, sala inicial, respuestas por defecto (§8.2), pistas de la abuela (§5.6), cuarta pared (§8.6),
 // aviso de réplica aprendida (§5.5), avisos comunes de la adenda §2 (llamadas de Evaristo, «RV:» de Tadeo), música y
 // fondo de los créditos (la lista está en content/escenas/final.js). ENMIENDA E2: §5.7 (llamadas), §7.4 (RV sin aviso),
 // §10.2 (migración), `pantallas` (prefijos de objetos que hablan).
 // Hora de juego (biblia v2): viernes, de las 18:30 al cierre de las 21:00; los relojes del edificio, parados en las 20:59.
-import { PAL, rect, px, hline, vline, gradV, glow, rng, ditherPick, frameRect, line, ditherOverlay, vignette } from '../engine/draw.js';
+import { PAL, rect, hline, vline, gradV, rng, ditherPick, frameRect, ditherOverlay } from '../engine/draw.js';
 import { drawText, measure } from '../engine/font.js';
+import { drawTitulo, MENU_Y, PIE_Y } from './titulo.js';
 import music from './music.js';
 import flags, { ADENDA_FLAGS } from './flags.js';
 import { RV_TADEO, correoPendienteEvaristo } from './lib/movil.js';
@@ -362,8 +363,8 @@ const OPCIONES_POR_POSICION = {
 // flags de la adenda: contadores a 0, booleanos a false (adenda 11.2)
 const startFlags = Object.fromEntries(ADENDA_FLAGS.map(k => [k, String(flags[k]).startsWith('int') ? 0 : String(flags[k]).startsWith('str') ? '' : false]));
 
-// ------------------------------------------------------------------ title screen: a front page at night
-function frontPage(g, t, { x0 = 34, y0 = 4, w = 252, h = 136, credits = false } = {}) {
+// ------------------------------------------------------------------ créditos: una página de periódico que sube
+function frontPage(g, { x0, y0, w, h }) {
   // paper with soft light from the upper left
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
     g.fillStyle = ditherPick(x, y, [PAL.paper[3], PAL.paper[4], PAL.paper[5], PAL.paper[6]], 0.95 - (x - x0) / (w * 2.4) - (y - y0) / (h * 2.6));
@@ -371,71 +372,24 @@ function frontPage(g, t, { x0 = 34, y0 = 4, w = 252, h = 136, credits = false } 
   }
   vline(g, x0 + w, y0 + 2, h, PAL.ink[0]); hline(g, x0 + 2, y0 + h, w, PAL.ink[0]);
   ditherOverlay(g, x0 + w, y0 + 3, 3, h, PAL.ink[0], 0.5);
-  const ink = PAL.ink[2];
-  if (!credits) {
-    drawText(g, 'FE DE ERRATAS', x0 + w / 2, y0 + 4, ink, { align: 'center', scale: 3, outline: null });
-    hline(g, x0 + 8, y0 + 40, w - 16, ink); hline(g, x0 + 8, y0 + 42, w - 16, ink);
-    // [P13] con el nombre nuevo la cabecera es más larga: 6 px de margen (antes 10) para que no se junten
-    drawText(g, 'Una aventura de cierre', x0 + 6, y0 + 43, PAL.paper[1], { outline: null });
-    drawText(g, 'elincontable.es · Sáb. · Pág. 7', x0 + w - 6, y0 + 43, PAL.paper[1], { outline: null, align: 'right' });
-    hline(g, x0 + 8, y0 + 54, w - 16, PAL.paper[2]);
-  }
-  const top = credits ? y0 + 6 : y0 + 58;
-  if (!credits) {
-    // headline + byline with Aurora's red correction (G1)
-    drawText(g, 'UN BECARIO QUIERE FIRMAR EN PAPEL', x0 + 10, top, ink, { outline: null, bold: true });
-    const by = 'Por Bruno Pellizco';
-    drawText(g, by, x0 + 10, top + 12, PAL.paper[1], { outline: null });
-    const bw = measure(by), pw = measure('Pellizco');
-    line(g, x0 + 10 + bw - pw - 1, top + 18, x0 + 10 + bw + 1, top + 16, PAL.red[3], 1);
-    drawText(g, 'Pellejo', x0 + 14 + bw, top + 10, PAL.red[3], { outline: null });
-    line(g, x0 + 12 + bw, top + 20, x0 + 14 + bw + measure('Pellejo'), top + 20, PAL.red[3]);
-  }
   // body columns
-  const cols = 3, cw = Math.floor((w - 24) / cols);
+  const cols = 3, cw = Math.floor((w - 24) / cols), top = y0 + 6;
   const r = rng(7);
   for (let c = 0; c < cols; c++) {
     const cx = x0 + 10 + c * (cw + 2);
-    for (let y = top + (credits ? 0 : 26); y < y0 + h - 6; y += 3) {
+    for (let y = top; y < y0 + h - 6; y += 3) {
       const lw = (y % 17 === 0) ? Math.floor(cw * 0.5) : cw - 3 - Math.floor(r() * 4);
       hline(g, cx, y, lw, r() < 0.06 ? PAL.paper[1] : PAL.paper[2]);
     }
-    if (c < cols - 1) vline(g, cx + cw, top + (credits ? 0 : 24), y0 + h - top - (credits ? 6 : 30), PAL.paper[3]);
+    if (c < cols - 1) vline(g, cx + cw, top, y0 + h - top - 6, PAL.paper[3]);
   }
-  if (!credits) {
-    // photo of the turnstile, right column
-    const px0 = x0 + 10 + 2 * (cw + 2), py0 = top + 26;
-    rect(g, px0, py0, cw - 3, 28, PAL.metal[2]);
-    for (let y = py0; y < py0 + 28; y++) for (let x = px0; x < px0 + cw - 3; x++) if ((x + y) % 3 === 0) px(g, x, y, PAL.metal[3]);
-    rect(g, px0 + 8, py0 + 6, 3, 22, PAL.metal[5]); rect(g, px0 + cw - 14, py0 + 6, 3, 22, PAL.metal[5]);
-    rect(g, px0 + 11, py0 + 14, cw - 25, 2, PAL.teal[5]); rect(g, px0 + 12, py0 + 8, 6, 3, PAL.red[4]);
-    // fe de erratas box (bottom left)
-    const bx = x0 + 10, byy = y0 + h - 38, bw2 = 2 * cw - 2;
-    rect(g, bx, byy, bw2, 32, PAL.paper[6]); frameRect(g, bx, byy, bw2, 32, ink);
-    drawText(g, 'FE DE ERRATAS', bx + 4, byy + 1, PAL.red[3], { outline: null, bold: true });
-    drawText(g, 'Donde dice «becario»', bx + 4, byy + 11, PAL.paper[1], { outline: null });
-    drawText(g, 'debe decir «Bruno Pellejo».', bx + 4, byy + 20, PAL.paper[1], { outline: null });
-  }
-}
-function titleDraw(g, t) {
-  gradV(g, 0, 0, 320, 200, [PAL.ink[0], PAL.night[0], PAL.night[1], PAL.purple[1], PAL.ink[1], PAL.ink[0]]);
-  glow(g, 60, 20, 140, 90, PAL.gold[5], 0.12);
-  frontPage(g, t);
-  // red pen lying on the page
-  line(g, 230, 135, 272, 121, PAL.red[2], 2); line(g, 230, 134, 270, 121, PAL.red[4]); rect(g, 270, 119, 4, 3, PAL.metal[5]);
-  // the building's clocks are stopped at 20:59 (one minute to the 21:00 closing; bible v2)
-  const blink = Math.floor(t / 700) % 2 === 0;
-  rect(g, 272, 150, 40, 14, '#0c0606'); frameRect(g, 271, 149, 42, 16, PAL.metal[2]);
-  drawText(g, blink ? '20:59' : '20 59', 292, 151, PAL.red[4], { align: 'center', outline: null });
-  vignette(g, 320, 200, 0.5);
-  g.save(); g.globalAlpha = 0.5; rect(g, 100, 144, 120, 40, PAL.ink[0]); g.restore();
 }
 function endingDraw(g, t) {
   gradV(g, 0, 0, 320, 200, [PAL.ink[0], PAL.ink[1], PAL.night[0]]);
   // a newspaper page slowly rising behind the credits
   const off = Math.floor((t / 1000) * 6) % 214;
-  frontPage(g, t, { x0: 40, y0: 40 - off, w: 240, h: 200, credits: true });
-  frontPage(g, t, { x0: 40, y0: 254 - off, w: 240, h: 200, credits: true });
+  frontPage(g, { x0: 40, y0: 40 - off, w: 240, h: 200 });
+  frontPage(g, { x0: 40, y0: 254 - off, w: 240, h: 200 });
   g.save(); g.globalAlpha = 0.72; rect(g, 0, 0, 320, 200, PAL.ink[0]); g.restore();
 }
 /** Gertrudis' LCD in a corner (§7.5), drawn OVER the scrolling text (ending.overlay); the text stops at y 18 (topY). */
@@ -448,12 +402,14 @@ function endingOverlay(g) {
 }
 
 export default {
-  id: 'fe_de_erratas',
+  id: 'fe_de_erratas',   // el nombre viejo del juego: es el prefijo de las claves de localStorage (partidas y ajustes). NO cambiarlo
   title: {
     music: 'm_titulo',
-    menuY: 148,
+    // el cartel de cine con fondo rojo (content/titulo.js); el motor pone el menú y el pie en la banda negra de abajo
+    menuY: MENU_Y,
+    footerY: PIE_Y,
     footer: 'Viernes, 18:30. Cierre de la edición del sábado.',
-    draw: titleDraw,
+    draw: drawTitulo,
   },
   player: 'bruno',
   startRoom: 'vestibulo',

@@ -1,4 +1,4 @@
-// REPARTO de FE DE ERRATAS (biblia §2). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
+// REPARTO de «Becario al borde de un ataque de cierre» (biblia §2). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
 // Ids, nombres y colores de texto exactos de la biblia. La colocación en salas la hace cada sala
 // (lógica: `actors: [{ id, when, handlers }]`; arte: `layout[id] = { at: [x, y, dir] }`).
 // `murmurs` = murmullos de ambiente de §8.5 (el motor los reproduce al pasar el ratón 0,7 s o tras 20 s quieto).

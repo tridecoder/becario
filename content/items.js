@@ -1,4 +1,4 @@
-// INVENTARIO de FE DE ERRATAS (biblia §4, 18 objetos + `boli_muerto` de la adenda 6.1 + `correo_evaristo` de la E2 §5.3). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
+// INVENTARIO de «Becario al borde de un ataque de cierre» (biblia §4, 18 objetos + `boli_muerto` de la adenda 6.1 + `correo_evaristo` de la E2 §5.3). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
 // Contiene: nombre, icono (28×18), Mirar (con estados), Usar del móvil (pistas), y las combinaciones
 // objeto+objeto que no dependen de una sala (P01b chicle+tarjeta, §8.1 azúcar+café).
 // Las interacciones «objeto con objeto de sala / PNJ» las implementa la sala en su lógica

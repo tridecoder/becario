@@ -39,18 +39,21 @@ function titleItems(game) {
 }
 export function drawTitle(game, g) {
   const T = game.G.title || {};
+  const items = titleItems(game);
+  // con pie (lema) en y=187, la última opción debe acabar antes de él: el menú sube si tiene más de tres entradas (B1)
+  // (`menuX` y `footerY` opcionales; sin ellas, el menú centrado y el pie en y 187)
+  const fy = T.footerY ?? 187;
+  const y0 = T.footer ? Math.min(T.menuY ?? 150, fy - 11 - (items.length - 1) * 12) : (T.menuY ?? 150);
+  // el dibujo del título recibe dónde empieza el menú y cuántas entradas lleva (para ajustar su fondo)
   try {
-    if (T.draw) T.draw(g, game.realTime);
+    if (T.draw) T.draw(g, game.realTime, { y: y0, entradas: items.length });
     else { gradV(g, 0, 0, 320, 200, [PAL.night[0], PAL.night[2], PAL.dusk[3]]); drawText(g, T.text || game.G.name || 'Aventura', 160, 60, C.title, { align: 'center', scale: 2 }); }
   } catch (e) { game.error('title.draw falló', e); T.draw = null; }
   if (game.titleSub === 'load') { drawSlotPicker(game, g, 'load'); return; }
-  const items = titleItems(game);
-  // con pie (lema) en y=187, la última opción debe acabar antes de él: el menú sube si tiene más de tres entradas (B1)
-  const y0 = T.footer ? Math.min(T.menuY ?? 150, 176 - (items.length - 1) * 12) : (T.menuY ?? 150);
-  const lay = layoutItems(items, 160, y0, 12);
+  const lay = layoutItems(items, T.menuX ?? 160, y0, 12);
   game.titleLayout = lay;
   drawItems(g, game, lay);
-  if (T.footer) drawText(g, T.footer, 160, 187, C.faint, { align: 'center' });
+  if (T.footer) drawText(g, T.footer, 160, fy, C.faint, { align: 'center' });
 }
 export function titleClick(game, x, y) {
   game.audio.unlock();
@@ -216,7 +219,7 @@ export function drawIosHelp(game, g) {
   const L = [
     ['El Safari del iPhone no deja poner', C.item], ['un juego a pantalla completa. Pero se puede', C.item], ['instalar como una app:', C.item], ['', ''],
     ['1. Toca Compartir (el cuadrado con la flecha).', '#eee2ff'], ['2. Elige «Añadir a pantalla de inicio».', '#eee2ff'],
-    ['3. Abre FE DE ERRATAS desde su icono', '#eee2ff'], ['   con el móvil en horizontal.', '#eee2ff'], ['', ''],
+    ['3. Abre «Ataque de cierre» desde su icono', '#eee2ff'], ['   con el móvil en horizontal.', '#eee2ff'], ['', ''],
     ['Se juega sin barras y se guarda la partida.', C.faint],
   ];
   L.forEach(([t, c], i) => { if (t) drawText(g, t, x + 14, y + 28 + i * 10, c); });

@@ -1,4 +1,4 @@
-# FE DE ERRATAS — El guion completo
+# Becario al borde de un ataque de cierre — El guion completo
 <!-- docs/GUION.md · volcado del guion vigente desde el código de content/ (y docs/guion2/e4/piezas.json) -->
 
 *Una aventura de cierre. El Incontable, viernes de 18:30 a 21:00.*
@@ -4683,7 +4683,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 ### Cuarta pared y textos de la interfaz
 <!-- content/game.js · title, idle, saveMessages, saveFirstLine, help, quitConfirm, learnReply, metaFinal -->
-- **Pantalla de título**: la portada «FE DE ERRATAS — Una aventura de cierre — elincontable.es · Sáb. · Pág. 7», con el titular «UN BECARIO QUIERE FIRMAR EN PAPEL», la firma «Por Bruno Pellizco» corregida en rojo a «Pellejo» y un recuadro de fe de erratas: «Donde dice «becario» debe decir «Bruno Pellejo».». Un reloj parpadea en 20:59. Al pie:
+- **Pantalla de título**: un cartel de cine con fondo rojo y letras de recorte, «BECARIO — AL BORDE DE UN — ATAQUE DE CIERRE». Bruno, de medio cuerpo y recortado como una pegatina, mira el móvil con cara de apuro y sostiene la hoja de la página 7; a su lado, un collage con el fax, un reloj parado en 20:59 (parpadea) y dos croquetas con palillo. Abajo, en una banda negra, el menú. Al pie:
   **TÍTULO:** Viernes, 18:30. Cierre de la edición del sábado.
 - **Un minuto sin hacer nada:** **BRUNO:** Tranquilo. Yo también me quedo así en las reuniones.
 - **Guardar:** **AVISO:** Guardando... (original) / Guardando... (duplicado) / Guardando... (triplicado) · *la primera vez:* **AVISO:** BEGOÑA: «Por triplicado, como debe ser.»
@@ -4808,7 +4808,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- final.js · creditos; game.js · ending (LCD de Gertrudis) -->
 *Cada « // » es un renglón aparte. Suben sobre una página de periódico. En la esquina, el LCD de Gertrudis:* **GERTRUDIS (LCD):** E-00: HOY SÍ. DISFRUTADLO, QUE NO SE REPITE. *Entre «Música» y «Café», una viñeta: Aurora lee la fe de erratas, se quita las gafas y se desmaya sobre el Libro de Estilo.*
 
-**CRÉDITOS:** FE DE ERRATAS
+**CRÉDITOS:** Becario al borde de un ataque de cierre
 **CRÉDITOS:** Una aventura de cierre
 **CRÉDITOS:** Guion // Asignado a: el equipo de guion // (tras tres reuniones rápidas)
 **CRÉDITOS:** Puzles y duelos // Asignado a: quien no se escaqueó

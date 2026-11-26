@@ -1,4 +1,4 @@
-// FE DE ERRATAS - music tracks for the chiptune sequencer (see docs/CONTENT_SCHEMA.md#music).
+// «Becario al borde de un ataque de cierre» - music tracks for the chiptune sequencer (see docs/CONTENT_SCHEMA.md#music).
 // Each token is one step (steps = steps per beat). '.' rest, '-' hold, drums: k kick, o snare, x hat, h open hat.
 // All melodies are original. Leitmotif of the game: the "hook" rises a minor third then a fourth
 // (A4 C5 F5 in F major) and is reused, in other keys and moods, in most room tracks.

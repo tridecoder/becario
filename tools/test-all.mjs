@@ -51,6 +51,7 @@ if (salas) {
   add('motor', 'test-motor.mjs');
   add('smoke', 'smoke.mjs', rapido ? ['--rapido'] : []);
   add('movil', 'test-movil.mjs');                     // el móvil de Bruno con ratón y dedo (menú, correo, abuela)
+  add('titulo', 'test-titulo.mjs');                   // el título: el cartel rojo por defecto, su menú con ratón y dedo, el nombre nuevo, la cartela final y partidas viejas
   add('fase0', 'test-fase0.mjs');                     // sistemas comunes del plan de comedia (duelo, objetivo, pistas, hora, ambiente, movimiento, efectos)
   add('walkthrough', 'walkthrough.mjs');
   add('walkthrough --alt', 'walkthrough.mjs', ['--alt']);

@@ -1,4 +1,4 @@
-# FE DE ERRATAS
+# Becario al borde de un ataque de cierre
 
 *Una aventura de cierre.* Aventura gráfica «point and click» original, al estilo de las de los noventa (9 verbos,
 inventario, diálogos y duelos verbales por correo: «Responder a todos»), hecha en JavaScript sin dependencias ni
@@ -27,7 +27,7 @@ barras del navegador:
 
 1. Abre el juego en **Safari**.
 2. Toca **Compartir** (el cuadrado con la flecha hacia arriba) y elige **«Añadir a pantalla de inicio»**.
-3. Abre **Fe de erratas** desde el icono nuevo, con el móvil **en horizontal**.
+3. Abre **Ataque de cierre** (el nombre corto del icono) desde el icono nuevo, con el móvil **en horizontal**.
 
 La partida se guarda igual (autoguardado al cambiar de sala). En el iPad, Android y el ordenador basta con la opción
 **«Pantalla completa»** del título o del menú de pausa (o la tecla **F**). En vertical se puede jugar, pero sale un aviso
@@ -59,6 +59,7 @@ Necesitan Node 18+ y `playwright` (con Chromium) accesible para Node.
 | `node tools/test-fase0.mjs` | sistemas comunes del plan de comedia (duelo, ficha viva, pistas en 3 niveles, hora por hitos, ambiente, doble clic/correr, apagón, estampida, megafonía, titular, tarjeta final) sobre `tools/demo-fase0.js` |
 | `node tools/check.mjs` | comprobación estática del contenido (ids lógica/arte, flags, salidas, líneas de más de 80 caracteres) |
 | `node tools/smoke.mjs` | prueba de humo de la interfaz (título, 10 salas, inventario, duelo, guardar/cargar, menú, créditos, táctil) |
+| `node tools/test-titulo.mjs` | el título: el cartel rojo por defecto (`content/titulo.js`), su menú de tres o cuatro entradas con ratón y dedo, el nombre nuevo (`<title>`, manifest, créditos), la cartela FE DE ERRATAS literal y una partida guardada antigua |
 | `node tools/walkthrough.mjs [--alt]` | la partida completa (los 49 pasos de la ENMIENDA E6 §7: el plan de comedia con Evaristo en el camino, el apagón y el regletero, la pregunta a la tele de la Sala y el atasco, la columna del kanban y los duelos de E6) hasta la tarjeta FE DE ERRATAS y los créditos, en el orden de la tabla o en el alternativo |
 | `node tools/extras.mjs` | la partida completa con todos los extras y momentos de situación intercalados (118 pasos: plan §3.5, E1.9, E2 §10.1, E5 §7.4, E6 §11.1 y E7 §6: las cuatro salidas del atasco, los fallos del regletero, las columnas equivocadas, a oscuras, el corte «MIENTRAS, EN LA REDACCIÓN», la vía del Vending, D2 con la réplica larga, la tele con Usar, el sobre de azúcar que abre el impreso, «Importe cero», los folios de Begoña…) |
 | `node tools/test-comedia-p{1,2,3,4}.mjs` | pruebas detalladas de cada paquete de la reescritura de comedia: P1 Vestíbulo, Sistemas y final · P2 Redacción y Despachos · P3 Vending, Redacción de papel y Administración · P4 Sala Amazonas, Marketing y Comercial, Eventos y clímax |
@@ -94,7 +95,7 @@ Diez salas en cuatro plantas, con un mismo núcleo (escalera + ascensor) en cada
 ```
 index.html, style.css      página y lienzo (320×200, escalado entero)
 engine/                    motor: bucle, salas, actores, caminos, diálogos, duelos, interfaz, audio, fuente bitmap
-content/game.js            título, respuestas por defecto, pistas, avisos comunes
+content/game.js            título, respuestas por defecto, pistas, avisos comunes · content/titulo.js: el cartel del título
 content/actors.js          el reparto · content/items.js: el inventario · content/duelo.js: datos de los duelos
 content/flags.js           todos los flags · content/music.js: la música
 content/rooms/<sala>.js    lógica de cada sala (textos, puzles, diálogos) · content/rooms/art/<sala>.art.js: su arte y geometría

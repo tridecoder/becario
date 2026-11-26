@@ -1,6 +1,6 @@
 {
-  "name": "FE DE ERRATAS",
-  "short_name": "Fe de erratas",
+  "name": "Becario al borde de un ataque de cierre",
+  "short_name": "Ataque de cierre",
   "description": "Una aventura de cierre. Aventura gráfica point and click en el periódico El Incontable.",
   "lang": "es",
   "start_url": "./",

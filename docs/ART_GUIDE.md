@@ -1,4 +1,4 @@
-# ART_GUIDE — procedural pixel art for FE DE ERRATAS
+# ART_GUIDE — procedural pixel art for «Becario al borde de un ataque de cierre»
 
 There are **no image files** in this project. Every pixel is drawn by code onto low-resolution canvases with the
 helpers in `engine/draw.js`, then the whole 320×200 frame is upscaled with nearest-neighbour. The target look is an

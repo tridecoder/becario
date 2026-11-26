@@ -89,7 +89,7 @@ export function paperDoll(p = {}) {
     tie: null, bowtie: null, glasses: null, glassesColor: '#2a2030', headphones: null, beard: null, mustache: false,
     hat: null, hatColor: '#4a5a8c', badge: null, earrings: null, lipstick: null, scarf: null,
     sleeves: 'long', height: 1, build: 'normal', belly: false, stripes: null, pencil: false,
-    // accessories added for FE DE ERRATAS (see docs/CONTENT_SCHEMA.md §5)
+    // accessories added for this game (see docs/CONTENT_SCHEMA.md §5)
     hairStreak: null, hairPencil: null, pencilColor: '#e8c040', glassesChain: null, glassesTape: null, eyebags: false,
     suspenders: null, cuffs: null, armbands: null, bracelets: null, sleeveNotes: null, hood: null, neckphones: null,
     headset: null, earpiece: null, backpack: null, pocketItem: null, pocketKind: 'pen', prop: null, propColor: null,

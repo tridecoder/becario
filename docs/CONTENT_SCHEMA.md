@@ -1,4 +1,4 @@
-# CONTENT_SCHEMA — authoring reference for FE DE ERRATAS
+# CONTENT_SCHEMA — authoring reference for «Becario al borde de un ataque de cierre»
 
 Authoritative reference for writing content on this engine. Everything here matches the code in `engine/`,
 `content/lib/room.js` and the tools. The script is `docs/GUION_BIBLIA.md` (the "bible"); art helpers are in
@@ -325,7 +325,7 @@ What the shared `content/game.js` provides (you use it, you don't edit it):
 
 | key | what |
 |---|---|
-| `id: 'fe_de_erratas'`, `player: 'bruno'`, `startRoom: 'vestibulo'`, `startEntry: 'inicio'` | |
+| `id: 'fe_de_erratas'` (the game's old name: it is the prefix of the `localStorage` keys, so it does not change), `player: 'bruno'`, `startRoom: 'vestibulo'`, `startEntry: 'inicio'` | |
 | `startInventory` | `tarjeta_becario`, `libreta_replicas`, `movil` (bible §4) |
 | `onStart` | runs `api.scene('intro')` — the intro §7.1 is package A's scene in `vestibulo.js` |
 | `defaults` | bible §8.2 (with the plan §6.2 rewrites, no «Como…» endings): 5 lines per verb, **rotating in order** (not random). Item-on-item with no combo uses the `usar` list. After 10 consecutive failed item combinations, Bruno says the §8.6 line instead |
@@ -339,7 +339,7 @@ What the shared `content/game.js` provides (you use it, you don't edit it):
 | `migrarPartida(state)` | plan §3.4: called by the engine on **every** load (idempotent), after its own position migrations: removes retired items (`planillo`; `posit_baja_ruben` → `ticket_n1` + `ruben_libre`) and retired flags; E2: old Evaristo calls (counter) → per-call marks, `correo_evaristo_listo` → item `correo_evaristo`; a `coma_bendecida` without `correo_evaristo_listo` is undone (step 32 can be played); drops `evaristo_lc`, `evaristo_convoco`, `rumor_firma_n`, `planta_oyo`, `pecera_nemesio_saludo` and the saved positions of the retired actors `nerea_backlog` / `borja_engagement` |
 | `pantallas` | E2: objects that «speak» with a fixed prefix/colour, used by `api.pantalla(obj, text)`: `herminia_portatil` → «HERMINIA (IA) › » #FF8C3C; `aro_borja`, `eventos_a_ecosistema` #4FD8E8; `pantalla_comercial` #FF8A60 |
 | `startFlags` | the 28 flags of addendum 6.2 initialised: counters `0`, booleans `false` |
-| `title`, `ending`, `credits` | title screen (front page), credits shell with the «Fe de erratas» box and Gertrudis' LCD (§14) |
+| `title`, `ending`, `credits` | title screen: the red movie poster of `content/titulo.js` (`drawTitulo`, `MENU_Y`, `PIE_Y`; the engine passes `draw(g, t, { y, entradas })` so the black menu band fits three or four entries); credits shell (a rising newspaper page) and Gertrudis' LCD (§14) |
 | `music` | imports `content/music.js` |
 
 ### Avisos (addendum §2): incoming calls and «RV:» notices — common, nobody has to call them

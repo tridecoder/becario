@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Iconos de la web app (180 apple-touch-icon, 192 y 512 del manifest). ÚNICA excepción a «no hay imágenes»: se generan
-// con el propio código de dibujo del juego (paleta PAL, el sprite de Bruno y una portada de elincontable.es), a 48x48 px
+// con el propio código de dibujo del juego (el sprite de Bruno y el cartel rojo del título), a 64x64 px
 // «virtuales» escalados sin suavizado. Uso: node tools/make-icons.mjs  → icons/icon-{180,192,512}.png
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -23,16 +23,18 @@ const urls = await page.evaluate(async () => {
   const { getFrame, paperDoll } = await import('./engine/sprites.js');
   const { drawText } = await import('./engine/font.js');
   const { microCenter } = await import('./content/rooms/art/lib-vestibulo-micro.js');
-  const { PAL, rect, hline, gradV, ditherOverlay, glow, frameRect } = D;
+  const { rect, hline, poly, glow } = D;
   const N = 64;
   const c = document.createElement('canvas'); c.width = N; c.height = N;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-  // fondo: noche de cierre (la de la lluvia del vestíbulo) y una portada de papel
-  gradV(g, 0, 0, N, N, [PAL.night[0], PAL.night[2], PAL.dusk[3]]);
-  rect(g, 5, 4, 54, 56, PAL.paper[6]); frameRect(g, 5, 4, 54, 56, PAL.paper[3]);
-  rect(g, 7, 6, 50, 9, PAL.ink[1]);
-  microCenter(g, 'FE DE ERRATAS', 32, 8, PAL.paper[7]);
-  for (let y = 19; y < 46; y += 3) { hline(g, 8, y, 14, PAL.paper[2]); hline(g, 44, y, 12, PAL.paper[2]); }
+  // fondo: el cartel del título (content/titulo.js): rojo con rayos, una hoja de papel y la cinta negra con BECARIO
+  rect(g, 0, 0, N, N, '#d84a30');
+  for (let k = 0; k < 14; k += 2) {
+    const a0 = k / 14 * Math.PI * 2, a1 = (k + 1) / 14 * Math.PI * 2;
+    poly(g, [[32, 30], [32 + Math.cos(a0) * 90, 30 + Math.sin(a0) * 90], [32 + Math.cos(a1) * 90, 30 + Math.sin(a1) * 90]], '#b83a24');
+  }
+  rect(g, 9, 8, 50, 9, '#1a0606'); rect(g, 7, 6, 50, 9, '#1a1210');
+  microCenter(g, 'BECARIO', 32, 8, '#fff4d8');
   // Bruno (el sprite del juego): cabeza y hombros a doble tamaño, en el centro de la portada
   const def = __game.game.content.actors.bruno;
   const fr = getFrame(def.sprite || paperDoll(def.doll), 'idle', 'down', 0).canvas;
@@ -40,11 +42,10 @@ const urls = await page.evaluate(async () => {
   let top = fr.height, minX = fr.width, maxX = 0;
   for (let y = 0; y < fr.height; y++) for (let x = 0; x < fr.width; x++) if (d[(y * fr.width + x) * 4 + 3] > 0) { top = Math.min(top, y); minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
   const cw = maxX - minX + 1, ch = 22;
-  ditherOverlay(g, 20, 18, 24, 30, PAL.paper[3], 0.25);
   g.drawImage(fr, minX, top, cw, ch, Math.round(32 - cw), 16, cw * 2, ch * 2);
-  // banda roja de la fe de erratas
-  rect(g, 0, 50, N, 14, PAL.red[3]); hline(g, 0, 50, N, PAL.red[5]); hline(g, 0, 63, N, PAL.red[1]);
-  drawText(g, 'elincontable.es', 32, 53, PAL.paper[7], { align: 'center', outline: null });
+  // la banda negra del menú del cartel
+  rect(g, 0, 50, N, 14, '#140c0a'); hline(g, 0, 50, N, '#fff4d8'); hline(g, 0, 52, N, '#d84a30');
+  drawText(g, 'elincontable.es', 32, 53, '#fff4d8', { align: 'center', outline: null });
   glow(g, 32, 30, 30, 26, '#ffe2a0', 0.06, 3);
   const out = {};
   for (const size of [180, 192, 512]) {

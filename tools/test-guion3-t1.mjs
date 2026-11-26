@@ -146,8 +146,10 @@ try {
     ok(/text: 'elincontable\.es'/.test(art) && /\['i', xi, 1\], \['n', xn, 2\]/.test(art), 'letras del Vestíbulo: «elincontable.es» con el «in» descolgado');
     const tit = fs.readFileSync(path.join(root, 'content/rooms/pecera.titulador.js'), 'utf8');
     ok(tit.includes("'ELINCONTABLE.ES · HACE 1 MIN'") && tit.includes("'elincontable.es/mercados/'"), 'tarjeta del titulador y dirección de Discover');
-    const gm = fs.readFileSync(path.join(root, 'content/game.js'), 'utf8');
-    ok(gm.includes("'elincontable.es · Sáb. · Pág. 7'"), 'portada del título: «elincontable.es · Sáb. · Pág. 7»');
+    // (el título ya no es una portada del periódico sino el cartel rojo de content/titulo.js: ahí no sale ningún nombre de
+    // periódico; el dominio nuevo sigue en el icono de la web app)
+    const ti = fs.readFileSync(path.join(root, 'content/titulo.js'), 'utf8'), ic = fs.readFileSync(path.join(root, 'tools/make-icons.mjs'), 'utf8');
+    ok(!/el ?contable|Sáb\. · Pág/i.test(ti.replace(/elincontable/g, '')) && ic.includes("'elincontable.es'"), 'título (cartel): sin el nombre viejo del periódico; el icono, con «elincontable.es»');
   }
 
   // ====================================================================== Acto I con ratón donde importa

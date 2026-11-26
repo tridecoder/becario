@@ -327,7 +327,7 @@ export const FE_DE_ERRATAS = [
 function creditos(api) {
   const asig = (title, ...lines) => [{ text: title, title: true }, ...lines, ''];
   return [
-    { text: 'FE DE ERRATAS', title: true },
+    { text: 'Becario al borde de un ataque de cierre', title: true },
     'Una aventura de cierre',
     '', '',
     ...asig('Guion', 'Asignado a: el equipo de guion', '(tras tres reuniones rápidas)'),

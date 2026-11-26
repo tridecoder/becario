@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Smoke test de FE DE ERRATAS: sirve el juego y lo recorre con Playwright (clics reales + window.__game):
+// Smoke test de «Becario al borde de un ataque de cierre»: sirve el juego y lo recorre con Playwright (clics reales + window.__game):
 // título, intro, ratón, las 10 salas por sus salidas, inventario (los 20 objetos), combinación común, pistas,
 // un duelo de prueba completo (fallo, comodín, acierto, remate con objeto equivocado y correcto), derrota,
 // retirada, guardar/cargar, menú de pausa, créditos (api.credits / api.ending), depuración y táctil.

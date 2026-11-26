@@ -205,7 +205,7 @@ const SOBRA_JUSTIFICADA_LISTA = [
   ['Pantalla completa en el iPhone', 'interfaz: ayuda de pantalla completa'], ['El Safari del iPhone no deja poner', 'interfaz: ayuda de pantalla completa'],
   ['un juego a pantalla completa. Pero se puede', 'interfaz: ayuda de pantalla completa'], ['instalar como una app:', 'interfaz: ayuda de pantalla completa'],
   ['1. Toca Compartir (el cuadrado con la flecha).', 'interfaz: ayuda de pantalla completa'], ['2. Elige «Añadir a pantalla de inicio».', 'interfaz: ayuda de pantalla completa'],
-  ['3. Abre FE DE ERRATAS desde su icono', 'interfaz: ayuda de pantalla completa'], ['   con el móvil en horizontal.', 'interfaz: ayuda de pantalla completa'],
+  ['3. Abre «Ataque de cierre» desde su icono', 'interfaz: ayuda de pantalla completa (el nombre corto del icono)'], ['   con el móvil en horizontal.', 'interfaz: ayuda de pantalla completa'],
   ['Se juega sin barras y se guarda la partida.', 'interfaz: ayuda de pantalla completa'], ['Haz clic para volver al título', 'interfaz: pie de los créditos'],
   ['opp.larga(api, texto, max)', 'mensaje de error del motor'], ['fin de llamada', 'interfaz: rótulo del móvil al colgar'],
 ];

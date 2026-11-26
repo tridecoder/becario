@@ -1,4 +1,4 @@
-// FLAGS GLOBALES de FE DE ERRATAS (biblia §5.5 y §9.2). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
+// FLAGS GLOBALES de «Becario al borde de un ataque de cierre» (biblia §5.5 y §9.2). ARCHIVO COMPARTIDO: no lo edita ningún autor de sala.
 //
 // Formato: nombre: 'tipo · lo pone (paquete · sala · cuándo) · lo leen'.
 // Todos son booleanos salvo los marcados `int`.

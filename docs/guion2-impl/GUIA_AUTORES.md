@@ -958,3 +958,20 @@ Los documentos históricos (`docs/guion2/*.md`, `docs/informes/*`, `docs/GUION_B
   (`core.js`, guarda del doble toque) y, con la máquina cargada, ese reloj avanza como mucho 50 ms por fotograma: un
   `sleep(250)` de pared no basta. `clicOpcion` de `test-nav-t1/2/3` espera a `realTime - choice.t0 ≥ 320` y, tras el clic,
   a que el menú lo haya recogido (`game.choice` distinto); reintenta si no. Copiad ese patrón en pruebas nuevas.
+
+## El nombre del juego y la pantalla de título
+
+> Prueba: `node tools/test-titulo.mjs` (en `test-all`); capturas `tools/shots/titulo-final*.png` y `creditos-nombre-nuevo.png`.
+
+- **El juego se llama «Becario al borde de un ataque de cierre»** (antes «FE DE ERRATAS»). Nombre corto, donde no cabe
+  entero (icono de iOS `apple-mobile-web-app-title`, `short_name` del manifest, la ayuda de pantalla completa): «Ataque de
+  cierre». En los créditos solo cambia la primera línea (el nombre); «Una aventura de cierre» sigue debajo.
+- **Lo que NO es el nombre del juego y se queda**: la cartela final «FE DE ERRATAS» (`api.tarjeta`, `content/escenas/final.js`,
+  `engine/efectos.js`) con su texto literal, «la fe de erratas» como sección del periódico en los diálogos y la viñeta de
+  Aurora en los créditos. La cadena final no cambia: «Abrígate tú.» → «¡Me ha contestado el periódico!» → cartela FE DE
+  ERRATAS → créditos.
+- **`id: 'fe_de_erratas'`** (`content/game.js`) es el prefijo de las claves de `localStorage` (`fe_de_erratas:slot:<n>`,
+  `fe_de_erratas:settings`): no se cambia, para que las partidas guardadas sigan cargando.
+- **La pantalla de título** es el cartel de cine con fondo rojo de `content/titulo.js` (`drawTitulo`, `MENU_Y`, `PIE_Y`). El
+  motor (`engine/screens.js`) llama a `title.draw(g, t, { y, entradas })` con dónde empieza el menú, y el cartel ajusta su
+  banda negra a tres o cuatro entradas. Ya no hay variantes ni parámetro `?titulo=`.
