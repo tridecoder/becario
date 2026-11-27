@@ -24,7 +24,7 @@ export function pistasLibreta(api) {
   const D = api.game.content.duels, PL = D.pistas;
   if (!PL) return [];
   const bits = Number(api.flag(PL.flag)) || 0;
-  return [...new Set((D.pairs || []).filter((p, i) => (bits & (1 << i)) && !api.flag(p.flag)).map(p => PL.de(p)).filter(Boolean))];
+  return [...new Set((D.pairs || []).filter((p, i) => (bits & (1 << i)) && !api.flag(p.flag)).map(p => PL.de(p, api)).filter(Boolean))];
 }
 
 // ------------------------------------------------------------------ icon helpers

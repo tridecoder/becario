@@ -248,13 +248,13 @@ const dueloGervasio = {
     R05: 'Lo del acta, entre tú y yo. Que no salga de esta puerta.',
   },
   // E7 · «no le pises la frase» (engine/duel.js `aTiempo`): Gervasio escribe a trozos; contestar antes de que acabe le
-  // corta (no cuenta fallo) y el ataque vuelve a empezar. El R07 empieza como el R03 y acaba en el R07.
+  // corta (no cuenta fallo) y el ataque vuelve a empezar.
   aTiempo: {
     ms: 1300, escribiendo: 'escribiendo', interrumpe: 'Me has interrumpido. Se apunta.', sostener: 'movil',
     // [P8] tras el primer ataque escuchado entero, dos tramos y pausas un 40 % más cortas; si le pisa, ese ataque, lento
     rapido: { tramos: 2, pausa: 0.6 },
     trozos: {
-      R07: ['Esto se necesitaba para...', 'para cuando...', 'me consta que ya lo hablamos.'],
+      R07: ['Esto ya se...', 'se habló. Me consta...', 'Lo hablamos.'],
       R03: ['El acta se necesitaba para...', 'para...', 'para ayer.'],             // [P9]
       R01: ['Ya se dijo en el otro correo...', 'ese que no se leyó...'],
       R05: ['Lo del acta, entre tú y yo...', 'que no salga de esta puerta.'],

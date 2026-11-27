@@ -8,7 +8,7 @@
 //   §2.2 la tele: Mirar y Cerrar con «sin turno» → «wifi y rencor»; Usar tele = Hablar (árbol, estampida); Usar la caja
 //        de cables, igual; la vía del Vending intacta (con `gertrudis_pregunta`, la escena sin árbol).
 //   §2.3 D3 (Gervasio) por su camino (Hablar → «Necesito el acta…»), con ratón: «escribiendo…», interrumpir una y dos veces
-//        sin fallo (la trampa del R07), ganar con el remate, perder, retirarse en el remate, cargar a mitad una partida de
+//        sin fallo (pisarle el R07), ganar con el remate, perder, retirarse en el remate, cargar a mitad una partida de
 //        antes del duelo (ninguna escritura viva), Esc; y con el dedo (844 × 390). F3 tras el remate.
 //   §2.4 F4 (Evaristo se va a escribir; el aviso del correo, una vez), F6 (dos tiempos; fuera las tres; dentro «Nos hemos
 //        quedado sin IA de la casa.»).
@@ -295,13 +295,13 @@ try {
       const px = await G(() => { const g = __game.game, d = g.ctx.getImageData(0, 0, 320, 200).data; let n = 0;
         for (let y = 26; y < 48; y++) for (let x = 0; x < 320; x++) { const i = (y * 320 + x) * 4; if (d[i] === 0x9a && d[i + 1] === 0xa4 && d[i + 2] === 0xc8) n++; } return n; });   // rediseño del duelo: en el cuerpo, COL.mail.label
       ok(px > 20, `«escribiendo…» pintado en el cuerpo del correo, detrás del trozo (#9aa4c8, ${px} px)`);
-      // la trampa del R07: contestar la del R03 en cuanto se ve «Esto se necesitaba para...»
+      // pisarle la frase: contestar la del R03 en cuanto se ve «Esto ya se...»
       const i03 = I.pairs.indexOf('R03');
       await clickOpt(i03 >= 0 ? i03 : 0);
-      ok(await until(() => __game.game.speeches.some(s => s.text === 'Me has interrumpido. Se apunta.'), null, 15000), 'la trampa (R03 antes de tiempo): «Me has interrumpido. Se apunta.»');
+      ok(await until(() => __game.game.speeches.some(s => s.text === 'Me has interrumpido. Se apunta.'), null, 15000), 'R03 antes de tiempo: «Me has interrumpido. Se apunta.»');
       await sleep(400); await shot('d3-interrumpe');
       ok(await menuReply(), 'el mismo ataque vuelve');
-      I = await D(); ok(I.misses === 0 && I.inter === 1 && I.attack === 'R07' && !/RE: RE:/.test(I.subject), `caer en la trampa no cuenta fallo (fallos ${I.misses}, «${I.subject}»)`);
+      I = await D(); ok(I.misses === 0 && I.inter === 1 && I.attack === 'R07' && !/RE: RE:/.test(I.subject), `pisarle la frase no cuenta fallo (fallos ${I.misses}, «${I.subject}»)`);
       await sleep(250); await clickOpt(I.ci);
       ok(await untilSkip(() => __game.game.duelInfo && __game.game.duelInfo.interrumpeN === 2, null, 10000), 'interrumpir con la buena también corta (2.ª)');
       ok(await menuReply(), 'menú');

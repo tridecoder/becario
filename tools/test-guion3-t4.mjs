@@ -272,10 +272,11 @@ const HACIBLE = async () => {
     rep_05: () => opcion('celestino', 'C0', '¿Algún cotilleo?'), rep_06: () => obj('catacumba', 'fax_enmarcado'),
     rep_07: () => obj('pajarera', 'ordenador_gervasio'), rep_08: () => !f('cms_vivo') || opcion('yoli', 'Y0', '¿Algún hilo bueno esta noche?'),
     rep_09: () => opcion('anselmo', 'AN0', '¿Qué tal con Yoli?'), rep_11: () => obj('pecera', 'ordenador_bruno'),
-    rep_12: () => opcion('paco', 'P', '¿Algún cotilleo del consultor?'), rep_13: () => opcion('ruben', 'R0', '¿Escribiste tú los discursos de Íñigo?'),
-    rep_15: () => opcion('ruben', 'R0', '¿Te llegaban correos de Tadeo?'),
+    rep_12: () => opcion('paco', 'P', '¿Algún cotilleo del consultor?'), rep_13: () => opcion('ruben', 'R0', '¿Escribiste tú los discursos de Íñigo?') || (ventana() && opcion('ruben_ventana', 'V0', '¿Escribiste tú los discursos de Íñigo?')),
+    rep_15: () => opcion('ruben', 'R0', '¿Te llegaban correos de Tadeo?') || (ventana() && opcion('ruben_ventana', 'V0', '¿Te llegaban correos de Tadeo?')),   // [S2] Brais, en la ventana
     rep_16: () => opcion('evaristo', 'E0', '¿Para qué me ha llamado?') || opcion('evaristo', 'E0', '¿Qué quería decirme?'),
   };
+  function ventana() { return f('ruben_libre') && !f('lector_derribado'); }
   REP.rep_04 = REP.rep_10 = REP.rep_14 = REP.rep_03;
   const out = [];
   for (const id of O.pendientes(g)) {
@@ -292,7 +293,7 @@ const HACIBLE = async () => {
       for (const r of mazo) {
         const k = 'rep_' + String(r).slice(1);
         if (f(k) || !P.DONDE[k]) continue;
-        if (!REP[k] || !REP[k]()) out.push(`${id}: réplica ${r}, «${P.DONDE[k][1]}» no se puede hacer ahora`);
+        if (!REP[k] || !REP[k]()) out.push(`${id}: réplica ${r}, «${P.dondeDe(api, k)[1]}» no se puede hacer ahora`);
       }
     }
   }

@@ -11,7 +11,7 @@ import music from './music.js';
 import flags, { ADENDA_FLAGS } from './flags.js';
 import { RV_TADEO, correoPendienteEvaristo } from './lib/movil.js';
 import { cuentaReplicas } from './duelo.js';
-import { OBJETIVOS, SALUDOS, OTRA_VEZ, ABUELA_VIRAL, DESPEDIDA, horaMovil, actoActual, DONDE, FALTAN_REPLICAS } from './pistas.js';
+import { OBJETIVOS, SALUDOS, OTRA_VEZ, ABUELA_VIRAL, DESPEDIDA, horaMovil, actoActual, DONDE, dondeDe, FALTAN_REPLICAS } from './pistas.js';
 
 // ------------------------------------------------------------------ §8.2 respuestas por defecto (rotan en orden)
 export const DEFAULTS = {
@@ -47,7 +47,8 @@ defaults['*'] = rotating('mirar');
 /** crítica 3 · N1: réplicas del mazo del duelo `id` que Bruno aún no sabe, en el orden del mazo (flags `rep_XX`).
  *  [bloqueos] solo faltan si no llegan para ganar. [simplificación] La misma cuenta que el aviso de antes del duelo
  *  (content/duelo.js, cuentaReplicas): faltan si el duelo no se gana SEGURO (también por los fallos permitidos: con
- *  cinco réplicas justas y tres fallos, el D4 se podía perder siempre). Solo las que aún se pueden aprender. */
+ *  cinco réplicas justas y tres fallos, el D4 se podía perder siempre). Solo las que aún se pueden aprender ([S2] R13 y
+ *  R15 también con Brais en la ventana; su nota, `dondeDe`). */
 export function replicasQueFaltan(api, id) {
   const c = cuentaReplicas(api, id);
   return c.faltan ? c.donde : [];
@@ -85,7 +86,7 @@ async function pistas(api) {
   });
   if (tres) await api.say(tres[1]);                     // nivel 3: Bruno, al colgar, dice la acción
   if (tres && faltan.length) {
-    const sitios = [...new Set(faltan.map(f => DONDE[f][1]))].slice(0, 3);
+    const sitios = [...new Set(faltan.map(f => dondeDe(api, f)[1]))].slice(0, 3);
     await api.say([FALTAN_REPLICAS, ...sitios]);
   }
 }

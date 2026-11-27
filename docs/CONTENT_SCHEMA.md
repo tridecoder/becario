@@ -958,7 +958,7 @@ weak replies; its rules do not change.
 before (D1, D2 with `cabe`, D4 and the climax do not declare it).
 ```js
 aTiempo: {
-  trozos: { R07: ['Esto se necesitaba para...', 'para cuando...', 'me consta que ya lo hablamos.'], … },  // per pairId; none → the usual attack
+  trozos: { R07: ['Esto ya se...', 'se habló. Me consta...', 'Lo hablamos.'], … },  // per pairId; none → the usual attack
   ms: 1300,                        // minimum between pieces (`game.timedMs('duelo', piece, ms)` raises it if it is not enough to read it)
   escribiendo: 'escribiendo',      // label in the title bar of the window, + 1-3 dots (every 400 ms of real time)
   interrumpe: 'Me has interrumpido. Se apunta.',   // 1st interruption of the duel; later ones use the `taunt` rotation

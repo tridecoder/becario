@@ -430,7 +430,7 @@ export async function runDuel(game, api, idOrDef) {
     const PL = D.pistas, pair = pairs.get(pid);
     S.pista = null; info.pista = null;
     if (!PL || flags[pair.flag]) return;
-    const txt = typeof PL.de === 'function' ? PL.de(pair) : null;
+    const txt = typeof PL.de === 'function' ? PL.de(pair, api) : null;
     if (!txt) return;
     S.pista = txt; info.pista = txt;
     if (pistaApuntada(pid)) return;

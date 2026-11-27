@@ -33,6 +33,8 @@ import { mirarHoja, limpiarOscuras } from './pecera.escenas.js';   // E4 S3: la 
 const Y = 'yoli_tendencias', L = 'leoncio_quesitos', A = 'anselmo_monolito', R = 'ruben', V = 'valentin_reticula';
 const ley = (...lines) => async (api) => { await api.sayAs(L, lines); };
 const ans = (...lines) => async (api) => { await api.sayAs(A, lines); };
+/** Lo que contesta Anselmo a un Dar sin respuesta propia (también el álbum con Brais aún en el armario). */
+const anselmoDar = ans('¿De dónde viene? Si no lo sabes, no lo cojo.');
 
 // (E2 §7.5 fase B (1) y §7.4 pasos 23/39: Yoli ya no cuenta rumores; la cadena C es Aurora → Maripaz → Teodoro.)
 
@@ -655,12 +657,16 @@ export default buildRoom({
     { id: A, when: '!lector_derribado', handlers: {
       mirar: 'Anselmo, director de Desarrollo. Cinta en el cinto.',
       hablar: async (api) => api.dialog('anselmo'),
-      'dar:album_eventos': async (api) => { anselmoCtx.sinSaludo = true; await api.dialog('anselmo', 'AN_ALBUM_INTRO'); },
+      // [S2] como «Mira este álbum.» (pecera.dialogos.js), solo con Brais libre; antes, la de por defecto y nada más
+      'dar:album_eventos': async (api) => {
+        if (!api.flag('ruben_libre')) { await anselmoDar(api); return; }
+        anselmoCtx.sinSaludo = true; await api.dialog('anselmo', 'AN_ALBUM_INTRO');
+      },
       'dar:correo_evaristo': ans('¿Un correo impreso? De Controlling. De fuera. Pero con buena puntuación.'),
       'dar:pieza_opa': ans('¿Escrita fuera del CMS? Sistema paralelo. Te abro expediente. Mental.'),
       'dar:cafe': ans('¿De Gertrudis? No. Yo bebo de mi termo. Café de la casa.'),
       'dar:ticket_n1': ans('Un ticket cerrado. Es de Sistemas. Yo no lo he visto.'),
-      'dar:*': ans('¿De dónde viene? Si no lo sabes, no lo cojo.'),
+      'dar:*': anselmoDar,
       empujar: 'Está detrás de su cinta. Empujarle sería cruzar sin visado.',
     },
       murmurs: null },

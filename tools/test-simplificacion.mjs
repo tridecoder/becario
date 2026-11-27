@@ -13,6 +13,9 @@
 //   · [S2] (VEREDICTO_JUEZ.md): la silla 112 y Pilar; la puerta de la Sala con/sin Brais encontrado; el ordenador de
 //     Gervasio en el Acto III; el objetivo del CMS desde `maripaz_pide_web`; Brais en la ventana (R13, R15) y el kanban;
 //     las opciones de la baja de Anselmo, solo con Brais libre; el correo de Evaristo en el primer remate del D4.
+//   · [S3] (retoques del autor): los trozos de la R07 (su propio ataque, ya no empieza como la R03); con Brais en la
+//     ventana, R13 y R15 vuelven a contar como aprendibles y su nota dice «Redacción: a Brais, …» (aviso, libreta,
+//     abuela); Dar el álbum a Anselmo con Brais en el armario: la de por defecto y nada más.
 //   · Partidas viejas: a mitad del Acto III con el álbum ya en manos de Anselmo y Brais en el armario: al cargar, el
 //     álbum vuelve a la mano y la partida se termina.
 //   node tools/test-simplificacion.mjs
@@ -116,6 +119,13 @@ try {
     ok(D.opponents.inigo.maxMisses === 4 && D.opponents.inigo.enCopia.length === 4 && D.opponents.inigo.enCopia.includes('Mercados'), 'D4: aguanta cuatro fallos; «Mercados» entra en copia como cuarto escalón');
     ok(D.opponents.maripaz.finishers[0].text === '¿Y si suelto la página y se queda en blanco? Un blanco no lo cobro.', 'D1: el remate nuevo de Maripaz (no quiere un blanco que no puede cobrar)');
     ok('Ayer fue cuando empezaste la frase.'.length <= 38, 'la R03 cabe en una línea del fax (≤ 38)');
+    // [S3] 8a: los trozos de la R07 son su propio ataque troceado; ya no empieza como la R03
+    const g3 = await G(() => { const o = __game.game.content.duels.opponents.gervasio; return { at: o.attackText, tz: o.aTiempo.trozos }; });
+    ok(JSON.stringify(g3.tz.R07) === JSON.stringify(['Esto ya se...', 'se habló. Me consta...', 'Lo hablamos.']), `D3: los trozos de la R07 (${JSON.stringify(g3.tz.R07)})`);
+    ok(g3.at.R07.startsWith(g3.tz.R07[0]) && !g3.tz.R07.some(t => /necesitaba|para cuando/.test(t)) && !g3.tz.R03[0].startsWith(g3.tz.R07[0].replace(/\.+$/, '')),
+      'D3: la R07 empieza como su ataque («Esto ya se...»), no como la R03 («…se necesitaba para...»)');
+    const pj = fs.readFileSync(path.join(root, 'content/rooms/pajarera.js'), 'utf8');
+    ok(!pj.includes('El R07 empieza como el R03'), 'fuera el comentario del parecido intencionado');
   }
 
   // ====================================================================== A · el hueco con la reunión en marcha
@@ -343,8 +353,9 @@ try {
     await R.run(['verbo', 'usar', 'puerta_sala']);
     ok(JSON.stringify(await opciones()) === JSON.stringify(['Contestar igual.', 'Luego vuelvo.']) && await logDe('bruno', 'Para Íñigo me falta una réplica. Me vale una de estas.'),
       'la puerta, con cuatro de cinco: «Para Íñigo me falta una réplica. Me vale una de estas.»');
-    ok(await logDe('bruno', 'Sistemas: a Eutimio, «¿Algún cotilleo del consultor?».') && !(await logHas('Sistemas: a Brais, «¿Te llegaban')),
-      'los sitios: solo los que aún se pueden aprender (Brais ya no está en el armario)');
+    ok(await logDe('bruno', 'Sistemas: a Eutimio, «¿Algún cotilleo del consultor?».') && !(await logHas('Sistemas: a Brais')),
+      'los sitios: ninguno en el armario (Brais ya no está en él)');
+    ok(((await flag('libreta_pistas')) & (1 << 14)) !== 0, '[S3] la R15 (Brais, en la ventana) cuenta como aprendible: queda apuntada en la libreta');
     await G(() => __game.chooseDialog(1));
     await idle();
     ok((await sala()) === 'pajarera' && !(await flag('climax_entrada')), '«Luego vuelvo.»: Bruno no entra');
@@ -361,6 +372,45 @@ try {
       '«Contestar igual.»: entra; el duelo no repite el aviso');
     await R.loseDuel().catch(() => {});
     await idle();
+    // [S3] con Brais en la ventana, R13 y R15 vuelven a ser aprendibles: el aviso, la libreta y la abuela dicen el sitio
+    // de verdad («Redacción: a Brais, …», la nota de siempre con el sitio cambiado)
+    {
+      const NOTA13 = 'Redacción: a Brais, «¿Escribiste tú los discursos de Íñigo?».', NOTA15 = 'Redacción: a Brais, «¿Te llegaban correos de Tadeo?».';
+      await cargar('simp_47');
+      ok(await flag('ruben_libre') && !(await flag('lector_derribado')), 'Brais libre, en la ventana');
+      // sin R12, R13, R05 y R15 (sabe cuatro de cinco): los tres primeros sitios son Eutimio, Brais (R13) y Celestino
+      await setFlag('rep_01', true); await setFlag('rep_13', false); await setFlag('rep_15', false); await setFlag('libreta_pistas', 0);
+      await clearLog();
+      await R.run(['verbo', 'usar', 'puerta_sala']);
+      ok(await logDe('bruno', 'Para Íñigo me falta una réplica. Me vale una de estas.') && await logDe('bruno', NOTA13) && !(await logHas('Sistemas: a Brais')),
+        `la puerta: con Brais libre, la R13 cuenta y su nota dice dónde está («${NOTA13}»)`);
+      const bits = await flag('libreta_pistas');
+      ok((bits & (1 << 12)) && (bits & (1 << 14)), `R13 y R15, apuntadas en la libreta (bits ${bits})`);
+      await G(() => __game.chooseDialog(1));
+      await idle();
+      const lib = await G(async () => (await import('./content/items.js')).pistasLibreta(__game.game.condApi()));
+      ok(lib.includes(NOTA13) && lib.includes(NOTA15) && !lib.some(t => t.startsWith('Sistemas: a Brais')), `la libreta, con el sitio de la ventana (${JSON.stringify(lib)})`);
+      // solo faltan las de Brais (y dos más): la abuela, con su línea de siempre; Bruno, al colgar, el sitio de verdad
+      await setFlag('rep_12', true); await setFlag('rep_05', true); await setFlag('rep_16', false); await setFlag('rep_01', false);
+      const r = await G(async () => (await import('./content/game.js')).replicasQueFaltan(__game.game.condApi(), 'inigo'));
+      ok(JSON.stringify(r) === JSON.stringify(['rep_13', 'rep_16', 'rep_01', 'rep_15']), `replicasQueFaltan (D4): las de Brais también (${JSON.stringify(r)})`);
+      await abuela(); const b2 = await abuela(); const b3 = await abuela();
+      ok(b2.obj === 'inigo' && b2.abuela.includes('El chico del armario escribía los discursos. Pregúntale.'), `la abuela (nivel 2): la R13, con su línea de siempre (${b2.abuela.join(' | ')})`);
+      ok(b3.bruno.includes('Me faltan réplicas.') && b3.bruno.includes(NOTA13) && !b3.bruno.some(t => t.startsWith('Sistemas: a Brais')), `Bruno, al colgar (nivel 3): «${NOTA13}» (${b3.bruno.join(' | ')})`);
+      // y se aprenden donde dice: en la ventana
+      await R.travel('pecera');
+      await R.run(['verbo', 'hablar', 'ruben']);
+      await R.run(['opcion', '¿Escribiste tú los discursos de Íñigo?']);
+      await idle();
+      await R.closeDialog();
+      ok(await flag('rep_13'), 'la R13, aprendida en la ventana, donde dice la nota');
+      const r2 = await G(async () => (await import('./content/game.js')).replicasQueFaltan(__game.game.condApi(), 'inigo'));
+      ok(!r2.includes('rep_13'), `ya no falta la R13 (${JSON.stringify(r2)})`);
+      // con el lector derribado (el final), ya no se pueden aprender: no se dice dónde
+      const sinLector = await G(async () => { const g = __game.game; g.state.flags.lector_derribado = true;
+        const c = (await import('./content/duelo.js')).cuentaReplicas(g.condApi(), 'inigo'); g.state.flags.lector_derribado = false; return c; });
+      ok(sinLector.sin.includes('rep_15') && !sinLector.donde.includes('rep_15'), 'con el lector derribado, la R15 falta pero no se dice dónde');
+    }
     // con cinco justas: sin aviso, y se gana empiece por donde empiece el mazo (revanchas)
     const DECK = ['R10', 'R12', 'R13', 'R05', 'R16', 'R01', 'R07', 'R15'];
     for (const empieza of DECK) {
@@ -480,6 +530,15 @@ try {
     const o1 = await opciones();
     ok(!o1.includes('Necesito la baja de Brais.') && !o1.includes('Mira este álbum.') && o1.length <= 6, `con Brais en el armario: ni la baja ni el álbum (${JSON.stringify(o1)})`);
     await R.closeDialog();
+    // [S3] el verbo directo, igual: Dar el álbum a Anselmo con Brais en el armario → la de por defecto, y nada más
+    await clearLog();
+    await R.run(['dar', 'album_eventos', 'anselmo_monolito']);
+    await idle();
+    const dlg = await opciones();
+    await R.closeDialog();
+    ok(await logDe('anselmo_monolito', '¿De dónde viene? Si no lo sabes, no lo cojo.') && !(await logHas('¿De dónde vienen estas fotos?')) && !(await logHas('Las fotos me valen.')) && !dlg.length,
+      `Dar el álbum a Anselmo con Brais en el armario: «¿De dónde viene? Si no lo sabes, no lo cojo.», sin árbol (${JSON.stringify(dlg)})`);
+    ok(!(await flag('album_validado')) && await tiene('album_eventos'), 'y nada más: sin album_validado, el álbum en la mano');
     await jugar([44]);
     await R.travel('pecera');
     await R.run(['verbo', 'hablar', 'anselmo_monolito']);

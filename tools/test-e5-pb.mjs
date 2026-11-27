@@ -209,13 +209,20 @@ try {
   ok(await logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await opciones()), 'rotulador con Brais aún en el armario → «Ni se te ocurra…» (sin menú) ([simplificación]: el kanban es opcional, con Brais libre)');
   await raton('usar', 'kanban', 'boli_muerto');
   ok(await logHas('Un boli no pinta en pizarra. Este, ni en papel.'), 'boli muerto con el tablero → su línea');
+  await G(() => __game.clearLog());
   await raton('dar', 'anselmo_monolito', 'album_eventos');
-  ok(await flag('album_validado') === true && await G(() => __game.state().inventory.includes('album_eventos')) && await logHas('Las fotos me valen. Pero yo no escribo columnas nuevas.'),
-    'álbum a Anselmo → album_validado, «Las fotos me valen…»; [simplificación] el álbum vuelve a Bruno');
+  ok(await logHas('¿De dónde viene? Si no lo sabes, no lo cojo.') && !(await logHas('¿De dónde vienen estas fotos?')) && !(await flag('album_validado'))
+    && await G(() => __game.state().inventory.includes('album_eventos')) && !(await opciones()),
+    '[S2] álbum a Anselmo con Brais en el armario → la de por defecto («¿De dónde viene?…»), sin album_validado; el álbum, en la mano');
+  await G(() => __game.setFlag('album_validado', true));          // (una partida vieja: el álbum ya visto con Brais en el armario)
   await raton('usar', 'kanban', 'rotulador_rojo');
   ok(!(await opciones()), '[simplificación] con el álbum visto pero Brais en el armario, el tablero sigue sin abrirse');
   // [simplificación] Brais sale con el alta de Eutimio (test-simplificacion.mjs): aquí se pone a mano, con su ticket
-  await G(() => { __game.setFlag('ruben_libre', true); __game.giveItem('ticket_n1'); __game.game.applyPresence(); __game.clearLog(); });
+  await G(() => { __game.setFlag('album_validado', false); __game.setFlag('ruben_libre', true); __game.giveItem('ticket_n1'); __game.game.applyPresence(); __game.clearLog(); });
+  await raton('dar', 'anselmo_monolito', 'album_eventos');
+  ok(await flag('album_validado') === true && await G(() => __game.state().inventory.includes('album_eventos')) && await logHas('Las fotos me valen. Pero yo no escribo columnas nuevas.'),
+    'álbum a Anselmo, con Brais libre → album_validado, «Las fotos me valen…»; [simplificación] el álbum vuelve a Bruno');
+  await G(() => __game.clearLog());
   // [guion3 t4] el rotulador llega siempre con el D1 (antes del Acto III): la línea de Anselmo sin él era inalcanzable y se
   // ha quitado (E6 N11 queda sin caso). En su lugar: el código ya no la tiene
   ok(!fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/rooms/pecera.js'), 'utf8').includes('Mi rotulador no sale de Desarrollo'),

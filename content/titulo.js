@@ -1,6 +1,6 @@
 // PANTALLA DE TÍTULO de «Becario al borde de un ataque de cierre»: el cartel de cine con fondo rojo. Letras de recorte
-// (BECARIO / AL BORDE DE UN / ATAQUE DE CIERRE), Bruno de medio cuerpo recortado como una pegatina (con el móvil y la hoja
-// de la página 7) y un collage con el fax, el reloj parado en las 20:59 y las croquetas. Abajo, la banda negra del menú.
+// (BECARIO / AL BORDE DE UN / ATAQUE DE CIERRE), Bruno de medio cuerpo recortado como una pegatina (con su parka verde,
+// el móvil y la hoja de la página 7) y un collage con el fax, el reloj parado en las 20:59 y las croquetas. Abajo, la banda negra del menú.
 // Lo registra content/game.js (`title.draw`); el menú, el pie y sus zonas de clic son los del motor (engine/screens.js),
 // que pasa a `draw` dónde empieza el menú para que la banda se ajuste a tres o cuatro entradas.
 // Sin texto hablado: título, menú, pie y el reloj de las 20:59.
@@ -73,16 +73,18 @@ function pegatina(w, h, fn) {
 }
 
 // ================================================================== Bruno para el cartel (dibujado a propósito)
-// Medio cuerpo, ~3,5 veces el sprite: el remolino castaño, sin gafas, camisa azul clara, la tarjeta roja colgada, el
-// abrigo verde (#4a5a46, el de actors.js) y la correa de la mochila (#4a6070). Mira el móvil (en su derecha, alzado)
-// con cara de apuro; en la izquierda, la hoja de la página 7. Luz por la izquierda: el abrigo en cinco tonos.
+// Medio cuerpo, ~3,5 veces el sprite: el remolino castaño, sin gafas, la tarjeta roja colgada y lo que lleva en el juego
+// (content/actors.js, engine/muneco-limpio.js): la parka verde vivo (#2ec44a) CERRADA, con el cuello alzado, un pico de
+// camisa, la cremallera y las costuras en el tono de `pk` (shade −0,5), y la correa de la mochila azul marino (#2c3a5c).
+// Mira el móvil (en su derecha, alzado) con cara de apuro; en la izquierda, la hoja de la página 7. Luz por la izquierda:
+// la parka en los tonos de shade() del muñeco (+0,3 · +0,15 · base · −0,32 · −0,5 · −0,7).
 const B = {
   skin: '#e8b48c', skinD: '#c88e66', skinDD: '#9a6444', skinL: '#f6cca4',
   hair: '#6a4026', hairD: '#45260f', hairL: '#8e5a34',
-  shirt: '#9cc8ec', shirtD: '#6e9cc8', shirtL: '#c8e2f8',
-  coatH: '#7e957a', coatL: '#64775e', coat: '#4a5a46', coatD: '#38452f', coatDD: '#242c20', coatX: '#161b14',
-  strap: '#4a6070', strapD: '#33434f', strapL: '#6a8294',
-  boton: '#2a1e14', botonL: '#7a6a52',
+  shirt: '#f4f2ea', shirtD: '#aba8a8',
+  coatH: '#6dd376', coatL: '#4dcc60', coat: '#2ec44a', coatD: '#24883b', coatDD: '#1f6733', coatX: '#19422a',
+  strap: '#2c3a5c', strapD: '#232b48', strapL: '#4a5674',
+  zip: '#a8a8b0', zipD: '#6e6e78',
   ink: TINTA, red: '#c83030', redD: '#8c1e1e',
 };
 const BW = 150, BH = 196, BOX = 6, BOY = 6;          // lienzo de Bruno y dónde cae su origen dentro
@@ -92,44 +94,29 @@ function brunoCartel(g) {
   const X = (x) => BOX + x, Y = (y) => BOY + y;
   const L = (a, b, c, d, col, k) => line(g, X(a), Y(b), X(c), Y(d), col, k);
 
-  // ---- el abrigo: cuerpo con volumen (luz por la izquierda, sombra propia a la derecha y bajo el brazo alzado)
+  // ---- la parka: cuerpo con volumen (luz por la izquierda, sombra propia a la derecha y bajo el brazo alzado)
   const torso = Q([[30, 70], [50, 60], [92, 60], [113, 71], [121, 190], [21, 190]]);
   poly(g, torso, (x) => { const u = x - BOX; return u < 38 ? B.coatL : u > 104 ? B.coatDD : u > 90 ? B.coatD : B.coat; });
-  // tonos planos de cartel: la sombra que echa el brazo alzado y la del costado de la hoja
+  // tonos planos de cartel: la sombra que echa el brazo alzado
   poly(g, Q([[38, 68], [46, 66], [52, 84], [50, 118], [38, 124]]), B.coatD);
   L(38, 124, 50, 118, B.coatDD);
-  // el cuello del abrigo, subido (de invierno), por detrás de la nuca
-  poly(g, Q([[46, 64], [52, 50], [62, 54], [60, 62]]), B.coatL); L(52, 50, 46, 64, B.coatH);
-  poly(g, Q([[96, 64], [90, 50], [80, 54], [82, 62]]), B.coatD); L(90, 50, 96, 64, B.coatDD);
-  // la uve: camisa azul con el cuello de la camisa, y la tarjeta colgada del cordón rojo
-  poly(g, Q([[56, 60], [86, 60], [74, 98], [68, 98]]), B.shirt);
-  poly(g, Q([[62, 60], [71, 60], [71, 66]]), B.shirtD);
-  poly(g, Q([[56, 59], [66, 59], [70, 66], [60, 70]]), B.shirtL); L(60, 70, 70, 66, B.shirtD);
-  poly(g, Q([[76, 59], [86, 59], [82, 70], [72, 66]]), B.shirt); L(72, 66, 82, 70, B.shirtD);
-  L(58, 62, 69, 88, B.red, 2); L(84, 62, 73, 88, B.red, 2); L(59, 63, 69, 86, B.redD); L(85, 63, 74, 86, B.redD);
-  rect(g, X(64), Y(87), 14, 11, PAPEL); rect(g, X(64), Y(87), 14, 3, B.red); frameRect(g, X(64), Y(87), 14, 11, '#b4a68a');
-  rect(g, X(66), Y(92), 4, 4, '#b4a68a'); hline(g, X(71), Y(93), 5, '#727682'); hline(g, X(71), Y(95), 4, '#b4a68a');
-  // solapas anchas con muesca: la de la luz, clara con el canto brillante; la de la sombra, oscura
-  poly(g, Q([[48, 62], [57, 60], [69, 100], [62, 104], [52, 84], [44, 74], [50, 72]]), B.coatH);
-  L(62, 104, 52, 84, B.coatX); L(52, 84, 44, 74, B.coatX); L(44, 74, 50, 72, B.coatX);
-  L(57, 60, 69, 100, B.coatDD); px(g, X(50), Y(72), B.coatDD); px(g, X(49), Y(73), B.coatDD);
-  L(54, 84, 62, 100, B.coatL);
-  poly(g, Q([[85, 60], [94, 62], [98, 72], [92, 73], [90, 84], [79, 104], [73, 100]]), B.coat);
-  L(85, 60, 73, 100, B.coatH); L(94, 62, 98, 72, B.coat); L(98, 72, 90, 84, B.coatDD); L(90, 84, 79, 104, B.coatDD);
-  // el cierre del abrigo: el delantero de la derecha monta sobre el otro (canto con luz) y tres botones
-  L(73, 100, 72, 190, B.coatX); L(74, 101, 73, 190, B.coatH);
-  for (const by of [108, 124, 140]) {
-    ellipse(g, X(66), Y(by), 2.6, 2.6, B.boton); px(g, X(65), Y(by - 1), B.botonL); px(g, X(67), Y(by + 1), B.coatDD);
-  }
-  // los pliegues: tirantez del pecho hacia el brazo extendido, y la cintura
+  // la cremallera, de arriba abajo (cerrada), con el tirador; el delantero de la derecha, un poco en sombra
+  poly(g, Q([[73, 64], [92, 60], [98, 72], [90, 84], [80, 104], [74, 190], [73, 190]]), B.coat);
+  L(72, 64, 72, 190, B.coatDD); L(71, 64, 71, 190, B.coatH); L(73, 66, 73, 190, B.coatD);
+  rect(g, X(70), Y(70), 4, 7, B.zip); vline(g, X(73), Y(70), 7, B.zipD); px(g, X(71), Y(75), B.zipD);
+  // los pliegues: tirantez del pecho hacia el brazo extendido, y la cintura (la costura de la parka)
   for (const [a, b, c, d] of [[78, 108, 98, 96], [80, 116, 102, 106], [42, 120, 56, 112]]) { L(a, b, c, d, B.coatD); L(a, b - 1, c, d - 1, B.coatL); }
-  L(30, 128, 64, 130, B.coatD); L(78, 130, 112, 128, B.coatDD);
+  L(30, 128, 70, 130, B.coatDD); L(74, 130, 112, 128, B.coatX);
   // bolsillos de solapa
   poly(g, Q([[32, 140], [56, 138], [57, 145], [33, 147]]), B.coatD); L(32, 140, 56, 138, B.coatH); L(33, 147, 57, 145, B.coatX);
-  poly(g, Q([[82, 138], [106, 140], [105, 147], [81, 145]]), B.coatDD); L(82, 138, 106, 140, B.coat);
+  poly(g, Q([[84, 138], [106, 140], [105, 147], [83, 145]]), B.coatDD); L(84, 138, 106, 140, B.coat);
   // la correa de la mochila, por el hombro izquierdo (el del lado de la hoja), con su hebilla
   poly(g, Q([[90, 60], [97, 62], [106, 104], [99, 106]]), B.strap); L(97, 62, 106, 104, B.strapD); L(90, 60, 99, 106, B.strapL);
   rect(g, X(99), Y(84), 7, 5, '#a8a8b0'); rect(g, X(101), Y(85), 3, 3, B.strap);
+  // el cordón rojo de la tarjeta, por encima de la parka (sale de debajo del cuello alzado), y la tarjeta
+  L(58, 62, 69, 88, B.red, 2); L(84, 62, 73, 88, B.red, 2); L(59, 63, 69, 86, B.redD); L(85, 63, 74, 86, B.redD);
+  rect(g, X(64), Y(87), 14, 11, PAPEL); rect(g, X(64), Y(87), 14, 3, B.red); frameRect(g, X(64), Y(87), 14, 11, '#b4a68a');
+  rect(g, X(66), Y(92), 4, 4, '#b4a68a'); hline(g, X(71), Y(93), 5, '#727682'); hline(g, X(71), Y(95), 4, '#b4a68a');
   // la silueta, con trazo oscuro (el cartel es de colores planos)
   L(30, 70, 50, 60, B.coatH); L(92, 60, 113, 71, B.coatD); L(113, 71, 121, 190, B.coatX);
 
@@ -137,9 +124,9 @@ function brunoCartel(g) {
   poly(g, Q([[100, 66], [114, 70], [130, 100], [126, 112], [114, 112], [102, 86]]), (x) => (x < X(112) ? B.coat : B.coatD));
   L(100, 66, 114, 70, B.coatL); L(114, 70, 130, 100, B.coatL); L(102, 86, 114, 112, B.coatX); L(126, 112, 130, 100, B.coatDD);
   L(108, 92, 120, 98, B.coatDD); L(110, 98, 122, 104, B.coatDD); L(108, 91, 120, 97, B.coatL);      // el pliegue del codo
-  // el puño del abrigo y un filo de camisa
+  // el puño elástico de la parka (con su costura)
   poly(g, Q([[118, 98], [131, 92], [134, 98], [121, 104]]), B.coatD); L(118, 98, 131, 92, B.coatL);
-  poly(g, Q([[121, 94], [131, 89], [132, 92], [122, 97]]), B.shirt);
+  poly(g, Q([[121, 94], [131, 89], [132, 92], [122, 97]]), B.coatDD);
   // la hoja (un poco torcida): cabecera, columnas y el 7 grande rodeado a rotulador rojo
   poly(g, Q([[104, 26], [136, 22], [140, 84], [108, 88]]), '#f6f1e2');
   L(108, 88, 140, 84, '#b4a68a'); L(136, 22, 140, 84, '#d2c6a8'); L(104, 26, 108, 88, '#e8dfc6');
@@ -163,7 +150,7 @@ function brunoCartel(g) {
   poly(g, Q([[8, 96], [21, 99], [25, 62], [13, 60]]), (x) => (x < X(15) ? B.coatL : x > X(21) ? B.coatD : B.coat));
   L(13, 60, 8, 96, B.coatH); L(21, 99, 25, 62, B.coatDD); L(14, 80, 22, 78, B.coatD);
   rect(g, X(11), Y(55), 15, 7, B.coatD); hline(g, X(11), Y(55), 15, B.coatL); hline(g, X(11), Y(61), 15, B.coatDD);   // el puño
-  rect(g, X(13), Y(53), 11, 2, B.shirt);
+  rect(g, X(13), Y(53), 11, 2, B.coatDD);
   rect(g, X(13), Y(44), 11, 10, B.skin); vline(g, X(23), Y(45), 8, B.skinD);                                        // la mano
   // el móvil: la pantalla hacia el público (correo, un aviso rojo)
   rect(g, X(8), Y(12), 18, 34, B.ink); frameRect(g, X(8), Y(12), 18, 34, '#3e414c');
@@ -195,6 +182,13 @@ function brunoCartel(g) {
   for (let k = 0; k < 4; k++) vline(g, X(65 + k * 3), Y(51), 3, '#b4a68a');
   px(g, X(60), Y(50), B.skinDD); px(g, X(77), Y(49), B.skinDD);
   ditherOverlay(g, X(52), Y(44), 7, 4, '#e07a62', 0.5); ditherOverlay(g, X(81), Y(44), 6, 4, '#c86a52', 0.5);
+  // el cuello alzado de la parka, por delante del cuello (no del mentón): luz a la izquierda, sombra a la derecha, la
+  // costura abajo y el pico de camisa en la abertura, encima de la cremallera
+  poly(g, Q([[47, 64], [50, 53], [60, 57], [72, 60], [84, 57], [93, 53], [96, 64], [84, 68], [60, 68]]), (xx) => (xx < X(58) ? B.coatL : xx > X(74) ? B.coatD : B.coat));
+  L(50, 53, 60, 57, B.coatH); L(60, 57, 70, 60, B.coatH); L(84, 57, 93, 53, B.coatDD); L(93, 53, 96, 64, B.coatX); L(47, 64, 50, 53, B.coatH);
+  L(48, 64, 60, 67, B.coatDD); L(60, 67, 84, 67, B.coatDD); L(84, 67, 95, 64, B.coatDD);
+  poly(g, Q([[68, 60], [76, 60], [72, 65]]), B.shirt); L(72, 65, 76, 60, B.shirtD);
+  L(72, 61, 72, 67, B.coatDD);
   // la gota de sudor
   poly(g, Q([[98, 26], [101, 33], [98, 37], [95, 33]]), '#c8def6'); px(g, X(97), Y(31), '#ffffff'); hline(g, X(96), Y(37), 3, '#6292d4');
   poly(g, Q([[100, 14], [102, 18], [100, 20], [98, 18]]), '#c8def6');

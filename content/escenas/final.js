@@ -13,7 +13,9 @@
 // Aurora y el LCD de Gertrudis) → título.
 // Nada después: ni poscréditos ni impresora. En modo rápido de pruebas (`__game.skipText(true)`) todo se resuelve al
 // instante; el estado de la partida terminada queda en `__game.state().finished`.
-import { PAL, rect, hline, vline, frameRect, gradV, ellipse, line, glow } from '../../engine/draw.js';
+import { PAL, rect, hline, vline, frameRect, gradV, line, px, shade } from '../../engine/draw.js';
+import { getFrame } from '../../engine/sprites.js';
+import { munecoLimpio } from '../../engine/muneco-limpio.js';
 import { drawText, LINE_H } from '../../engine/font.js';
 import { estilo as estiloHoja, partir, mayus, pintar as pintarHoja, ANCHO as ANCHO_HOJA } from '../../engine/hoja.js';
 import game from '../game.js';
@@ -358,38 +360,86 @@ const PLANO_N = 10;                 // líneas en blanco que deja la viñeta de 
 const MARCA_PLANO = 'Asignado a: un secuenciador de onda cuadrada';
 
 /** Viñeta de los créditos (★ del plan): Aurora lee la fe de erratas, se quita las gafas y se desmaya sobre el Libro de
- *  Estilo. Sube con los créditos; `k` = 0 (entra por abajo) … 1 (sale arriba). */
-function planoAurora(g, x, y, w, h, k) {
+ *  Estilo. Sube con los créditos; `k` = 0 (entra por abajo) … 1 (sale arriba). Estilo limpio (docs/ART_GUIDE.md §6):
+ *  planos de color con una sombra y contorno oscuro; Aurora es su muñeco del juego (content/actors.js, la chaqueta
+ *  morada), sentada tras la mesa; sin gafas, el mismo muñeco sin ellas; desmayada, de bruces sobre el libro. */
+const VK = { ink: '#1c120e', pared: '#3a281c', paredSh: '#2a1c16', madera: PAL.wood[3], maderaL: PAL.wood[4], maderaSh: PAL.wood[2],
+  libro: '#5a1a1a', libroL: '#8a3030', papel: PAL.paper[6], papelSh: PAL.paper[3], lampara: PAL.gold[3], lamparaSh: PAL.gold[2] };
+const sinGafas = new WeakMap();      // def de Aurora → su muñeco sin las gafas (ni la cadena)
+const cajas = new WeakMap();         // lienzo → caja de lo pintado (x0, x1, y0, y1)
+function auroraSprites(game) {
+  const def = game && game.content && game.content.actors && game.content.actors.aurora_galerada;
+  if (!def || !def.sprite) return null;
+  if (!sinGafas.has(def)) sinGafas.set(def, munecoLimpio({ ...def.doll, glasses: null, glassesChain: null }));
+  return { con: def.sprite, sin: sinGafas.get(def), doll: def.doll };
+}
+function cajaDe(cv, filas) {
+  const k = cv; let c = cajas.get(k);
+  if (c && c.filas === filas) return c;
+  const d = cv.getContext('2d').getImageData(0, 0, cv.width, filas).data;
+  c = { x0: cv.width, x1: -1, y0: filas, y1: -1, filas };
+  for (let y = 0; y < filas; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3]) {
+    if (x < c.x0) c.x0 = x; if (x > c.x1) c.x1 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
+  }
+  cajas.set(k, c);
+  return c;
+}
+function planoAurora(g, x, y, w, h, k, game) {
   rect(g, x - 2, y - 2, w + 4, h + 4, PAL.ink[0]);
-  gradV(g, x, y, w, h, ['#2a1c16', '#3a281c', '#4a3422']);
-  glow(g, x + w * 0.35, y + 14, 50, 22, PAL.gold[5], 0.16);
-  vline(g, x + w * 0.35, y, 8, PAL.metal[2]); rect(g, x + w * 0.35 - 6, y + 7, 13, 4, PAL.gold[3]);  // lámpara de techo
+  // la pared, plana, con su franja de sombra arriba; la lámpara de techo
+  rect(g, x, y, w, h, VK.pared); rect(g, x, y, w, 10, VK.paredSh);
+  const lx = Math.round(x + w * 0.35);
+  vline(g, lx, y, 8, PAL.metal[2]); rect(g, lx - 6, y + 7, 13, 4, VK.lampara); hline(g, lx - 6, y + 10, 13, VK.lamparaSh);
   const my = y + h - 26;
-  rect(g, x + 8, my, w - 16, 20, PAL.wood[3]); rect(g, x + 8, my, w - 16, 5, PAL.wood[4]); hline(g, x + 8, my, w - 16, PAL.wood[6]); rect(g, x + 12, my + 5, 4, 21, PAL.wood[2]); rect(g, x + w - 16, my + 5, 4, 21, PAL.wood[2]);
-  const bx = x + w / 2 - 4, by = my - 11;
-  rect(g, bx, by, 34, 11, '#5a1a1a'); hline(g, bx, by, 34, '#8a3030'); rect(g, bx + 2, by + 3, 30, 1, PAL.paper[5]); rect(g, bx + 2, by + 7, 30, 1, PAL.paper[5]);
-  drawText(g, 'LIBRO DE ESTILO', x + w / 2, my + 8, PAL.paper[4], { outline: null, align: 'center' });
-  const ax = x + w / 2 - 26;
+  const bx = Math.round(x + w / 2 - 4), by = my - 11;
+  const ax = Math.round(x + w / 2 - 26);
   const fase = k < 0.38 ? 'lee' : k < 0.6 ? 'gafas' : 'desmayo';
-  const skin = '#e0b494', card = '#7a2032', hair = '#b8b8bc';
-  if (fase !== 'desmayo') {
-    rect(g, ax - 7, my - 22, 16, 22, card); rect(g, ax - 6, my - 21, 2, 20, '#922a3e');
-    ellipse(g, ax + 1, my - 29, 6, 7, skin);
-    ellipse(g, ax + 1, my - 36, 5, 3, hair); line(g, ax + 3, my - 41, ax + 7, my - 33, PAL.red[3]);
-    if (fase === 'lee') {
-      hline(g, ax - 3, my - 29, 9, PAL.ink[1]);
-      rect(g, ax + 6, my - 26, 16, 12, PAL.paper[6]); frameRect(g, ax + 6, my - 26, 16, 12, PAL.paper[2]);
-      for (let i = 0; i < 4; i++) hline(g, ax + 8, my - 24 + i * 3, 11 - i, PAL.paper[1]);
-    } else {
-      rect(g, ax + 9, my - 18, 6, 2, PAL.ink[1]); line(g, ax + 9, my - 18, ax + 7, my - 22, PAL.metal[4]);
-      rect(g, ax - 1, my - 30, 1, 1, PAL.ink[0]); rect(g, ax + 3, my - 30, 1, 1, PAL.ink[0]);
-    }
+  const A = auroraSprites(game);
+  const mit = (A && A.doll.mitones) || '#4a8ad0';
+  // Aurora, sentada tras la mesa (la mesa, que se pinta después, la tapa de la cadera abajo)
+  if (A && fase !== 'desmayo') {
+    const sp = fase === 'lee' ? A.con : A.sin;
+    const cv = getFrame(sp, 'idle', 'right', 0).canvas;
+    g.drawImage(cv, ax - (sp.ox + 1), my - 5 - (sp.hipY + 1));      // (en una silla alta: se le ve la chaqueta)
+  } else if (A) {
+    // de bruces: la cadera, detrás del libro, hasta la mesa
+    const cad = bx - 5;
+    rect(g, cad - 1, by - 7, 8, my - by + 8, VK.ink); rect(g, cad, by - 6, 6, my - by + 6, A.doll.jacket);
+    vline(g, cad + 5, by - 6, my - by + 6, shade(A.doll.jacket, -0.32));
+  }
+  // la mesa y el libro (planos, una sombra, contorno oscuro)
+  rect(g, x + 7, my - 1, w - 14, 22, VK.ink);
+  rect(g, x + 8, my, w - 16, 20, VK.madera); rect(g, x + 8, my, w - 16, 4, VK.maderaL); hline(g, x + 8, my + 4, w - 16, VK.maderaSh);
+  for (const px0 of [x + 12, x + w - 16]) { rect(g, px0 - 1, my + 20, 6, 6, VK.ink); rect(g, px0, my + 20, 4, 6, VK.maderaSh); }
+  rect(g, bx - 1, by - 1, 36, 12, VK.ink);
+  rect(g, bx, by, 34, 11, VK.libro); hline(g, bx, by, 34, VK.libroL); rect(g, bx + 2, by + 3, 30, 1, PAL.paper[5]); rect(g, bx + 2, by + 7, 30, 1, PAL.paper[5]);
+  drawText(g, 'LIBRO DE ESTILO', x + w / 2, my + 8, PAL.paper[4], { outline: null, align: 'center' });
+  if (!A) { frameRect(g, x - 2, y - 2, w + 4, h + 4, PAL.paper[2]); return; }
+  // el mitón azul de Aurora (lo que sostiene, por delante)
+  const manita = (mx, my2) => { rect(g, mx - 1, my2 - 1, 5, 5, VK.ink); rect(g, mx, my2, 3, 3, mit); px(g, mx + 2, my2 + 2, shade(mit, -0.32)); };
+  if (fase === 'lee') {
+    // la fe de erratas, a la distancia de leer
+    const hx = ax + 9, hy = my - 27;
+    rect(g, hx - 1, hy - 1, 15, 13, VK.ink); rect(g, hx, hy, 13, 11, VK.papel); hline(g, hx, hy + 10, 13, VK.papelSh);
+    for (let i = 0; i < 4; i++) hline(g, hx + 2, hy + 2 + i * 2, 9 - i, PAL.paper[1]);
+    manita(hx - 1, hy + 7);
+  } else if (fase === 'gafas') {
+    // las gafas, en la mano, colgando de la cadena dorada
+    const gx = ax + 6, gy = my - 20;
+    const cad = (A.doll.glassesChain) || '#d8b850', mont = A.doll.glassesColor || '#2a1a14';
+    for (let i = 0; i < 4; i++) px(g, ax + 3 + i, my - 26 + i * 2, cad);
+    rect(g, gx - 1, gy - 1, 9, 4, VK.ink); rect(g, gx, gy, 3, 2, mont); rect(g, gx + 4, gy, 3, 2, mont); px(g, gx + 3, gy, mont);
+    px(g, gx + 1, gy, PAL.paper[5]); px(g, gx + 5, gy, PAL.paper[5]);
+    manita(gx + 7, gy);
   } else {
-    rect(g, ax - 4, my - 13, 26, 13, card);
-    ellipse(g, bx + 8, by - 5, 7, 5, skin);
-    ellipse(g, bx + 4, by - 9, 5, 3, hair); line(g, bx + 1, by - 12, bx + 9, by - 9, PAL.red[3]);
-    rect(g, bx + 18, by - 2, 7, 2, PAL.ink[1]);
-    if (Math.floor(k * 40) % 4 < 2) drawText(g, 'z', bx + 22, by - 18, PAL.paper[4], { outline: null });
+    // de bruces sobre el libro: el muñeco sin gafas, de perfil, girado un cuarto (la cara contra el libro)
+    const sp = A.sin, cv = getFrame(sp, 'idle', 'right', 0).canvas;
+    const filas = sp.hipY + 2, c = cajaDe(cv, filas);
+    const ox0 = bx + 29 + c.y0, oy0 = by + 1 - c.x1;
+    g.save(); g.translate(ox0, oy0); g.rotate(Math.PI / 2);
+    g.drawImage(cv, 0, 0, cv.width, filas, 0, 0, cv.width, filas);
+    g.restore();
+    if (Math.floor(k * 40) % 4 < 2) drawText(g, 'z', bx + 4, by - 22, PAL.paper[4], { outline: null });
   }
   frameRect(g, x - 2, y - 2, w + 4, h + 4, PAL.paper[2]);
 }
@@ -404,7 +454,7 @@ function creditsDraw(api) {
     if (im >= 0) {
       const py = Math.round(y0 + (im + 1) * LH) + 6, ph = PLANO_N * LH - 12;
       if (py < 200 && py + ph > 0) {
-        try { planoAurora(g, 92, py, 136, ph, 1 - (py + ph) / (200 + ph)); } catch (err) { /* decorativo */ }
+        try { planoAurora(g, 92, py, 136, ph, 1 - (py + ph) / (200 + ph), G); } catch (err) { /* decorativo */ }
       }
     }
   };
@@ -417,4 +467,4 @@ async function feDeErratasYCreditos(api) {
 }
 
 export const finalScenes = { final, epilogo: final };
-export { creditos as creditosFinales };
+export { creditos as creditosFinales, planoAurora };

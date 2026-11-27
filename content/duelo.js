@@ -6,7 +6,7 @@
 // Cada rival (mazo, asunto, líneas, remates) lo define el autor de SU sala en `duels: { <id>: {...} }`
 // de su archivo de lógica — ver docs/CONTENT_SCHEMA.md §10. Ids de duelo: maripaz, teodoro, gervasio, inigo.
 
-import { DONDE } from './pistas.js';
+import { dondeDe } from './pistas.js';
 
 // E6 §4.3: dos ramas de la misma floja (la de por defecto y la de Maripaz): una constante
 const SALUD = 'Estupendamente. La plaza no se hereda.';
@@ -16,9 +16,9 @@ const SALUD = 'Estupendamente. La plaza no se hereda.';
 // gana con `target` aciertos (el último remate). Cada carta sale una vez antes de que vuelva ninguna, así que el duelo
 // se gana SEGURO si Bruno sabe al menos `target` réplicas del mazo y le faltan menos de `maxMisses`. Lo que falta:
 // el mayor de (target − sabidas) y (sin réplica − maxMisses + 1), nunca menos de cero.
-// Las réplicas que ya no se pueden aprender (Brais fuera del armario) cuentan como que faltan, pero no se dice dónde.
-// ([S2] con Brais en la ventana, R13 y R15 aún se aprenden allí; el sitio de `DONDE` es el armario, así que no se dice.)
-const NO_APRENDIBLE = { rep_13: 'ruben_libre', rep_15: 'ruben_libre' };
+// Las réplicas que ya no se pueden aprender cuentan como que faltan, pero no se dice dónde. [S2] Con Brais libre, R13 y
+// R15 se aprenden en la ventana de la Redacción (pecera.js `ruben_ventana`; la nota, `dondeDe`), hasta que cae el lector.
+const NO_APRENDIBLE = { rep_13: 'lector_derribado', rep_15: 'lector_derribado' };
 /** { faltan, sin: [flags del mazo sin réplica, en su orden], donde: [flags sin réplica que aún se pueden aprender] }. */
 export function cuentaReplicas(api, id) {
   const D = api.game.content.duels, opp = id && D.opponents && D.opponents[id];
@@ -58,7 +58,7 @@ export function avisoReplicas(api, id, quien = 'este hilo') {
     api.setFlag(PL.flag, bits);
     nuevas = bits !== antes;
   }
-  const sitios = [...new Set(donde.map(f => (DONDE[f] || [])[1]).filter(Boolean))].slice(0, 3);
+  const sitios = [...new Set(donde.map(f => (dondeDe(api, f) || [])[1]).filter(Boolean))].slice(0, 3);
   const L = donde.length ? [`${cabeza} ${cola}`, ...sitios] : [cabeza];
   // tras decirlo, el aviso de siempre de la libreta, si se ha apuntado alguna nueva (lo da quien lo dice: `apuntada`)
   L.apuntada = nuevas && PL && PL.aviso ? () => api.notice(PL.aviso, { color: PL.color }) : () => {};
@@ -228,7 +228,7 @@ export default {
     flag: 'libreta_pistas',
     aviso: 'Pista apuntada en la libreta.',
     repaso: 'Me faltan réplicas. Están apuntadas en la libreta.',
-    de: (pair) => (DONDE[pair.flag] || [])[1] || null,
+    de: (pair, api) => (dondeDe(api, pair.flag) || [])[1] || null,
   },
   // [simplificación] antes del primer ataque, si el duelo no se puede ganar seguro: cuántas faltan y dónde, y elegir
   antes: antesDelDuelo,

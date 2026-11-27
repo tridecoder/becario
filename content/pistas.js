@@ -261,6 +261,18 @@ export const DONDE = {
   rep_15: ['Pregúntale al chico del armario por los correos de ese Tadeo.', 'Sistemas: a Brais, «¿Te llegaban correos de Tadeo?».'],
   rep_16: ['Al señor de las comas, escúchale hasta el final.', 'Administración: escuchar entero a Evaristo. «¿De qué trata?» y «Siga».'],
 };
+/** [S2] Con Brais ya libre (en la ventana de la Redacción, pecera.js `ruben_ventana`), R13 y R15 se aprenden allí: la
+ *  misma nota de Bruno, con el sitio verdadero (la línea de la abuela no cambia). */
+const DONDE_VENTANA = {
+  rep_13: 'Redacción: a Brais, «¿Escribiste tú los discursos de Íñigo?».',
+  rep_15: 'Redacción: a Brais, «¿Te llegaban correos de Tadeo?».',
+};
+/** `DONDE[flag]` tal como es ahora (con `ruben_libre`, el sitio de R13 y R15 es la ventana); null si no hay nota. */
+export function dondeDe(api, flag) {
+  const d = DONDE[flag];
+  if (!d) return null;
+  return api && api.flag('ruben_libre') && DONDE_VENTANA[flag] ? [d[0], DONDE_VENTANA[flag]] : d;
+}
 /** Bruno, al colgar en el nivel 3, antes de los sitios de las réplicas que faltan. */
 export const FALTAN_REPLICAS = 'Me faltan réplicas.';
 

@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const BASE = { intro_vista: true, torno_abierto: true, inigo_presentado: true, acto_2_iniciado: true, silla_libre: true,
   gertrudis_saludada: true, cafetera_viral: true, cafetera_viral_vista: true, chaqueta_cogida: true, chaqueta_en_lector: true };
 const D3F = { ...BASE, acto_3_iniciado: true, rep_07: true, rep_03: true, rep_01: true, rep_05: true };
-const R07 = 'Esto se necesitaba para... para cuando... me consta que ya lo hablamos.';
+const R07 = 'Esto ya se... se habló. Me consta... Lo hablamos.';   // [8a] su propio texto de ataque, troceado
 const R03 = 'El acta se necesitaba para... para... para ayer.';   // [guion3 t1] [P9]
 
 async function open(room, flags, inv = [], ctxOpts = { viewport: { width: 960, height: 600 } }) {
@@ -77,7 +77,7 @@ try {
     await G(() => { __game.game.runScript(api => api.duel('gervasio'), { label: 'd3' }); });
     ok(await menuReply(), 'primer menú abierto');
     let I = await D();
-    ok(I.attack === 'R07' && I.esc === true && I.body === 'Esto se necesitaba para...', `R07: el menú se abre con Gervasio escribiendo y el primer trozo en el cuerpo («${I.body}»)`);
+    ok(I.attack === 'R07' && I.esc === true && I.body === 'Esto ya se...', `R07: el menú se abre con Gervasio escribiendo y el primer trozo en el cuerpo («${I.body}»)`);
     ok(await G(() => { const h = __game.game.actors.gervasio_acta.hold; return !!(h && h.item === 'movil'); }), 'Gervasio sostiene el móvil mientras escribe');
     const sub0 = I.subject, cc0 = I.cc;
     await sleep(450); await shot('escribiendo');
@@ -91,16 +91,16 @@ try {
     ok(!(await logHas(cm.answer)) && !(await logHas(cm.again)), 'el comodín no contesta: ha sido una interrupción');
     ok(await menuReply(), 'el mismo ataque vuelve');
     I = await D();
-    ok(I.misses === 0 && I.inter === 1 && I.attack === 'R07' && I.hits === 0 && I.subject === sub0 && I.cc === cc0 && I.body === 'Esto se necesitaba para...',
+    ok(I.misses === 0 && I.inter === 1 && I.attack === 'R07' && I.hits === 0 && I.subject === sub0 && I.cc === cc0 && I.body === 'Esto ya se...',
       `0 fallos, 1 interrupción, ni RE: ni CC de más, R07 desde el primer trozo (${I.subject} · ${I.cc})`);
-    // 2) la segunda: la réplica del R03 (la trampa), antes de tiempo → taunt
-    const iR03 = I.pairs.indexOf('R03');                  // la que «termina» la frase a medias: la trampa
+    // 2) la segunda: la réplica del R03, antes de tiempo → taunt
+    const iR03 = I.pairs.indexOf('R03');                  // otra réplica, contestada antes de tiempo
     await comodinPrimero(G, 'gervasio');                 // el comodín, en el menú que se abre tras esta interrupción
     await sleep(200); await clickOpt(iR03 >= 0 ? iR03 : 0);
     ok(await until(() => __game.game.duelInfo && __game.game.duelInfo.interrumpeN === 2), '2.ª interrupción');
     ok(await until((t) => __game.log.some(l => l.text === t), taunt[0]), `la 2.ª contesta con la rotación «taunt» («${taunt[0]}»)`);
     ok(await menuReply(), 'menú otra vez');
-    I = await D(); ok(I.misses === 0 && I.hits === 0 && I.subject === sub0, `la trampa del R07 no cuenta fallo (${I.misses})`);
+    I = await D(); ok(I.misses === 0 && I.hits === 0 && I.subject === sub0, `contestar antes de tiempo no cuenta fallo (${I.misses})`);
     // 3) esperar: la frase entera, el aviso y el móvil fuera; el comodín, ahora con la frase acabada, contesta «Te espero.»
     ok(await until(() => __game.game.duelInfo && __game.game.duelInfo.escribiendo === false && !!__game.game.choice, null, 15000), 'Gervasio deja de escribir');
     I = await D();

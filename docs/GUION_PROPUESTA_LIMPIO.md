@@ -24,6 +24,7 @@
 > - **[N-FAX] Lo que dice el fax es una hoja:** Teodoro teclea con dos dedos sin mirar, el fax pita y sale una hoja suelta, de bandeja, con el texto en matricial; él la corta y la tiende de lado. Inserto en siete momentos; hoja corta en la sala para lo demás. Las hojas se amontonan en el suelo y al cerrar la página 7 se grapan en un cuadernillo. En el guion, «TEODORO (fax):» pasa a «HOJA (Teodoro):» (cambio global, sin tachar).
 > - **[S] Simplificación de los actos II y III** (`docs/informes/simplificacion/PROPUESTA_SIMPLIFICACION.md`, opciones A1, B1, C1 y D1, aplicadas): el hueco ya no pasa por la reunión (Maripaz atiende en el planillo aunque la reunión siga; la reunión, la tele, la estampida y el atasco pasan a opcionales); Maripaz ya no «firma» la página, la suelta; el alta de Brais la cierra Eutimio con una foto del álbum de Pilar (el kanban de Anselmo pasa a escena opcional); el D2 pide 3 de 4 (entra la R03); el D4 aguanta cuatro fallos; antes de cada duelo y en la puerta de la Sala, Bruno dice cuántas réplicas le faltan y dónde. Del recorrido canónico de 46 pasos a 42. Busca «NOTA: [S]».
 > - **[S2] Revisión de jugabilidad** (`docs/informes/simplificacion/VEREDICTO_JUEZ.md`, P1 y parte de P2 y P3, aplicadas): la N3 de la nota de gasto ya no contradice a la N2; Bruno ata la silla 112 a Pilar; la puerta de la Sala no nombra a Brais antes de tiempo; el ordenador de Gervasio se lee en el Acto III; el objetivo del CMS cuenta desde que Maripaz pide la web; líneas de apoyo (café, chicle, chaqueta, ficha, pieza, correo de Evaristo en el D4); Brais en la ventana enseña R13 y R15 si faltan; las opciones de la baja de Anselmo, solo con Brais libre. Busca «NOTA: [S2]».
+> - **[S3] Retoques del autor** (`docs/informes/simplificacion/VEREDICTO_JUEZ.md`, 8a, y cuatro más): la R07 de Gervasio, a trozos, es su propio ataque (ya no empieza como la R03); con Brais en la ventana, R13 y R15 vuelven a contar como aprendibles y la nota de Bruno dice el sitio de verdad (la Redacción); Dar el álbum a Anselmo, como «Mira este álbum.», solo con Brais libre; el cartel del título y la viñeta de Aurora de los créditos, con la ropa del juego (sin texto). Busca «NOTA: [S3]».
 
 ## Cómo usar este documento
 
@@ -199,7 +200,7 @@ Tres actos, diez salas en cuatro plantas (−1 Sistemas · 0 Vestíbulo · 1 Red
 - **El titulador de Yoli** → cambia el titular ganador de Discover del epílogo.
 - **La reunión** (Sala Amazonas): el orden del día, Gervasio («Los becarios no tienen turno… y los conectados»), la tele con Gertrudis, la estampida, el atasco con el anuncio de Maripaz, el medio cruasán de Jacinto y «Se levanta la sesión». Ya no hace falta para el hueco.
 - **El kanban de Anselmo** (Redacción, con Brais ya libre y la R13): usar el rotulador con el kanban → «SALIDA EN VALOR» y la pantalla de Anselmo: «ACCESO REVOCADO: TITULATOR 3000».
-- **Enseñarle el álbum a Anselmo**: sus cinco líneas; el álbum vuelve a Bruno.
+- **Enseñarle el álbum a Anselmo** (con Brais ya libre): sus cinco líneas; el álbum vuelve a Bruno.
 > NOTA: [S] Tres opcionales nuevos: salen del camino principal y se juegan igual.
 - **La Navidad, sin pasos** (todo opcional): el cuadrante de guardias (Redacción), el termostato, la lotería de Custodia, la pila de regalos de Ramírez (Vestíbulo), el correo de la cena, las excusas (Eutimio, Begoña, Evaristo, el Lector Medio, Celestino, Gervasio), Pilar y la escaleta de la cena, el patrocinio de Maripaz, la cesta con Evaristo, «Me han dado Reyes» (Brais, Acto III).
 > NOTA: [N1] [N4] [N6]–[N12] Lista de lo opcional de temporada; ninguno es paso de walk-data.
@@ -1176,7 +1177,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Dar la pieza:** **ANSELMO:** ¿Escrita fuera del CMS? Sistema paralelo. Te abro expediente. Mental.
 - **Dar café:** **ANSELMO:** ¿De Gertrudis? No. Yo bebo de mi termo. Café de la casa.
 - **Dar el ticket nº 1:** **ANSELMO:** Un ticket cerrado. Es de Sistemas. Yo no lo he visto.
-- **Dar otra cosa:** **ANSELMO:** ¿De dónde viene? Si no lo sabes, no lo cojo.
+- **Dar otra cosa** (y el álbum, con Brais aún en el armario): **ANSELMO:** ¿De dónde viene? Si no lo sabes, no lo cojo.
 - **Empujar:** Está detrás de su cinta. Empujarle sería cruzar sin visado.
 - **Murmullos:** **ANSELMO:** Esto no ha pasado por mí. Esto tampoco. Esto, de refilón. · **ANSELMO:** (al termo) Tú sí eres de la casa. · **ANSELMO:** Mañana es sábado. Lo dice la ferretería. Es de fuera, pero acierta.
 
@@ -3680,7 +3681,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- content/rooms/pecera.dialogos.js · anselmo AN_ALBUM_INTRO, columnas, columnaMal, salida -->
 
 ##### Camino principal
-1. *(Opcional)* **Dar el álbum a Anselmo** (o «Mira este álbum.») → «Las fotos me valen. Pero yo no escribo columnas nuevas.» (`album_validado`; el álbum vuelve a Bruno).
+1. *(Opcional, con Brais ya libre)* **Dar el álbum a Anselmo** (o «Mira este álbum.») → «Las fotos me valen. Pero yo no escribo columnas nuevas.» (`album_validado`; el álbum vuelve a Bruno).
+> NOTA: [S3] Con Brais aún en el armario, Dar el álbum a Anselmo contesta como «Dar otra cosa» («¿De dónde viene? Si no lo sabes, no lo cojo.») y no hace nada: como «Mira este álbum.», que ya solo sale con Brais libre. Sin texto nuevo. Las partidas viejas con el álbum ya validado siguen igual.
 2. *(Opcional, con Brais ya libre)* **Usar el rotulador con el kanban** (el de Maripaz, desde el D1) → menú de columnas → **SALIDA EN VALOR** (con R13) → el pósit de Brais cambia de columna y la pantalla de Anselmo: «ACCESO REVOCADO: TITULATOR 3000».
 > NOTA: [S] D1: el kanban es escena opcional, sin poder sobre nadie: ni ticket ni ascensor. Solo se escribe con Brais ya fuera (no hace falta haberle enseñado el álbum a Anselmo).
 
@@ -3986,13 +3988,13 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **Ataque:** Esto hay que cerrarlo antes de fiestas.
   **Réplica:** Antes de fiestas es después de Reyes.
   > NOTA: [N13] R12 nueva (de N2). Se aprende en el mismo sitio; la piden los mismos (D4, opcional).
-- **R13** — se aprende en: Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?». · la piden: D4
+- **R13** — se aprende en: Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?». Con Brais ya libre: Redacción: a Brais, «¿Escribiste tú los discursos de Íñigo?». · la piden: D4
   **Ataque:** No es un despido: es una salida en valor.
   **Réplica:** ¿A cuántos días por año?
 - **R14** — se aprende en: Vending: saludar otra vez a Gertrudis. Suelta todos los chismes. · la piden: D1
   **Ataque:** Esto lo podemos ver en una reunión rápida.
   **Réplica:** Perfecto. ¿Te va en marzo? Es cuando acaban las rápidas.
-- **R15** — se aprende en: Sistemas: a Brais, «¿Te llegaban correos de Tadeo?». · la piden: D4
+- **R15** — se aprende en: Sistemas: a Brais, «¿Te llegaban correos de Tadeo?». Con Brais ya libre: Redacción: a Brais, «¿Te llegaban correos de Tadeo?». · la piden: D4
   **Ataque:** Lo he consultado con la IA y está de acuerdo conmigo.
   **Réplica:** Lo sé. Me lo ha contado ella. Se llama Brais.
 - **R16** — se aprende en: Administración: escuchar entero a Evaristo. «¿De qué trata?» y «Siga». · la piden: D4
@@ -4113,11 +4115,12 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   - R03 · **GERVASIO:** El acta se necesitaba para... para... para ayer.
   - R05 · **GERVASIO:** Lo del acta, entre tú y yo. Que no salga de esta puerta.
 - **A trozos (`aTiempo`):**
-  - R07 · **GERVASIO:** Esto se necesitaba para... // para cuando... // me consta que ya lo hablamos.
+  - R07 · **GERVASIO:** Esto ya se... // se habló. Me consta... // Lo hablamos.
   - R03 · **GERVASIO:** El acta se necesitaba para... // para... // para ayer.
   - R01 · **GERVASIO:** Ya se dijo en el otro correo... // ese que no se leyó...
   - R05 · **GERVASIO:** Lo del acta, entre tú y yo... // que no salga de esta puerta.
   - Si Bruno le pisa la frase (la primera vez): **GERVASIO:** Me has interrumpido. Se apunta.
+  > NOTA: [S3] 8a: la R07 a trozos es su propio ataque troceado; ya no empieza como la R03 («…se necesitaba para…»), que confundía aun oyendo la frase entera. Sin texto nuevo.
 > NOTA: En cuanto Bruno deja acabar un ataque entero sin interrumpir, los siguientes llegan en dos tramos en vez de tres y con pausas un 40 % más cortas. El primero se queda lento: es donde se entiende el chiste. Si Bruno vuelve a pisarle, Gervasio recupera el ritmo lento en ese ataque.
 - **Acierto** (rota): **GERVASIO:** Eso habría que verlo. Se verá. · **GERVASIO:** Se toma nota. Por alguien.
   - con R07: **GERVASIO:** Me consta que... Bueno. Se constaba.
@@ -4452,10 +4455,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - R10 · **ABUELA:** A esa cafetera salúdala otra vez, hijo, que le quedan chismes. · **BRUNO:** Vending: saludar otra vez a Gertrudis. Suelta todos los chismes.
 - R11 · **ABUELA:** Mira tu ordenador, hijo, sentado. Tienes cartas sin contestar. · **BRUNO:** Redacción: mi ordenador, sentado. Ramírez pregunta si he podido verlo.
 - R12 · **ABUELA:** El de los cables sabe cosas del señor del traje. Pregúntale. · **BRUNO:** Sistemas: a Eutimio, «¿Algún cotilleo del consultor?».
-- R13 · **ABUELA:** El chico del armario escribía los discursos. Pregúntale. · **BRUNO:** Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».
+- R13 · **ABUELA:** El chico del armario escribía los discursos. Pregúntale. · **BRUNO:** Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?». · **BRUNO** (con Brais ya libre): Redacción: a Brais, «¿Escribiste tú los discursos de Íñigo?».
 - R14 · **ABUELA:** A esa cafetera salúdala otra vez, hijo, que le quedan chismes. · **BRUNO:** Vending: saludar otra vez a Gertrudis. Suelta todos los chismes.
-- R15 · **ABUELA:** Pregúntale al chico del armario por los correos de ese Tadeo. · **BRUNO:** Sistemas: a Brais, «¿Te llegaban correos de Tadeo?».
-  > NOTA: [S] R13 y R15 solo se aprenden con Brais en el armario: con Brais ya libre, el aviso y la abuela no las mandan buscar (cuentan como que faltan).
+- R15 · **ABUELA:** Pregúntale al chico del armario por los correos de ese Tadeo. · **BRUNO:** Sistemas: a Brais, «¿Te llegaban correos de Tadeo?». · **BRUNO** (con Brais ya libre): Redacción: a Brais, «¿Te llegaban correos de Tadeo?».
+  > NOTA: [S3] Con Brais en la ventana, R13 y R15 se aprenden allí (desde [S2]): el aviso, la libreta y la abuela vuelven a mandarlas buscar, y la nota de Bruno cambia solo el sitio. La línea de la abuela no cambia. Con el lector derribado ya no se aprenden.
 - R16 · **ABUELA:** Al señor de las comas, escúchale hasta el final. · **BRUNO:** Administración: escuchar entero a Evaristo. «¿De qué trata?» y «Siga».
 
 ### El titulador de Yoli (minijuego)

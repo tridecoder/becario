@@ -413,14 +413,13 @@ async function principal() {
   // ------------------------------------------------------------ ENMIENDA E5 §2.5: álbum → album_validado; rotulador + kanban → columna
   await T.give('album_eventos');
   await T.clearLog();
+  // [S2] con Brais aún en el armario, Dar el álbum a Anselmo: la de por defecto, y nada más
   await T.verb('dar', 'anselmo_monolito', 'album_eventos');
   await R.closeDialog(); await T.idle();
-  await T.musts(['¿De dónde vienen estas fotos? De Eventos. De fuera.', 'Es de la casa: sale en todas.', 'Y despedir no es una columna de mi tablero.',
-    'Las fotos me valen. Pero yo no escribo columnas nuevas.'], 'álbum (E5 §2.5.3)');
-  await T.expectFlags({ album_validado: true, posit_descopeado: false }, 'álbum');
-  await T.expectInv(['album_eventos'], [], 'álbum ([simplificación]: Anselmo ya no se lo queda)');
-  must(!(await T.logHas('¿Otra vez cruzando?')), 'Dar el álbum: saluda antes de mirar las fotos');
-  must(!(await T.logHas('funeral')) && !(await T.logHas('Ya tengo la plantilla.')), 'E5: sin el nodo AN_ALBUM (C97, el funeral)');
+  await T.musts(['¿De dónde viene? Si no lo sabes, no lo cojo.'], 'álbum con Brais en el armario ([S2])');
+  must(!(await T.logHas('¿De dónde vienen estas fotos?')) && !(await T.opciones()).length, 'álbum con Brais en el armario: sin las fotos ni árbol ([S2])');
+  await T.expectFlags({ album_validado: false }, 'álbum con Brais en el armario ([S2])');
+  await T.expectInv(['album_eventos'], [], 'álbum con Brais en el armario ([S2])');
   await T.setFlag('rep_13');
   await T.give('rotulador_rojo');
   // [simplificación] el kanban es opcional y solo con Brais ya libre (el alta la cierra Eutimio: test-simplificacion.mjs)
@@ -430,6 +429,15 @@ async function principal() {
   must(await T.logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await T.opciones()).length, '[simplificación] sin Brais libre, el tablero no se toca');
   await T.setFlag('ruben_libre'); await T.give('ticket_n1');
   await G(() => __game.game.applyPresence());
+  await T.clearLog();
+  await T.verb('dar', 'anselmo_monolito', 'album_eventos');
+  await R.closeDialog(); await T.idle();
+  await T.musts(['¿De dónde vienen estas fotos? De Eventos. De fuera.', 'Es de la casa: sale en todas.', 'Y despedir no es una columna de mi tablero.',
+    'Las fotos me valen. Pero yo no escribo columnas nuevas.'], 'álbum (E5 §2.5.3)');
+  await T.expectFlags({ album_validado: true, posit_descopeado: false }, 'álbum');
+  await T.expectInv(['album_eventos'], [], 'álbum ([simplificación]: Anselmo ya no se lo queda)');
+  must(!(await T.logHas('¿Otra vez cruzando?')), 'Dar el álbum: saluda antes de mirar las fotos');
+  must(!(await T.logHas('funeral')) && !(await T.logHas('Ya tengo la plantilla.')), 'E5: sin el nodo AN_ALBUM (C97, el funeral)');
   await T.clearLog();
   await G(() => { __game.doVerb('usar', 'kanban', 'rotulador_rojo'); });
   for (let i = 0; i < 100 && !(await T.opciones()).length; i++) await T.page.waitForTimeout(100);
@@ -534,6 +542,7 @@ async function sacarCapturas() {
   await T.pend; await T.idle();
   await rapido(T);
   await T.setFlag('rep_13'); await T.give('album_eventos');
+  await T.setFlag('ruben_libre'); await T.G(() => __game.game.applyPresence());   // [S2] el álbum y el kanban, con Brais libre
   await lento(T);
   sin(T, () => T.verb('dar', 'anselmo_monolito', 'album_eventos'));
   await shotWhen(T, 'Las fotos me valen.', 'album');

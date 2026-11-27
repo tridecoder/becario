@@ -137,6 +137,12 @@ try {
   await raton('usar', 'kanban', 'rotulador_rojo');
   ok(await logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await opciones()), 'fuera de orden: rotulador antes del álbum → Anselmo se niega, sin menú');
   await G(() => __game.takeItem('rotulador_rojo'));
+  // [S2] con Brais aún en el armario, Dar el álbum a Anselmo: la de por defecto, y nada más
+  await G(() => __game.clearLog());
+  await raton('dar', 'anselmo_monolito', 'album_eventos');
+  ok(await logHas('¿De dónde viene? Si no lo sabes, no lo cojo.') && !(await logHas('Las fotos me valen.')) && !(await flag('album_validado')) && await G(() => __game.state().inventory.includes('album_eventos')),
+    '[S2] álbum con Brais en el armario: «¿De dónde viene? Si no lo sabes, no lo cojo.», sin album_validado');
+  await G(() => { __game.setFlag('ruben_libre', true); __game.game.applyPresence(); });   // (el alta de Eutimio, a mano)
   await G(() => __game.clearLog());
   await G(() => { window.__clicks = 0; const a = __game.game.audio, f = a.sfx.bind(a); a.sfx = (n) => { if (n === 'click') window.__clicks++; return f(n); }; });
   await raton('dar', 'anselmo_monolito', 'album_eventos');
