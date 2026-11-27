@@ -5,7 +5,7 @@
 // la de Brais en el armario 27. «Creo que sé dónde está tu 112.» sale tras mirar la silla del armario o preguntarle a
 // Brais (`silla_112_vista`) y pide elegir el sitio; con el armario, «…Entonces se sentó.» y el álbum. Fuera el
 // préstamo del álbum («¿Me prestas el álbum?» es ahora la negativa), el móvil de Borja y su «otra palabra», y el
-// micropuzle de la silla 113 (su «¡CIENTO DOCE!» y su croqueta pasan a la 112). Las croquetas se quedan todas.
+// micropuzle de la silla 113 (su «Ciento doce.» y su croqueta pasan a la 112). Las croquetas se quedan todas.
 // [P15] Seis opciones a la vez, como mucho: las opciones se encadenan por tema (`CADENAS`, abajo); en el Acto III las
 // tres cadenas comparten un hueco. «Creo que sé dónde está tu 112.» nunca queda detrás de otra.
 const PILAR = 'pilar_escaleta', INIGO = 'inigo_sinergia';
@@ -42,9 +42,10 @@ async function salvaElAlbum(api) {
   await api.wait(600);
   api.faceActor(PILAR, 'cruz_112');
   await api.wait(500);
-  await sayP(api, ['...Entonces se sentó.', 'Una silla de Eventos ocupada es un asistente. Y un asistente consta.']);
-  await api.wait(700);                                         // cuenta con el dedo: las filas, la puerta, el ascensor, el sótano
-  await sayP(api, '¡CIENTO DOCE! ¡Vuelvo a ser persona!');
+  await sayP(api, '...Entonces se sentó.');
+  // [C1] 2: cuenta con el dedo, en silencio: las filas, la puerta, el ascensor, el sótano. Y lo dice bajito.
+  for (let i = 0; i < 4; i++) { await api.anim(PILAR, 'reach', 260); await api.wait(220); }
+  await sayP(api, 'Ciento doce.');
   api.faceActor(PILAR, api.player);
   api.sfx('click');                                            // apaga la trituradora con el pie
   api.setFlag('eventos_album_dado', true);

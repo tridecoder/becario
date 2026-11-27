@@ -219,7 +219,7 @@ try {
   ok(await logHas('Un fax de 1992. Pantallita: «SIN PAPEL · EN MEMORIA: 3».') && await logHas('Pegatina: «Mantenimiento: Sistemas. Ticket 0.441».'), 'Mirar el fax sin papel: la cifra de la memoria');
   await clearLog();
   await raton('mirar', 'monton_hojas'); await raton('mirar', 'monton_hojas');
-  ok(await logHas('Una hoja: «NO.». Lo primero que me dice. El suelo lo archiva.') && await logHas('Todas las hojas dicen 20:59. El fax también lo ha parado él.'), 'Mirar el montón: la hoja del «NO.» y, la 2.ª vez, las 20:59');
+  ok(await logHas('Una hoja: «NO.». El suelo lo archiva.') && !(await logHas('Lo primero que me dice.')) && await logHas('Todas las hojas dicen 20:59. El fax también lo ha parado él.'), 'Mirar el montón: la hoja del «NO.» ([C1] 20: sin «Lo primero que me dice.») y, la 2.ª vez, las 20:59');
   await clearLog();
   await raton('coger', 'monton_hojas');
   ok(await logHas('¡Au! Una palmada en la mano. Sin papel, Teodoro se expresa así.'), 'Coger el montón sin papel: la palmada (sin papel no hay hoja que diga «no se toca»)');

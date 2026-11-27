@@ -153,7 +153,8 @@ try {
       const L = await log(G); ok(L.includes('bruno: ' + esperado), `${verbo}${item ? ' ' + item : ''} → ${id}: «${esperado}»`);
     };
     await G(() => __game.doVerb('mirar', 'aro_borja'));
-    await dice('mirar', 'aro_borja', null, 'Mi primera firma en redes. Pone «[NOMBRE]».');
+    await dice('mirar', 'aro_borja', null, 'Pone «[NOMBRE]».');                 // [C1] 20: fuera «Mi primera firma en redes.»
+    ok(!(await log(G)).some(l => l.includes('Mi primera firma')), 'aro_borja: [C1] 20 sin «Mi primera firma en redes.»');
     await dice('coger', 'aro_borja', null, 'No. Si lo cojo, publica que me lo llevo.');
     await dice('coger', 'embudo_marketing', null, 'Si lo descuelgo, el móvil de Borja lo publica.');
     await G(() => __game.giveItem('movil'));

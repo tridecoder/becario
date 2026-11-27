@@ -24,6 +24,7 @@
 > - **[N-FAX] Lo que dice el fax es una hoja:** Teodoro teclea con dos dedos sin mirar, el fax pita y sale una hoja suelta, de bandeja, con el texto en matricial; él la corta y la tiende de lado. Inserto en siete momentos; hoja corta en la sala para lo demás. Las hojas se amontonan en el suelo y al cerrar la página 7 se grapan en un cuadernillo. En el guion, «TEODORO (fax):» pasa a «HOJA (Teodoro):» (cambio global, sin tachar).
 > - **[S] Simplificación de los actos II y III** (`docs/informes/simplificacion/PROPUESTA_SIMPLIFICACION.md`, opciones A1, B1, C1 y D1, aplicadas): el hueco ya no pasa por la reunión (Maripaz atiende en el planillo aunque la reunión siga; la reunión, la tele, la estampida y el atasco pasan a opcionales); Maripaz ya no «firma» la página, la suelta; el alta de Brais la cierra Eutimio con una foto del álbum de Pilar (el kanban de Anselmo pasa a escena opcional); el D2 pide 3 de 4 (entra la R03); el D4 aguanta cuatro fallos; antes de cada duelo y en la puerta de la Sala, Bruno dice cuántas réplicas le faltan y dónde. Del recorrido canónico de 46 pasos a 42. Busca «NOTA: [S]».
 > - **[S2] Revisión de jugabilidad** (`docs/informes/simplificacion/VEREDICTO_JUEZ.md`, P1 y parte de P2 y P3, aplicadas): la N3 de la nota de gasto ya no contradice a la N2; Bruno ata la silla 112 a Pilar; la puerta de la Sala no nombra a Brais antes de tiempo; el ordenador de Gervasio se lee en el Acto III; el objetivo del CMS cuenta desde que Maripaz pide la web; líneas de apoyo (café, chicle, chaqueta, ficha, pieza, correo de Evaristo en el D4); Brais en la ventana enseña R13 y R15 si faltan; las opciones de la baja de Anselmo, solo con Brais libre. Busca «NOTA: [S2]».
+> - **[C1] Comedia: las 20 mejoras del script doctor** (`docs/informes/comedia/INFORME_SCRIPT_DOCTOR.md`, §7, aprobadas por el autor): cortes de la línea de más (remate A del D4, Pilar y la 112, el alta de Brais, el adhesivo de Maripaz, la exclusiva, el proyector, Gervasio dentro de Evaristo, «Sin Lector Medio no hay plan», «Eso no es clickbait», la autorrespuesta de Brais, el quiosco de la intro); fuera las fórmulas «No es X. Es Y.» del camino y de fuera de él; «a un metro» paga en el D4 («Por eso.»); el contador de tickets baja uno; Bruno anuncia su exclusiva y nadie levanta la vista; el «No.» de Teodoro contesta en el café de Aurora si aún no ha salido; la reunión suena sola al entrar en la Sala en el Acto II; la foto de Brais es de julio; el reloj del inserto da un tic a las 21:00 en «Benita. Tira.»; y la poda de respuestas de objeto de Bruno (lista literal en `docs/informes/comedia/PODA_APLICADA.md`). Lo viejo, tachado. Busca «NOTA: [C1]».
 > - **[S3] Retoques del autor** (`docs/informes/simplificacion/VEREDICTO_JUEZ.md`, 8a, y cuatro más): la R07 de Gervasio, a trozos, es su propio ataque (ya no empieza como la R03); con Brais en la ventana, R13 y R15 vuelven a contar como aprendibles y la nota de Bruno dice el sitio de verdad (la Redacción); Dar el álbum a Anselmo, como «Mira este álbum.», solo con Brais libre; el cartel del título y la viñeta de Aurora de los créditos, con la ropa del juego (sin texto). Busca «NOTA: [S3]».
 
 ## Cómo usar este documento
@@ -551,8 +552,10 @@ graph TD
 | táper sin nombre *(opcional)* | el de Mercados, en el Vending | regalo para Brais | sí |
 
 ### Descripciones (Mirar) y combinaciones
-- **Tarjeta de becario:** **Mirar:** Tarjeta de becario: «Bruno Pellizco». La foto es de cuando tenía 23 años. / *(con chicle)* Con chicle detrás. Es lo primero que se me pega en esta empresa. / *(sin foto)* Sin foto. Ya no la necesito: mi cara está en el organigrama.
-  - **Usar chicle con la tarjeta:** **BRUNO:** Le pego el chicle por detrás a la foto. Ahora mi cara se adhiere a cosas.
+- **Tarjeta de becario:** **Mirar:** Tarjeta de becario: «Bruno Pellizco». La foto es de cuando tenía 23 años. / *(con chicle)* Con chicle detrás. ~~Es lo primero que se me pega en esta empresa.~~ / *(sin foto)* Sin foto. Ya no la necesito: mi cara está en el organigrama.
+  - ~~**Usar chicle con la tarjeta:** **BRUNO:** Le pego el chicle por detrás a la foto. Ahora mi cara se adhiere a cosas.~~
+  - **Usar chicle con la tarjeta:** **BRUNO:** Le pego el chicle por detrás a la foto.
+  > NOTA: [C1] 20 (poda): se queda lo que pasa; se va lo que define. Lo mismo, abajo, en cada respuesta de objeto marcada «[C1] 20».
 - **Libreta de réplicas:** **BRUNO:** Mi libreta de réplicas: {n} de 16. En otra empresa esto sería un máster.
 - **Móvil**: ver *Sistemas transversales · El móvil*.
 - **Chicle:** **Mirar:** Chicle de Celestino. «Para los nervios del cierre. Y para lo que surja».
@@ -638,7 +641,8 @@ graph TD
 *Cuelga.*
 
 **BRUNO:** Vale. Tengo hasta las nueve para firmar en papel.
-**BRUNO:** Y a todo un pueblo esperando en el quiosco.
+~~**BRUNO:** Y a todo un pueblo esperando en el quiosco.~~
+> NOTA: [C1] 16: la abuela ya lo dijo («Lo he dicho en el grupo del pueblo.»).
 
 *Bruno va al torno y pasa la tarjeta. Pitido de error.*
 
@@ -771,7 +775,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **Organigrama**
 - **Mirar (1.ª vez):** Un árbol genealógico en el que todos son primos y nadie sabe quién es el abuelo.
 - **Mirar (después):** Abajo hay una casilla que pone VACANTE. Le falta una cara.
-- **Mirar (con la foto puesta):** Ahí estoy, en VACANTE. Es la primera vez que salgo en un organigrama.
+- **Mirar (con la foto puesta):** Ahí estoy, en VACANTE. ~~Es la primera vez que salgo en un organigrama.~~
 - ~~**Usar tarjeta (sin chicle):** La pongo en la casilla. Se cae. Ni mi foto quiere estar en el organigrama.~~
 - **Usar tarjeta (sin chicle):** La pongo en la casilla. Se cae. Ni mi foto quiere estar en el organigrama. // Necesito algo que pegue.
 > NOTA: [S2] Una línea detrás del chiste: apunta al chicle.
@@ -800,7 +804,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Abrir (cerrado):** Se abre con tarjeta. La mía dice «Pellizco». El torno, con razón, duda.
 - **Usar chicle:** Pegar un chicle en el torno es vandalismo. Pegarlo en el organigrama, gestión.
 - **Dar cualquier cosa:** El torno no acepta regalos. Solo credenciales. Y la mía no le convence.
-- **Empujar:** Empujar un torno es pedir permiso a gritos. · **Tirar:** Tirar de un torno es pedir perdón a gritos.
+- ~~**Empujar:** Empujar un torno es pedir permiso a gritos. · **Tirar:** Tirar de un torno es pedir perdón a gritos.~~
+> NOTA: [C1] 20 (poda): Empujar y Tirar el torno caen en las respuestas por defecto.
 - **Hablar:** Le explico quién soy en treinta segundos. A los veinte, pita.
 - **Coger:** No cabe en la mochila. Y tiene más antigüedad que yo.
 - **El torno ha visto el vídeo** _(opcional; una vez, con el torno abierto y después de la cafetera viral, al Hablar o Usar el torno)_:
@@ -919,7 +924,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **LEONCIO:** Aquí ya tenemos una IA. Herminia. Hace sola las infografías.
 **ÍÑIGO:** ¿Cuánto factura?
 **LEONCIO:** Nada. La hice yo. En tres fines de semana.
-**ÍÑIGO:** Entonces no es una IA. Es un hobby.
+~~**ÍÑIGO:** Entonces no es una IA. Es un hobby.~~
+**ÍÑIGO:** Entonces es un hobby.
+> NOTA: [C1] 7: fuera la fórmula «No es X. Es Y.».
 
 *Anselmo cruza su cinta, llega a la mesa de Infografía y da una vuelta de cinta al portátil. Rasss.*
 
@@ -981,11 +988,12 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **BRUNO:** En borradores, mi respuesta: «Poder, he podido».
   **BRUNO:** Nunca la mandé. La apunto.
   ~~**BRUNO:** Y una autorrespuesta de Brais: «Estoy fuera de la oficina desde julio».~~
-  **BRUNO:** Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».
+  ~~**BRUNO:** Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».~~
   > NOTA: [N10] Solo cambia la fecha de la autorrespuesta de Brais.
-  **BRUNO:** «Bueno, fuera no. Dentro. Muy dentro».
+  ~~**BRUNO:** «Bueno, fuera no. Dentro. Muy dentro».~~
+  > NOTA: [C1] 14: la primera lectura acaba en «Nunca la mandé. La apunto.»; la autorrespuesta de Brais queda en el «Mirar (después)».
 - ~~**Mirar (después):** Bandeja de entrada. Ramírez sigue preguntando si he podido. // Y Brais sigue fuera de la oficina. Bueno, dentro. Muy dentro.~~
-- **Mirar (después):** Bandeja de entrada. Ramírez sigue preguntando si he podido. // Y Brais sigue fuera de la oficina. Bueno, dentro. Muy dentro.
+- **Mirar (después):** Bandeja de entrada. Ramírez sigue preguntando si he podido. // Y Brais, fuera de la oficina. Bueno, dentro. Muy dentro.
 - **Mirar (después, 2.ª):** Mi sondeo de fechas para la cena: cuatro días, cero votos.
 > NOTA: [N4] [N17] El sondeo de la cena, en el monitor de Bruno: rota con el «Mirar (después)» de hoy. Es el sondeo que ha visto Íñigo. Sin la columna «Solo a la copa» (poda de ecos).
 - **Usar (sin fuentes):** Abro un documento en blanco. Me mira. Lo cierro: sin fuentes no hay pieza.
@@ -1301,7 +1309,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **Cinta de carrocero (la frontera)**
 - **Mirar:** Cinta de carrocero en el suelo. La frontera de Desarrollo. Recta, de momento. / *(tras la anexión)* Ya no hay cinta. Queda la marca del pegamento.
 - **Tirar:** **ANSELMO:** ¡Eh! Eso es infraestructura. / *(tras la anexión)* **BRUNO:** Ya no queda de qué tirar. Solo pegamento con nostalgia.
-- **Coger:** Si me llevo un trozo, Anselmo me reclama soberanía. · **Usar chicle:** No. Un chicle en una frontera es un tratado. · **Usar chaqueta:** Si la dejo en la frontera, Anselmo la envuelve. · **Empujar:** La piso. Anselmo me mira el zapato como a un paquete sin declarar.
+- **Coger:** Si me llevo un trozo, Anselmo me reclama soberanía. · ~~**Usar chicle:** No. Un chicle en una frontera es un tratado.~~ · **Usar chaqueta:** Si la dejo en la frontera, Anselmo la envuelve. · **Empujar:** La piso. Anselmo me mira el zapato como a un paquete sin declarar.
 
 **Cartel de la frontera:** **Mirar:** "DESARROLLO · A PARTIR DE AQUÍ, SOLO CÓDIGO PROPIO". // Debajo, a boli: "Y café propio". · **Coger:** Es un cartel de frontera. Si me lo llevo, me convierto en contrabando. · **Empujar:** Se tambalea y vuelve. La política de integración, igual.
 
@@ -1466,7 +1474,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 **Cuadrante de guardias** (en el corcho de la guardia web)
 - **Mirar (Acto I):** Guardias de fiestas: Nochebuena, Navidad, Nochevieja y Reyes. // Las cuatro: Pellejo.
-- **Mirar (Acto II, hasta la salida en valor):** Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000». // Es lo primero que me quitan que no quería.
+- **Mirar (Acto II, hasta la salida en valor):** Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000». ~~// Es lo primero que me quitan que no quería.~~
 - **Mirar (tras la salida en valor):** El pósit del Titulator, arrancado. Debajo, otra vez: Bruno, Bruno, Bruno, Bruno. // Vuelvo a tener las cuatro guardias. Es lo que tiene constar.
 - **Usar el rotulador** _(tras la salida en valor, con Brais en la Redacción; una vez)_:
   **BRUNO:** Tacho «Bruno» en Reyes y pongo «Brais».
@@ -1558,7 +1566,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - Si hay una hazaña sin titular, la titula (ver *Sistemas transversales*).
 - **La tercera vez — camino principal**: *plano detalle de la pantalla: el titular del Ibex tiembla, se rompe y queda en rojo:*
   **TITULATOR:** AYÚDAME ESTOY EN EL ARMARIO 27
-  **BRUNO:** Un titular pidiendo socorro. Con número de armario. Eso no es clickbait.
+  ~~**BRUNO:** Un titular pidiendo socorro. Con número de armario. Eso no es clickbait.~~
+  **BRUNO:** Un titular pidiendo socorro. Con número de armario.
+  > NOTA: [C1] 13: el chiste lo cierra el «Alucinaciones.» de Íñigo.
   **ÍÑIGO (si está):** Alucinaciones. Es normal en modelos tan avanzados.
 - **Después, cada Mirar par** (hasta que aparece Brais):
   **TITULATOR:** AYÚDAME ESTOY EN EL ARMARIO 27
@@ -1607,7 +1617,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **ÍÑIGO:** Siguiente.
 - **▸** ¿Usted va a despedir a alguien esta noche? _(una vez)_
   **ÍÑIGO:** Yo no recorto personas, Vacante.
-  **ÍÑIGO:** Recorto la distancia entre las personas y la puerta.
+  ~~**ÍÑIGO:** Recorto la distancia entre las personas y la puerta.~~
+  > NOTA: [C1] 19: sola da más miedo.
 - **▸** ¿Y si en la Reunión de Dirección dicen que no? _(una vez)_
   **ÍÑIGO:** El Lector Medio nunca dice que no. Lleva tres semanas asintiendo.
 - **▸** ¿Y el de Controlling? _(una vez)_
@@ -1654,7 +1665,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Mirar / Usar** (sin Gervasio delante):
   **BRUNO:** Enviados. Gervasio a Teodoro: "Me consta que esto ya lo hablamos".
   **BRUNO:** Teodoro, por fax escaneado: "¿En qué acta consta?".
-  **BRUNO:** No hay respuesta. Gervasio no ha escrito un acta en su vida.
+  ~~**BRUNO:** No hay respuesta. Gervasio no ha escrito un acta en su vida.~~
+  **BRUNO:** Sin respuesta.
+  > NOTA: [C1] 15: lo de que Gervasio no escribe actas lo dice Aurora en el Acto III.
 - ~~**Mirar (con Gervasio delante):** Con Gervasio delante, leerle el correo sería periodismo de investigación.~~
 - **Mirar (con Gervasio delante, Actos I-II):** Con Gervasio delante, leerle el correo sería periodismo de investigación.
 > NOTA: [S2] En el Acto III Gervasio guarda la puerta de la Sala, no su mesa: el ordenador se lee (la pista de R07 manda aquí).
@@ -1793,7 +1806,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Usar el boli muerto:** **GERTRUDIS:** NO RECOJO CADÁVERES: PRUEBE EN SECRETARÍA.
 - **Usar / Dar el táper:** **GERTRUDIS:** NO SIRVO PARA LLEVAR. TENGO UN NOMBRE QUE MANTENER.
 - **Usar / Dar otra cosa:** **GERTRUDIS:** E-46: ESO NO ES UN CAFÉ.
-- **Empujar / Tirar:** Ni la rozo. En la pantalla ya pone: «ANOTADO». · **Coger:** Pesa lo que un convenio colectivo. · **Abrir:** La abro. Dentro, un pósit: «Si lees esto, salúdala. — C.» · **Cerrar:** Ya está cerrada. Abierta, solo con buenas palabras. · **Usar:** Pulso el botón del café. Me mira y espera a que la salude.
+- **Empujar / Tirar:** Ni la rozo. En la pantalla ya pone: «ANOTADO». · ~~**Coger:** Pesa lo que un convenio colectivo.~~ · **Abrir:** La abro. Dentro, un pósit: «Si lees esto, salúdala. — C.» · **Cerrar:** Ya está cerrada. Abierta, solo con buenas palabras. · **Usar:** Pulso el botón del café. Me mira y espera a que la salude.
 
 **Al entrar con el CMS vivo** (Acto II, una vez, si la cafetera ya fue viral):
 **GERTRUDIS:** E-53: SE HA IDO EL PÚBLICO. VUELVO A SER UNA CAFETERA.
@@ -1811,7 +1824,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **▸** ¿Y cuáles son los siguientes pasos? _(una vez)_
   **FERMÍN:** ¡AQUÍ NO! ¡ESTO ES EL VENDING!
   *Se le cae un táper. Huye corriendo por el arco.*
-  **BRUNO:** Lo adopto. Es lo primero que tengo a mi cargo.
+  ~~**BRUNO:** Lo adopto. Es lo primero que tengo a mi cargo.~~
+  **BRUNO:** Lo adopto.
+  > NOTA: [C1] 20 (poda): el tic «Es lo primero que…» se queda en cuatro sitios: «Es el primero que me lo pregunta.», «Primera silla en seis años.», «RECHAZADO, en la frente. Mi primer documento oficial.» y «Es el primer sitio de la casa donde consto entero.» (y en los que son trama o casa: ver `PODA_APLICADA.md`).
 - **▸** Nada. Siga haciendo cola. _(salida)_
   **FERMÍN:** Eso hago. Desde la hora de comer.
 
@@ -1909,6 +1924,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- catacumba.js · dialogs.aurora A_CAFE -->
 **AURORA:** Gracias, criatura. Este café está mal escrito, pero se entiende.
 **BRUNO:** Aurora, quiero firmar en papel. Mañana.
+*Si Bruno aún no le ha hablado a Teodoro: Teodoro, sin mirar, pone dos dedos en el fax. Sale la hoja (inserto).*
+**HOJA (Teodoro):** No.
+**BRUNO:** Me ha contestado por fax. A un metro.
+> NOTA: [C1] 11: la presentación de Teodoro (ver *Teodoro y su fax*) se recoloca aquí si aún no ha salido: contesta a la frase de Bruno. Sin texto nuevo. Si ya salió, no se repite; y después, hablarle a Teodoro sin papel va directo al «EN MEMORIA».
 **AURORA:** Para firmar hacen falta tres cosas: hueco, fuente y firma.
 **AURORA:** Toma la ficha de la página 7. Ahí lo tienes todo, en casillas.
 *Le pone su sello en la esquina y le da la ficha (`ficha_pagina_7`).*
@@ -2039,9 +2058,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Dar el boli muerto:** **AURORA:** No me lo devuelvas. A los muertos no se les corrige.
 - **Dar el correo de Evaristo:** **AURORA:** Ya lo he leído. Está perfecto. Guárdalo.
 - **Dar otra cosa:** **AURORA:** Eso no lleva tilde ni la necesita. No me interesa.
-- **Empujar:** Ni se me ocurre. Me corregiría la postura. · **Tirar:** Tirarle del boli del moño es quitarle la espoleta a una granada.
+- **Empujar:** Ni se me ocurre. Me corregiría la postura. · ~~**Tirar:** Tirarle del boli del moño es quitarle la espoleta a una granada.~~
 - **Murmullos:** **AURORA:** «Detrás mío». Ha dicho «detrás mío». En esta planta. · **AURORA:** Una tilde. Solo pido una tilde. · **AURORA:** Por esa puerta entra la web. No se limpia los pies.
-- **Tras leer en el móvil algún «RV:» de Tadeo, una vez:** **AURORA:** Dos exclamaciones de cierre y ninguna de apertura. · **AURORA:** Eso no es entusiasmo, criatura. Es inglés.
+- **Tras leer en el móvil algún «RV:» de Tadeo, una vez:** **AURORA:** Dos exclamaciones de cierre y ninguna de apertura. · **AURORA:** ~~Eso no es entusiasmo, criatura. Es inglés.~~ Eso es inglés, criatura.
+  > NOTA: [C1] 19: fuera la fórmula.
 
 ##### Teodoro y su fax
 <!-- catacumba.js · hablarTeodoro, dialogs.teodoro (T0) -->
@@ -2056,6 +2076,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Rrrac. La mano de Teodoro tiende la hoja hacia la cámara, sin girar la cabeza. Se enciende la luz roja: SIN PAPEL. Fin del inserto. La hoja cae al suelo, junto a la mesa: el primer papel del montón.*
 **BRUNO:** Me ha contestado por fax. A un metro.
 *(Acto I, antes del café:)* **BRUNO:** Aurora señala su cartel. Aquí nadie me habla sin requisitos.
+> NOTA: [C1] 11: si Bruno da el café a Aurora antes de hablarle a Teodoro, esta presentación sale allí (el «No.» contesta a «Aurora, quiero firmar en papel. Mañana.»), sin la pregunta de Bruno ni el cartel de Aurora, y aquí ya no sale.
 > NOTA: [N-FAX] Escena nueva (de N1_FAX): fija la regla del personaje (teclea, pita, sale la hoja, te la tiende sin mirarte) y el problema del papel en un solo golpe. Sustituye a la primera vez de «Hablar sin papel». [N17] Fuera «Y era la última hoja. La ha gastado en decirme que no.»: el «No.» y el piloto lo cuentan, y desaparece el eco con la pista de la abuela de la nota de gasto, que no se toca. Bandeja, no rollo.
 
 **Hablar sin papel en el fax** (cada intento queda «pendiente de respuesta», hasta tres):
@@ -2069,6 +2090,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - *«EN MEMORIA: 3», y las siguientes:* **BRUNO:** Tres. Ya me debe una conversación entera.
 - ~~*Dar o Usar algo sin papel:* **BRUNO:** Teclea una respuesta. El fax pita. Sin papel, Teodoro es un mimo.~~
 - *Dar o Usar algo sin papel:* **BRUNO:** Sin papel, Teodoro es un mimo.
+> NOTA: [C1] 20 (poda): se queda, aunque define: es la única respuesta de Dar o Usar algo con Teodoro sin papel (orienta: falta papel).
 > NOTA: [N-FAX] El contador de la pantallita (de N2_FAX) explica por qué en el Acto II salen de golpe las respuestas atrasadas. Las líneas de Bruno que contaban lo que ahora se ve («Teclea. Pita…») se quitan. «Sin papel, Teodoro es un mimo.» se queda como línea; Teodoro no hace el gesto de arrancar una hoja que no existe. La de Aurora del Acto II se queda («Sin papel no habla…»), en lugar de la de Bruno de ese intento.
 
 **Árbol de Teodoro** (con papel en el fax)
@@ -2148,10 +2170,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 > NOTA: [N-FAX] El «Mirar» dice la cifra de la memoria (de N2_FAX). Sale el estado «imprimiendo» del objeto (los 2 px de papel): lo sustituye la hoja.
 - **Mirar (con papel):** Tiene papel. Teodoro lo mira como quien mira a un hijo que vuelve. // Tres teclas de marcación rápida: 1 BENITA, 2 ADMINISTRACIÓN, 3 CONTROLLING.
 - **Usar las copias rechazadas** → el fax vomita la tarde (Acto II). **Usar la pieza** → las tres teclas (Acto II).
-- **Usar la ficha:** La ficha no se faxea. Se sella. · **Usar café:** Teodoro me mira. El fax me mira. Los dos han visto cosas peores. · **Usar el manual:** Página 9: respuesta automática. La guardo para cuando conteste él. · **Usar el fax de F.P.:** Devolverle a un fax su propio fax es de mala educación. · **Usar la fotocopia:** ¿Faxear una fuente? Mañana sale en otro periódico. · **Usar el boli muerto:** Un boli muerto en un fax. Ni con eso se queja. · **Usar el táper:** Eso no se faxea, y vacío todavía menos.
+- **Usar la ficha:** La ficha no se faxea. Se sella. · **Usar café:** Teodoro me mira. El fax me mira. Los dos han visto cosas peores. · **Usar el manual:** Página 9: respuesta automática. La guardo para cuando conteste él. · ~~**Usar el fax de F.P.:** Devolverle a un fax su propio fax es de mala educación.~~ · **Usar la fotocopia:** ¿Faxear una fuente? Mañana sale en otro periódico. · **Usar el boli muerto:** Un boli muerto en un fax. Ni con eso se queja. · **Usar el táper:** Eso no se faxea, y vacío todavía menos.
 - **Usar:** Pulso un botón. Me contesta «SIN PAPEL» con más énfasis. / *(con papel)* Tres teclas. Sin nada que enviar, cualquiera de ellas es una grosería.
 - **Abrir:** Abro la bandeja. Vacía. Queda la marca de un papel que estuvo. / *(con papel)* Dentro, mi nota de gasto rechazada. Por fin sirve para algo.
-- **Coger:** Pesa lo que pesa una década. · **Hablar:** Le hablo al fax. Teodoro lo considera una grosería.
+- ~~**Coger:** Pesa lo que pesa una década.~~ · **Hablar:** Le hablo al fax. Teodoro lo considera una grosería.
 
 ##### Objetos de la Redacción de papel
 <!-- catacumba.js · objects -->
@@ -2171,7 +2193,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Coger (otra vez):** **AURORA:** Los demás están vivos; por eso no los presto.
 - **Usar:** Pruebo uno en la mano. Me corrige la línea de la vida.
 
-**Teléfono rojo:** **Mirar:** Línea directa con la rotativa, en el polígono. // Teodoro la usa para hablar de sentimientos. · **Usar / Coger (con papel):** **HOJA (Teodoro):** Ese teléfono no se toca. Es nuestro. / *(sin papel)* **BRUNO:** ¡Au! Una palmada en la mano. Sin papel, Teodoro se expresa así. · **Hablar:** Digo «¿hola?». La rotativa no me conoce. Solo contesta a Teodoro. · **Tirar:** Tirar del cable del teléfono rojo es cortarle la línea a una pareja.
+**Teléfono rojo:** **Mirar:** Línea directa con la rotativa, en el polígono. // Teodoro la usa para hablar de sentimientos. · **Usar / Coger (con papel):** **HOJA (Teodoro):** Ese teléfono no se toca. Es nuestro. / *(sin papel)* **BRUNO:** ¡Au! Una palmada en la mano. Sin papel, Teodoro se expresa así. · **Hablar:** Digo «¿hola?». La rotativa no me conoce. Solo contesta a Teodoro. · ~~**Tirar:** Tirar del cable del teléfono rojo es cortarle la línea a una pareja.~~
 
 ~~**Tipómetro:** **Mirar:** Un tipómetro, la regla de medir texto. Teodoro no se lo quita ni para dormir. · **Coger (con papel):** **TEODORO (fax):** Toca eso y te mido. Un metro setenta. No cabes. *(sin papel: la palmada)* · **Usar:** No sé medir en cíceros. En la web medimos en clics y en disgustos. · **Empujar:** Lo empujo un centímetro. Teodoro lo devuelve a su sitio. Exacto.~~
 **Tipómetro:** **Mirar:** Un tipómetro, la regla de medir texto. Teodoro no se lo quita ni para dormir. · **Coger (con papel):** **HOJA (Teodoro):** Toca eso y te mido. Un metro setenta. No cabes. *(sin papel: la palmada)* / *(con la pieza sin cortar)* **HOJA (Teodoro):** Coger, no. Usar, sí. Encima de tu pieza. · **Usar:** No sé medir en cíceros. En la web medimos en clics y en disgustos. / *(con la pieza sin cortar)* → la escena del corte (ver *II.8*). · **Usar la pieza con el tipómetro** → la escena del corte — **camino principal**. · **Empujar:** Lo empujo un centímetro. Teodoro lo devuelve a su sitio. Exacto.
@@ -2210,7 +2232,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 > NOTA: [N15] Objeto nuevo (de N2_RECORTE): donde acaban las ocho de abajo.
 
 **Montón de hojas** (en el suelo, junto a la mesa de Teodoro; crece con cada hoja de la noche)
-- **Mirar:** *(una hoja)* Una hoja: «NO.». Lo primero que me dice. El suelo lo archiva. / *(montón)* Toda la conversación de esta noche. En el suelo. Archivada.
+- **Mirar:** *(una hoja)* Una hoja: «NO.». ~~Lo primero que me dice.~~ El suelo lo archiva. / *(montón)* Toda la conversación de esta noche. En el suelo. Archivada.
 - **Mirar (2.ª):** Todas las hojas dicen 20:59. El fax también lo ha parado él.
 - **Mirar (con hojas de Begoña):** Tres hojas iguales de Administración. Hasta por fax, por triplicado.
 - **Coger:** **HOJA (Teodoro):** Eso es el archivo. No se toca.
@@ -2461,7 +2483,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **BRUNO:** (Administración) «Original. Duplicado. Triplicado. Original...»
   **BRUNO:** (Despachos) «Amarillo, prescindible. Verde, prescindible pero barato...»
   **BRUNO:** (Vestíbulo) «¡Ibersideral entra por la banda!». También narra para el sótano. *(Acto I; desde el Acto II, en su lugar:)*
-  **BRUNO:** Por la rejilla: «¡Vacante encara la planta 2! ¡Atención, que va!». // Me retransmiten hasta el sótano. Es mi primera cobertura nacional.
+  **BRUNO:** Por la rejilla: «¡Vacante encara la planta 2! ¡Atención, que va!». // Me retransmiten hasta el sótano. ~~Es mi primera cobertura nacional.~~
   **EUTIMIO:** Lo sé desde el chicle.
   **BRUNO:** (Desde el 27) Ñiiic, ñiiic. Alguien mastica. // ...Eso no viene de arriba. *(Acto III:)* (Desde el 27) Alguien teclea. Se equivoca. Vuelve atrás. *(con Brais encontrado:)* (Desde el 27) La matricial. Y Brais, tarareando un titular. *(con Brais libre:)* (Desde el 27) Nada. Solo la matricial, imprimiendo por respeto.
   **BRUNO:** (Vending) «...Buenas noches.» Una voz de mujer, muy bajita. // Alguien más saluda a Gertrudis.
@@ -2514,10 +2536,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 ##### Árbol: Gervasio en la reunión
 <!-- sala_amazonas.js · dialogs.gervasio_reunion (GV_REUNION) -->
 
-*La primera vez:*
+*La primera vez (y, si Bruno no le ha hablado aún, al entrar por primera vez en la Sala en el Acto II, sin abrir el árbol):*
+> NOTA: [C1] 17: con la reunión en marcha, la primera entrada del Acto II la hace sonar sola (Gervasio, Maripaz si está antes del D1, Rogelio). Sin texto nuevo. Al hablarle después, ya «Seguimos en el punto tres. Se avanza.». Si Bruno ya le habló en el Acto I, no se repite.
 **GERVASIO:** Estamos en el punto tres. Desde marzo. Se está... se avanza.
 ~~**MARIPAZ (si está):** Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.~~
-**MARIPAZ (si está, antes del D1):** Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.
+**MARIPAZ (si está, antes del D1; solo al hablarle a Gervasio, una vez; al entrar en la Sala no suena):** Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.
 **MARIPAZ (si está y el CMS sigue caído):** Siestatón se va a la web. Si la web publicara.
 **ROGELIO:** ¿Sigue siendo marzo?
 *Las siguientes:* **GERVASIO:** Seguimos en el punto tres. Se avanza.
@@ -2665,7 +2688,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **Árbol de Maripaz (Sala)**
 - **▸** Siestatón no ha confirmado la página 7. _(hasta ganar) — camino principal_
   *La primera vez:*
-  **MARIPAZ:** ¿Ocho meses sin confirmar? Eso no es un cliente, cariño. Es un exnovio.
+  ~~**MARIPAZ:** ¿Ocho meses sin confirmar? Eso no es un cliente, cariño. Es un exnovio.~~
+  **MARIPAZ:** ¿Ocho meses sin confirmar?
+  *Mira la tableta.*
+  **MARIPAZ:** ...Ocho meses.
+  > NOTA: [C1] 8: el arranque, sin chiste.
   **MARIPAZ:** Los paso a la web, que allí cabe todo. Pero alguien tiene que llamarles.
   *Con el CMS caído (y cada vez que se le pregunte mientras siga caído), aquí acaba:*
   **MARIPAZ:** Aunque la web no publica desde las cuatro.
@@ -2705,7 +2732,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Se levanta; debajo, el planillo: lo dobla y se lo da a Bruno, que lo mete en la ficha.*
 **MARIPAZ:** Hueco libre: veintitrés líneas. Impar, y sin faldón.
 *Al pasar por detrás de Bruno, le pega en la mochila un adhesivo «SU ANUNCIO AQUÍ» (golpe de mazo).*
-**MARIPAZ:** Y esto, por las molestias. Tenías la espalda desaprovechada.
+~~**MARIPAZ:** Y esto, por las molestias. Tenías la espalda desaprovechada.~~
+> NOTA: [C1] 5: el adhesivo, en silencio (sin globo): lo descubren Yoli («...Pues convierte.»), Gervasio y Aurora.
 **MARIPAZ:** Y llévate mi rotulador de objetivos. Lo que pintes, lo cobro como espacio.
 *Lo saca del bolso: es el del termómetro de Marketing, con un trozo de cordel. Bruno recibe el **rotulador de objetivos**.*
 *Si Bruno había perdido antes:* **MARIPAZ:** Y quitad el ronquido de la espera. Me lo ha chivado el becario.
@@ -2880,7 +2908,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Mirar (después, rota):** En pantalla: «Programado: lunes, 9:00. Feliz lunes, [NOMBRE].» / En pantalla: «Programado: viernes. Cerramos semana con [LOGRO].» / En pantalla: «Programado: domingo. Desconectar también es [VALOR].»
 - **Mirar (con la página 7 cerrada, una vez):**
   **MÓVIL DE BORJA:** Publicando: Exclusiva en la página 7, por [NOMBRE]. Emoji de fuego.
-  **BRUNO:** Mi primera firma en redes. Pone «[NOMBRE]».
+  ~~**BRUNO:** Mi primera firma en redes. Pone «[NOMBRE]».~~
+  **BRUNO:** Pone «[NOMBRE]».
 - **Hablar (1.ª):**
   **BRUNO:** ¿Hola?
   **MÓVIL DE BORJA:** Publicando: «¿Hola?». Emoji de fuego.
@@ -2909,7 +2938,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **BRUNO:** Contesta el Titulator: «Lo sé. Me lo ha contado ella. Se llama Brais».
   **BRUNO:** Tadeo no lo ha leído. Yo sí.
   **BRUNO:** «RV: La IA dice que nuestra web se mueve mucho al cargar». // «Propongo atornillarla». // «He pedido presupuesto a Ferretería Hermanos Tornillo».
-  **BRUNO:** «RV: La IA dice: cargar las cosas solo cuando hacen falta». // «Propongo aplicarlo a las reuniones». // Es lo primero sensato que leo hoy. Lo ha escrito una máquina.
+  **BRUNO:** «RV: La IA dice: cargar las cosas solo cuando hacen falta». // «Propongo aplicarlo a las reuniones». ~~// Es lo primero sensato que leo hoy. Lo ha escrito una máquina.~~
 - **Cerrar:** *(Acto I)* **BRUNO:** Lo cierro. Se abre solo. · **TADEO (portátil):** «He detectado que querías cerrarme. ¿Te ayudo a cerrarme?». / *(Acto II)* **BRUNO:** Lo cierro. Antes de apagarse, reenvía: «RV: Me han cerrado». / *(Acto III, se queda cerrado)* **BRUNO:** Lo cierro. Silencio. Toda la planta suspira. // Ahora reenvía desde la impresora de la tercera. // Pantalla de la impresora: «ATASCO EN BANDEJA DE SALIDA».
 - **Mirar (cerrado):** Cerrado. // Se oye la moqueta. · **Cerrar (ya cerrado):** Ya está cerrado. Por fin descansa.
 - **Abrir:** Ya está abierto. Nunca se ha cerrado. Su bandeja de salida, tampoco. / *(cerrado)* Mejor no. Ahora está en paz. La impresora, no.
@@ -3337,8 +3366,12 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 2. *(Opcional)* jugar con el **titulador** de Yoli (Usar su monitor, darle la pieza o «¿Me dejas tu titulador?»). Si Bruno saca un titular mejor que el suyo, Yoli le pega un pósit con el mejor en la pieza (Aurora lo tachará).
 
 ##### Escena: escribir la exclusiva
-**BRUNO:** Lo escribo fuera del CMS: ahí dentro vive el Titulator.
+~~**BRUNO:** Lo escribo fuera del CMS: ahí dentro vive el Titulator.~~
 **BRUNO:** Treinta y una líneas. Sin adjetivos. Bueno, con uno.
+*Se levanta. Mira a la Redacción.*
+**BRUNO:** Tengo una exclusiva.
+*Nadie levanta la vista. Uno de la guardia sigue tecleando.*
+> NOTA: [C1] 6: la primera línea repetía a Aurora; la única que contesta es Herminia, midiendo (la escena de abajo, la primera vez).
 
 ##### Escena: Herminia mide la pieza (la primera vez)
 *Pitido. Entre la cinta, la pantalla de Herminia se enciende.*
@@ -3572,7 +3605,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **BRAIS:** Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.
 **BRAIS:** Y Eutimio no da de alta a nadie sin foto.
 > NOTA: [S] B1: dos líneas nuevas: su alta es un ticket de Sistemas, no un pósit del tablero.
-**BRAIS:** Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.
+~~**BRAIS:** Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.~~
+*Bruno levanta el móvil.*
+**BRAIS:** De julio. El ticket es de julio.
+**BRAIS:** Solo salgo de fondo, en las de Eventos.
+> NOTA: [C1] 12: la foto es el obstáculo, por burocracia: arregla el señuelo del móvil. Y Usar el móvil con Brais, en el armario, después: ver abajo.
 ~~**BRAIS:** Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:04».~~
 **BRAIS:** Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».
 > NOTA: [N5] [N17] Solo cambia la hora: la de la Reunión (ver la nota de coherencia en *Eventos*).
@@ -3625,7 +3662,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 **Otras respuestas de Brais (en el armario):**
 - **Mirar:** Brais, alias Titulator 3000. Sudadera, ojeras y migas de bocadillo de máquina.
-- **Dar café:** **BRAIS:** ¿Café? Gracias. Pero lo que necesito es un táper. · **Dar el álbum:** **BRAIS:** Ahí salgo. Al fondo. Siempre al fondo. Es mi encuadre.
+- **Dar café:** **BRAIS:** ¿Café? Gracias. Pero lo que necesito es un táper. · **Dar el álbum:** **BRAIS:** Ahí salgo. Al fondo. Siempre al fondo. Es mi encuadre. · **Usar el móvil:** **BRAIS:** De hoy no le vale. El ticket es de julio.
 - **Dar otra cosa:** **BRAIS (en titular):** ¿ES COMIDA? · **BRAIS:** ...No. Pues gracias igual.
 - ~~**Empujar:** No. Bastante empujado está. Lleva cuatro meses en un armario. · **Tirar:** No puedo sacarlo a tirones. Su baja es un pósit. Y el pósit es de Anselmo.~~
 - **Empujar:** No. Bastante empujado está. Lleva cuatro meses en un armario. · **Tirar:** No puedo sacarlo a tirones. Su alta es un ticket, y el ticket es de Eutimio.
@@ -3645,9 +3682,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Pausa.*
 **EUTIMIO:** ...Ya está. No es para tanto.
 **EUTIMIO:** Es lo mejor que me ha pasado en la vida.
+*El contador LED de tickets baja uno. Eutimio lo mira. Bruno lo mira.*
 *Le da el **ticket nº 1**.*
-**BRUNO:** «Ticket nº 1: Alta becario Brais. CERRADO.»
-**BRUNO:** Baja como Titulator. Alta como becario.
+~~**BRUNO:** «Ticket nº 1: Alta becario Brais. CERRADO.»~~
+~~**BRUNO:** Baja como Titulator. Alta como becario.~~
+> NOTA: [C1] 3: Bruno ya no lee el ticket encima de Eutimio. El contador solo ha subido en toda la noche: baja uno, sin línea.
 **EUTIMIO:** El álbum, de vuelta. La foto se queda en el ticket.
 *Eutimio vuelve a lo suyo. Brais sale del armario y se va al ascensor: sube a la ventana de la Redacción (`ruben_libre`).*
 > NOTA: [S] B1: la escena nueva, casi toda con líneas que ya existían (las de Eutimio al abrir su árbol con Brais libre; las de Bruno con el ticket, que antes salían en el ascensor de la Redacción). Dos líneas nuevas de Eutimio. Fuera: «No subo. Nunca subo. Eutimio.», «Eutimio ha mandado primero el papeleo. Es el procedimiento.» y «El tablero va conectado al registro de Eutimio.».
@@ -3758,9 +3797,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **BRUNO:** Con Brais sentado encima. Cuatro meses.
   *Pausa. Pilar mira la cruz vacía.*
   **PILAR:** ...Entonces se sentó.
-  **PILAR:** Una silla de Eventos ocupada es un asistente. Y un asistente consta.
+  ~~**PILAR:** Una silla de Eventos ocupada es un asistente. Y un asistente consta.~~
   *Cuenta con el dedo: las filas, la puerta, el ascensor, el sótano.*
-  **PILAR:** ¡CIENTO DOCE! ¡Vuelvo a ser persona!
+  ~~**PILAR:** ¡CIENTO DOCE! ¡Vuelvo a ser persona!~~
+  **PILAR:** Ciento doce.
+  > NOTA: [C1] 2: bajito, después de una noche diciendo «ciento once».
   *Apaga la trituradora con el pie. Le da el álbum.*
   **PILAR:** Llévatelo. Que conste que ha venido.
   **BRUNO:** Si sale bien, igual te quedas sin ponente.
@@ -4004,7 +4045,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **GERVASIO:** ...¿Yo? Asignado a ti. El acta, digo.
 *Bruno escribe en la libreta, despacio.*
 **BRUNO:** «Acuerdos: uno, perder un duelo». Ya está. Mi primera acta. *(2.ª y siguientes:* **BRUNO:** «Acuerdos: uno, perder otro duelo». Mi segunda acta. Ya tengo archivo.*)*
-**GERVASIO:** Un acta escrita por un becario no es un acta. Es un diario.
+~~**GERVASIO:** Un acta escrita por un becario no es un acta. Es un diario.~~
+**GERVASIO:** Eso es un diario.
+> NOTA: [C1] 19: fuera la fórmula (el titular ya dice «DIARIOS»).
 
 #### III.6 · Sala Amazonas: el clímax (planta 1)
 <!-- content/escenas/climax.js · climaxEntrada, duelInigo, heroeDeLaComa, climaxEmpujon; sala_amazonas.js · update (megafonía) -->
@@ -4020,12 +4063,16 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **ÍÑIGO:** Siguiente.
 **ÍÑIGO:** Siguiente.
 **ÍÑIGO:** Perfecto. La 247, como veis, tiene mucho recorrido.
-**BRUNO:** El proyector se colgó en la 247 hace tres semanas.
+~~**BRUNO:** El proyector se colgó en la 247 hace tres semanas.~~
+> NOTA: [C1] 9: explicaba el «Siguiente. Siguiente.».
 **ÍÑIGO:** ...y en la fase 3, el papel pasa a ser un recuerdo de marca.
 **ÍÑIGO:** ¿Vacante? Esto es una Reunión de Dirección. Los becarios no tienen voz.
 **BRUNO:** Pero tienen correo.
 *Saca el móvil.*
 **BRUNO:** Respondo a todos.
+**ÍÑIGO:** Estoy a un metro, Vacante.
+**BRUNO:** Por eso.
+> NOTA: [C1] 4: dos líneas nuevas (la primera vez): el «a un metro» de la casa (Teodoro, Maripaz), ahora en boca de Bruno.
 **ÍÑIGO:** Perfecto. Te lo pongo por escrito.
 *Las siguientes veces:* **ÍÑIGO:** Siguiente. · **BRUNO:** Respondo a todos. · **ÍÑIGO:** Perfecto. Te lo pongo por escrito.
 *Reintento, hablándole:* **ÍÑIGO:** Siguiente. · **BRUNO:** Respondo a todos. Otra vez. · **ÍÑIGO:** Perfecto. Te lo pongo por escrito.
@@ -4037,7 +4084,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Si Brais no está en la sala, entra por la puerta.*
 **BRAIS:** Hola. Soy la inversión.
 **ÍÑIGO:** ...Eso es una alucinación.
-**BRAIS:** No. Es un becario. Es más barato, pero se nota.
+~~**BRAIS:** No. Es un becario. Es más barato, pero se nota.~~
+*Brais saluda con la mano.*
+> NOTA: [C1] 1: el remate acaba en el callback del «Alucinaciones.» de Íñigo.
 
 **Remate B — el acta** (a los 4):
 **ÍÑIGO:** Esto ya lo ha decidido la Reunión de Dirección.
@@ -4050,7 +4099,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Pulsa «Enviar». Cuatro plins. Aviso: «De: Evaristo Salvedad · Asunto: Una coma». Suena el teléfono de conferencias: CONTROLLING.*
 **EVARISTO (por el altavoz):** Buenas noches. Una cosita. Muy pequeña.
 **ÍÑIGO:** ¿Evaristo? ¿Otra vez?
-**GERVASIO:** El que llama. De mis tres móviles, uno es para no cogerle.
+~~**GERVASIO:** El que llama. De mis tres móviles, uno es para no cogerle.~~
+> NOTA: [C1] 10: apilado dentro del monólogo de Evaristo.
 **EVARISTO (por el altavoz):** Cláusula 12: punto de miles y coma decimal. «48,000» son 48 euros.
 **ÍÑIGO:** ¡Es formato internacional! ¡Lo entiende todo el mundo!
 **EVARISTO (por el altavoz):** Cláusula 13: ley española. Lo oscuro, contra quien lo escribe.
@@ -4103,7 +4153,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **ÍÑIGO:** ...¿Y quién ha validado la fase 1?
 *Silencio largo; alguien deja de teclear.*
 **GERVASIO:** Diecinueve años y nadie lo había preguntado.
-**ÍÑIGO:** Sin Lector Medio no hay plan. Era toda mi muestra.
+~~**ÍÑIGO:** Sin Lector Medio no hay plan. Era toda mi muestra.~~
+**ÍÑIGO:** Era toda mi muestra.
 *Saca su matriz 2x2. Se busca. Se encuentra.*
 **ÍÑIGO:** «Prescindible. Caro.»
 **ÍÑIGO:** Es la primera vez que la matriz me pone en algún sitio.
@@ -4119,9 +4170,11 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **BEGOÑA:** Con lo que nos deben hay para un contrato.
 **BRAIS:** ¿Con táper?
 **BEGOÑA:** Con ticket.
-*Inserto en una esquina: la Redacción de papel, Teodoro al teléfono rojo. Aurora, de pie a su lado.*
+*Inserto en una esquina: la Redacción de papel, Teodoro al teléfono rojo. Aurora, de pie a su lado. En la pared, el reloj de las 20:59.*
 **AURORA:** Tira, Teodoro.
+*El reloj da un tic: 21:00.*
 **TEODORO (por el teléfono rojo):** Benita. Tira.
+> NOTA: [C1] 18: el gag visual, sin línea. Solo ese reloj: los demás de la casa siguen en las 20:59. La cadena final no cambia.
 *Retumba la rotativa. Tiemblan los botellines.*
 **BRAIS:** ¿Eso que suena es el papel?
 **BRUNO:** Eso es el papel.
@@ -4464,6 +4517,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 #### La hora
 <!-- content/pistas.js · horaMovil -->
+> NOTA: [C1] 18: una excepción, sin línea: en el inserto de «Benita. Tira.» el reloj de la Redacción de papel da un tic a las 21:00. Todos los demás siguen en las 20:59.
 *Los relojes del edificio están parados en las 20:59 (es un chiste recurrente: el de Teodoro, la hoja de reservas, la etiqueta del titulador). La hora del móvil avanza por hitos:* 18:30 (inicio) → 18:41 (torno) → 18:48 (silla) → 18:55 (Gertrudis) → desde 19:07 (Acto II; sube unos minutos con cada casilla, el CMS y el recorte, hasta 20:17) → 20:22 (Acto III) → 20:31 (Brais encontrado) → 20:44 (Brais libre) → 20:53 (acta) → 20:59 (clímax) → 21:00 (el empujón: «Benita. Tira.»).
 
 ### La abuela: las pistas

@@ -174,7 +174,7 @@ try {
   ok(iRV1 >= 0, `el RV1 está en la bandeja (${opts.length - 1} correos)`);
   await G(i => __game.chooseDialog(i), iRV1);
   await page.waitForFunction(() => !!__game.game.choice && __game.game.choice.options.includes('Volver'));
-  ok(await logHas(AU1) && await logHas('Eso no es entusiasmo, criatura. Es inglés.'), 'leer el RV1 en el Papel → Aurora dice su par en ese momento');
+  ok(await logHas(AU1) && await logHas('Eso es inglés, criatura.') && !(await logHas('Eso no es entusiasmo')), 'leer el RV1 en el Papel → Aurora dice su par en ese momento ([C1] 19: «Eso es inglés, criatura.»)');
   ok(await G(k => __game.game.state.flags[k], KEY) === 1, 'el par queda gastado (mismo contador que el ambiente)');
   await G(() => __game.chooseText('Volver'));
   await page.waitForFunction(() => !!__game.game.choice && __game.game.choice.options.includes('Guardar el móvil'));

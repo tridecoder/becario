@@ -61,7 +61,7 @@ async function teclearSinPapel(api, ms = 500) {
 /** Dar o Usar algo sin papel (respuesta corta). */
 async function sinPapel(api) {
   await teclearSinPapel(api);
-  await api.say('Sin papel, Teodoro es un mimo.');
+  await api.say('Sin papel, Teodoro es un mimo.');   // [C1] 20: se queda (orienta: es lo único que dice Dar/Usar sin papel)
 }
 /** Sin papel, a Teodoro solo le queda la palmada (teléfono rojo, tipómetro). */
 async function palmada(api) {
@@ -427,6 +427,9 @@ const dialogoAurora = {
         api.sfx('drink');
         await aurora(api, 'Gracias, criatura. Este café está mal escrito, pero se entiende.');
         await api.say('Aurora, quiero firmar en papel. Mañana.');
+        // [C1] 11: si Bruno aún no le ha hablado a Teodoro, el «No.» por fax sale aquí, como respuesta (sin texto nuevo;
+        // si ya salió, no se repite)
+        if (!api.flag('catacumba_presentado') && !api.flag('fax_con_papel')) await faxNo(api);
         await aurora(api, ['Para firmar hacen falta tres cosas: hueco, fuente y firma.',
           'Toma la ficha de la página 7. Ahí lo tienes todo, en casillas.']);
         api.sfx('hit');                                     // [P14] le pone su sello en la esquina y le da la ficha
@@ -602,14 +605,19 @@ const dialogoTeodoro = {
 /** [N-FAX] La presentación (la primera vez que Bruno le habla, sin papel en el fax, en cualquier acto; no queda
  *  pendiente): Teodoro gasta la última hoja de la bandeja en «No.» y se enciende el piloto «SIN PAPEL». */
 async function presentacion(api) {
-  api.setFlag('catacumba_presentado', true);
   await api.say('¿Puedo hablar con usted un momento?');
+  await faxNo(api);
+  // Acto I, antes del café: Aurora no habla; señala su cartel
+  if (!api.flag('acto_2_iniciado')) await tocSinCafe(api, 'Aurora señala su cartel. Aquí nadie me habla sin requisitos.');
+}
+/** El «No.» por fax: la última hoja de la bandeja, en inserto, y «Me ha contestado por fax. A un metro.». Lo usan la
+ *  presentación y, [C1] 11, el café de Aurora (si aún no ha salido: contesta a «Aurora, quiero firmar en papel.»). */
+async function faxNo(api) {
+  api.setFlag('catacumba_presentado', true);
   // Teodoro no levanta la vista. Pone dos dedos en el teclado del fax. Tac. Tac. INSERTO.
   await api.hoja('fax', 'No.', { inserto: true, alArrancar: async (S) => { S.led = 'rojo'; S.pantalla = 'SIN PAPEL'; api.sfx('beep'); await api.wait(700); } });
   api.setFlag('catacumba_monton_no', true);                    // la hoja cae al suelo, junto a la mesa: el primer papel del montón
   await api.say('Me ha contestado por fax. A un metro.');
-  // Acto I, antes del café: Aurora no habla; señala su cartel
-  if (!api.flag('acto_2_iniciado')) await tocSinCafe(api, 'Aurora señala su cartel. Aquí nadie me habla sin requisitos.');
 }
 async function hablarTeodoro(api) {
   if (!api.flag('fax_con_papel')) {
@@ -803,7 +811,6 @@ export default buildRoom({
         'usar:ficha_pagina_7': 'La ficha no se faxea. Se sella.',
         'usar:cafe': 'Teodoro me mira. El fax me mira. Los dos han visto cosas peores.',
         'usar:manual_fax': 'Página 9: respuesta automática. La guardo para cuando conteste él.',
-        'usar:mensaje_fp': 'Devolverle a un fax su propio fax es de mala educación.',
         'usar:fotocopia_nota_direccion': '¿Faxear una fuente? Mañana sale en otro periódico.',
         'usar:boli_muerto': 'Un boli muerto en un fax. Ni con eso se queja.',
         'usar:taper_huerfano': 'Eso no se faxea, y vacío todavía menos.',
@@ -815,7 +822,6 @@ export default buildRoom({
           if (api.flag('fax_con_papel')) await api.say('Dentro, mi nota de gasto rechazada. Por fin sirve para algo.');
           else await api.say('Abro la bandeja. Vacía. Queda la marca de un papel que estuvo.');
         },
-        coger: 'Pesa lo que pesa una década.',
         hablar: async (api) => { intento(api); await api.say('Le hablo al fax. Teodoro lo considera una grosería.'); },
       } },
     { id: 'telefono_rojo', name: 'teléfono rojo', state: 'colgado', states: ['colgado', 'descolgado'], handlers: {
@@ -823,7 +829,6 @@ export default buildRoom({
       usar: async (api) => { if (api.flag('fax_con_papel')) await fax(api, 'Ese teléfono no se toca. Es nuestro.'); else await palmada(api); },
       coger: async (api) => { if (api.flag('fax_con_papel')) await fax(api, 'Ese teléfono no se toca. Es nuestro.'); else await palmada(api); },
       hablar: 'Digo «¿hola?». La rotativa no me conoce. Solo contesta a Teodoro.',
-      tirar: 'Tirar del cable del teléfono rojo es cortarle la línea a una pareja.',
     } },
     // [N15] el tipómetro es la llave del corte: usar la pieza con él, usarlo con la pieza en el inventario (o dar la
     // pieza a Teodoro por segunda vez)
@@ -850,7 +855,7 @@ export default buildRoom({
         const k = api.inc('catacumba_monton_n');
         if (k % 2 === 0) { await api.say('Todas las hojas dicen 20:59. El fax también lo ha parado él.'); return; }
         if (k >= 3 && api.flag('catacumba_monton_begona')) { await api.say('Tres hojas iguales de Administración. Hasta por fax, por triplicado.'); return; }
-        if (api.flag('catacumba_monton_no')) await api.say('Una hoja: «NO.». Lo primero que me dice. El suelo lo archiva.');
+        if (api.flag('catacumba_monton_no')) await api.say('Una hoja: «NO.». El suelo lo archiva.');
         else await api.say('Toda la conversación de esta noche. En el suelo. Archivada.');
       },
       coger: async (api) => { if (api.flag('fax_con_papel')) await fax(api, 'Eso es el archivo. No se toca.'); else await palmada(api); },
@@ -1011,7 +1016,6 @@ export default buildRoom({
           await aurora(api, 'Eso no lleva tilde ni la necesita. No me interesa.');
         },
         empujar: 'Ni se me ocurre. Me corregiría la postura.',
-        tirar: 'Tirarle del boli del moño es quitarle la espoleta a una granada.',
       } },
   ],
 
@@ -1023,7 +1027,7 @@ export default buildRoom({
     // adenda 3.6: reacción de Aurora a los «!!» de Tadeo (con tadeo_rv_n ≥ 1 y acto_2_iniciado). Una sola vez.
     // E5 §2.8 · N6: solo si Bruno ya ha leído algún «RV:» de Tadeo (content/lib/movil.js lo dispara al leerlo aquí)
     { id: 'aurora_tadeo', if: ['acto_2_iniciado', rvLeido], voces: { A: AUR },
-      discusiones: [[['A', 'Dos exclamaciones de cierre y ninguna de apertura.'], ['A', 'Eso no es entusiasmo, criatura. Es inglés.']]] },
+      discusiones: [[['A', 'Dos exclamaciones de cierre y ninguna de apertura.'], ['A', 'Eso es inglés, criatura.']]] },
   ],
 
   async onEnter(api) {

@@ -176,7 +176,8 @@ try {
   ok(await logHas('Publicando: ¿Qué hay al final del embudo? Emoji de embudo.') === 1, 'el embudo: lo publica el móvil');
   await setFlags({ pagina_cerrada: true });
   await verb('mirar', 'aro_borja');
-  ok(await logHas('Exclusiva en la página 7, por [NOMBRE]. Emoji de fuego.') === 1 && await logHas('Mi primera firma en redes. Pone «[NOMBRE]».') === 1, 'con pagina_cerrada: la exclusiva, una vez');
+  ok(await logHas('Exclusiva en la página 7, por [NOMBRE]. Emoji de fuego.') === 1 && await logHas('Pone «[NOMBRE]».') === 1
+    && await logHas('Mi primera firma') === 0, 'con pagina_cerrada: la exclusiva, una vez ([C1] 20: «Pone «[NOMBRE]».», sin «Mi primera firma en redes.»)');
   await setFlags({ pagina_cerrada: false });
 
   step('El monitor de Comercial (§4.4) y el árbol de Maripaz');
@@ -237,7 +238,7 @@ try {
   step('Portátil de Tadeo: seis reenvíos (§3.6)');
   await G(() => __game.clearLog());
   for (let i = 0; i < 6; i++) await verb('mirar', 'portatil_tadeo');
-  ok(await logHas('Ferretería Hermanos Tornillo') === 1 && await logHas('Propongo aplicarlo a las reuniones') === 1 && await logHas('Lo ha escrito una máquina.') === 1, 'reenvíos 5 y 6');
+  ok(await logHas('Ferretería Hermanos Tornillo') === 1 && await logHas('Propongo aplicarlo a las reuniones') === 1 && await logHas('Lo ha escrito una máquina.') === 0, 'reenvíos 5 y 6 ([C1] 20: sin «Es lo primero sensato que leo hoy…»)');
   ok(!(await flag('rep_15')), 'sin R15 antes de Brais');
   await setFlags({ ruben_encontrado: true });
   for (let i = 0; i < 4; i++) await verb('mirar', 'portatil_tadeo');
@@ -281,6 +282,9 @@ try {
   await G(() => __game.gotoRoom('pajarera'));
   await G(() => __game.gotoRoom('sala_amazonas'));
   ok((await inRoom('maripaz_remitido')) === 'sala_amazonas', 'Acto II: Maripaz en la Sala');
+  // [C1] 17: la primera entrada del Acto II, con la reunión en marcha: suena sola (el saludo del árbol de Gervasio)
+  ok(await logHas('Estamos en el punto tres. Desde marzo. Se está... se avanza.') === 1 && await logHas('Mientras, le vendo el punto tres a Mercados.') === 0
+    && await logHas('¿Sigue siendo marzo?') === 1, '[C1] 17: al entrar, la reunión suena sola (Gervasio y Rogelio; la de Maripaz, al hablarle a Gervasio)');
   await G(() => __game.clearLog());
   await verb('mirar', 'maripaz_remitido');
   ok(await logHas('con una tableta llena de anuncios') === 1, 'Mirar Maripaz');
@@ -302,7 +306,7 @@ try {
   await shot('sala-reunion');
   await verb('mirar', 'orden_del_dia');                   // E5 §2.1: el punto 3 (sala_amazonas_orden_visto)
   await verb('hablar', 'gervasio_acta');
-  ok(await logHas('Mientras, le vendo el punto tres a Mercados.') === 1, 'onStart de la reunión: Maripaz vende el punto tres');
+  ok(await logHas('Seguimos en el punto tres. Se avanza.') === 1 && await logHas('Estamos en el punto tres') === 0, 'onStart de la reunión: ya oída al entrar ([C1] 17), «Seguimos en el punto tres. Se avanza.»');
   ok(await logHas('Siestatón se va a la web. Si la web publicara.') === 1 && await flag('maripaz_pide_web') === true, '[P14] con el CMS caído, Maripaz avisa: «Siestatón se va a la web. Si la web publicara.»');
   await choose('¿Quién tiene reservada la sala?');
   ok(await logHas('puede volver en cualquier momento') === 1, 'L24');
@@ -379,7 +383,8 @@ try {
     const st = await state();
     ok(st.duel && st.duel.id === 'maripaz', `D1 abierto (${n})`);
     if (n === 1) {
-      ok(st.duel.attack === 'R08' && await logHas('Es un exnovio.') === 1 && await logHas('Te lo pongo por escrito. Con banner.') === 0, 'entrada desde el árbol (sin intro del duelo)');
+      ok(st.duel.attack === 'R08' && await logHas('¿Ocho meses sin confirmar?') === 1 && await logHas('...Ocho meses.') === 1 && await logHas('Es un exnovio.') === 0
+        && await logHas('Te lo pongo por escrito. Con banner.') === 0, 'entrada desde el árbol (sin intro del duelo; [C1] 8: «¿Ocho meses sin confirmar?» / «...Ocho meses.», sin «exnovio»)');
       ok(st.duel.subject.includes('(contiene publicidad)'), 'asunto: «(contiene publicidad)»');
       // rediseño del duelo: el planteamiento («por escrito, con copia a todos», a un metro) solo la primera vez
       ok(await logHas('Eso, por escrito. Con copia a todos.') === 1 && await logHas('Estamos a un metro.') === 1
@@ -400,14 +405,14 @@ try {
   await verb('hablar', 'maripaz_remitido');
   await choose('Siestatón no ha confirmado la página 7.');
   const ganar = () => R.playDuel(['R08', 'R04', 'R11', { objeto: 'ficha_pagina_7' }]);
-  if (args.shots) await shotDuring('adhesivo-pegado', ganar, 'Tenías la espalda desaprovechada.', 500, 90000);
+  if (args.shots) await shotDuring('adhesivo-pegado', ganar, 'Hueco libre: veintitrés líneas. Impar, y sin faldón.', 2200, 90000);   // [C1] 5: el adhesivo, sin globo
   else await ganar();
   await G(() => __game.waitIdle());
   let st = await state();
   ok(st.flags.duelo_maripaz_ganado && st.flags.casilla_hueco && st.flags.bruno_con_banner, 'paso 26: duelo_maripaz_ganado, casilla_hueco, bruno_con_banner');
   ok(await logHas('¿Y si suelto la página y se queda en blanco? Un blanco no lo cobro.') === 1 && await logHas('Sellada por Aurora. Impar.') === 1, 'remate con la ficha ([simplificación]: el blanco que no cobra)');
   ok(await logHas('Siestatón, a la web. Allí caben en todas partes.') === 1 && await logHas('Impar, y sin faldón.') === 1, 'victoria (§4.3)');
-  ok(await logHas('Tenías la espalda desaprovechada.') === 1 && await logHas('Y quitad el ronquido de la espera.') === 1, 'el adhesivo y el ronquido');
+  ok(await logHas('Tenías la espalda desaprovechada.') === 0 && await logHas('Y quitad el ronquido de la espera.') === 1, 'el adhesivo ([C1] 5: sin globo) y el ronquido');
   ok(await logHas('Estamos a un metro.') === 0, 'la victoria tras las revanchas, sin el planteamiento');
   ok(await G(() => { const g = __game.game; return g.spriteOf(g.player) === g.player.variants.con_banner; }), 'Bruno lleva el adhesivo (variante con_banner)');
   ok((await inRoom('maripaz_remitido')) !== 'sala_amazonas', 'Maripaz se va de la Sala');

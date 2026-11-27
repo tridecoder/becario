@@ -382,13 +382,18 @@ try {
     const pos = await G(() => { const o = __game.currentDialogOptions() || []; const i = o.findIndex(x => x.includes('En el armario 27')); return i < 0 ? null : __game.optionPos(i); });
     if (!pos) return false;
     await page.mouse.click(pos.x, pos.y + 2);
-    const v = await until(() => __game.log.some(l => String(l.text).includes('¡CIENTO DOCE! ¡Vuelvo a ser persona!')), null, 60000);
+    const v = await until(() => __game.log.some(l => String(l.text) === 'Ciento doce.'), null, 60000);   // [C1] 2
     if (v) { await sleep(400); await shot('ciento-doce'); }
     return v;
   })();
   await rapido(true); await idle(); await conDismisser();
-  ok(p112 && await ordenLog('Con Brais sentado encima. Cuatro meses.', '...Entonces se sentó.', 'Una silla de Eventos ocupada es un asistente. Y un asistente consta.', '¡CIENTO DOCE! ¡Vuelvo a ser persona!',
-    'Llévatelo. Que conste que ha venido.', 'Si sale bien, igual te quedas sin ponente.', 'Sin ponente sé hacerlo. Lo he hecho siempre.'), 'el armario 27: «…Entonces se sentó.», «¡CIENTO DOCE!», «Sin ponente sé hacerlo.»');
+  // [C1] 2: «...Entonces se sentó.», cuenta con el dedo y «Ciento doce.», bajito; fuera la explicación y el grito
+  const iSento = await logIdx('...Entonces se sentó.'), iDoce = await G(() => __game.log.findIndex(l => String(l.text) === 'Ciento doce.'));
+  ok(p112 && await ordenLog('Con Brais sentado encima. Cuatro meses.', '...Entonces se sentó.',
+    'Llévatelo. Que conste que ha venido.', 'Si sale bien, igual te quedas sin ponente.', 'Sin ponente sé hacerlo. Lo he hecho siempre.')
+    && iDoce > iSento && iDoce < await logIdx('Llévatelo. Que conste que ha venido.')
+    && !(await logHas('Y un asistente consta')) && !(await logHas('CIENTO DOCE')) && !(await logHas('Vuelvo a ser persona')),
+    'el armario 27: «…Entonces se sentó.», «Ciento doce.» ([C1] 2: sin «asistente consta» ni «¡CIENTO DOCE!»), «Sin ponente sé hacerlo.»');
   ok(await tiene('album_eventos') && await flag('eventos_album_dado') === true && (await verObj('album_trituradora')) === false, 'Bruno recibe el álbum (la trituradora, apagada)');
   await clearLog();
   op = await hablarPilar();

@@ -310,10 +310,14 @@ try {
   await R.run(['ir', 'pecera']); await idle();
   await jugar(desde(9, 13));                                    // chaqueta, Lector, Gervasio, Titulator
   await R.run(['ir', 'pecera']); await idle();
-  ok(await enDirecto(() => raton('mirar', 'ordenador_bruno'), 'Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».', 'autorrespuesta-brais'), 'paso 13, el correo de Ramírez, en directo');
+  ok(await enDirecto(() => raton('mirar', 'ordenador_bruno'), 'Nunca la mandé. La apunto.', 'autorrespuesta-brais'), 'paso 13, el correo de Ramírez, en directo');
   await R.check(paso(13).esp);
-  ok(await ordenLog('Nunca la mandé. La apunto.', 'Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».', '«Bueno, fuera no. Dentro. Muy dentro».'),
-    'el correo de Ramírez: la autorrespuesta de Brais, «hasta el 8 de enero» (y «Bueno, fuera no…»)');
+  // [C1] 14: la primera lectura acaba en «Nunca la mandé. La apunto.»; la autorrespuesta de Brais, en el «Mirar» de después
+  ok(await ordenLog('Nunca la mandé. La apunto.') && !(await logHas('Estoy fuera hasta el 8 de enero')) && !(await logHas('Muy dentro')),
+    'el correo de Ramírez: acaba en «Nunca la mandé. La apunto.» ([C1] 14: sin la autorrespuesta de Brais)');
+  await clearLog();
+  await raton('mirar', 'ordenador_bruno');
+  ok(await ordenLog('Bandeja de entrada. Ramírez sigue preguntando si he podido.', 'Y Brais, fuera de la oficina. Bueno, dentro. Muy dentro.'), '[N10] Mirar (después): «Y Brais, fuera de la oficina. Bueno, dentro. Muy dentro.»');
   ok(!(await logHas('desde julio')), 'fuera «desde julio»');
   await clearLog();
   await R.run(['ir', 'pajarera']); await idle();

@@ -95,8 +95,12 @@ async function revelacionRuben(api) {
     await api.say(['...Eres mi fuente.', 'Sal de ahí. Vámonos.']);
     // [simplificación] el alta la cierra Sistemas (antes: un pósit del tablero de Anselmo)
     await api.sayAs(R, ['Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.',
-      'Y Eutimio no da de alta a nadie sin foto.',
-      'Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.',     // [P14]
+      'Y Eutimio no da de alta a nadie sin foto.']);
+    // [C1] 12: la foto es el obstáculo, por burocracia. Bruno levanta el móvil; de hoy no vale.
+    api.face(R);
+    await api.anim('bruno', 'reach', 600);
+    await api.sayAs(R, ['De julio. El ticket es de julio.',
+      'Solo salgo de fondo, en las de Eventos.',                                    // [P14]
       // [P12] [P14] el «ve a por la foto» pasa a «ve a salvarla»: Íñigo imprime sus órdenes del rider en los Despachos
       'Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».']);
     // [P6] la petición del táper sale de la escena: está en el árbol («¿Y el táper?») y, si no, al despedirse
@@ -126,9 +130,15 @@ async function altaBrais(api) {
     await api.sayAs(P, 'Ticket nº 1. Estado: cerrado. No he tenido que subir.');
     await api.wait(900);
     await api.sayAs(P, ['...Ya está. No es para tanto.', 'Es lo mejor que me ha pasado en la vida.']);
+    // [C1] 3: el contador LED, que solo ha subido en toda la noche, baja uno. Eutimio lo mira. Bruno lo mira. (Sin línea;
+    // fuera los dos globos de Bruno con el ticket.)
+    api.faceActor(P, 'contador_tickets'); api.face('contador_tickets');
+    await api.wait(500);
+    api.inc('paco_tickets', -1); api.sfx('beep');
+    await api.wait(1300);
+    api.faceActor(P, 'left'); api.face(P);
     api.give('ticket_n1');
     api.sfx('pickup');
-    await api.say(['«Ticket nº 1: Alta becario Brais. CERRADO.»', 'Baja como Titulator. Alta como becario.']);
     await api.sayAs(P, 'El álbum, de vuelta. La foto se queda en el ticket.');
     api.faceActor(P, 'down');                                                    // y vuelve a lo suyo
     // Brais sale del armario y se va al ascensor (sube a la ventana de la Redacción)
@@ -463,7 +473,7 @@ async function usarRejilla(api) {
   const n = api.inc('rejilla_n');
   const r = REJILLA[(n - 1) % REJILLA.length](api);
   if (r.cobertura) {
-    await api.say(['Por la rejilla: «¡Vacante encara la planta 2! ¡Atención, que va!».', 'Me retransmiten hasta el sótano. Es mi primera cobertura nacional.']);
+    await api.say(['Por la rejilla: «¡Vacante encara la planta 2! ¡Atención, que va!».', 'Me retransmiten hasta el sótano.']);
     await api.sayAs(P, 'Lo sé desde el chicle.');
     return;
   }
@@ -670,6 +680,7 @@ export default buildRoom({
       'dar:taper_huerfano': darTaper,
       'dar:cafe': rub('¿Café? Gracias. Pero lo que necesito es un táper.'),
       'dar:album_eventos': rub('Ahí salgo. Al fondo. Siempre al fondo. Es mi encuadre.'),
+      'usar:movil': rub('De hoy no le vale. El ticket es de julio.'),                 // [C1] 12
       'dar:*': async (api) => { await api.titular('¿ES COMIDA?', { who: R }); await api.sayAs(R, '...No. Pues gracias igual.'); },
       empujar: 'No. Bastante empujado está. Lleva cuatro meses en un armario.',
       tirar: 'No puedo sacarlo a tirones. Su alta es un ticket, y el ticket es de Eutimio.',   // [simplificación]

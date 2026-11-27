@@ -30,8 +30,7 @@ const PORTATIL = [
   ['«La IA está de acuerdo conmigo. Adjunto pantallazo de la IA de acuerdo».'],
   ['«RV: La IA dice que nuestra web se mueve mucho al cargar».', '«Propongo atornillarla».',
     '«He pedido presupuesto a Ferretería Hermanos Tornillo».'],
-  ['«RV: La IA dice: cargar las cosas solo cuando hacen falta».', '«Propongo aplicarlo a las reuniones».',
-    'Es lo primero sensato que leo hoy. Lo ha escrito una máquina.'],
+  ['«RV: La IA dice: cargar las cosas solo cuando hacen falta».', '«Propongo aplicarlo a las reuniones».'],
 ];
 async function mirarPortatil(api) {
   if (api.flag('ecosistema_portatil_cerrado')) { await api.say(['Cerrado.', 'Se oye la moqueta.']); return; }
@@ -81,7 +80,7 @@ async function mirarAro(api) {
   if (api.flag('pagina_cerrada') && api.once('aro_borja_pagina')) {
     api.sfx('beep');
     await movil(api, 'Publicando: Exclusiva en la página 7, por [NOMBRE]. Emoji de fuego.');
-    await api.say('Mi primera firma en redes. Pone «[NOMBRE]».');                     // E5 C45
+    await api.say('Pone «[NOMBRE]».');                     // E5 C45
     return;
   }
   const n = api.inc('aro_borja_mirar_n');

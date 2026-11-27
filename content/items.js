@@ -264,7 +264,7 @@ export default {
     handlers: {
       mirar: async (api) => {
         if (api.flag('foto_en_organigrama')) await api.say('Sin foto. Ya no la necesito: mi cara está en el organigrama.');
-        else if (api.flag('tarjeta_con_chicle')) await api.say('Con chicle detrás. Es lo primero que se me pega en esta empresa.');
+        else if (api.flag('tarjeta_con_chicle')) await api.say('Con chicle detrás.');
         else await api.say('Tarjeta de becario: «Bruno Pellizco». La foto es de cuando tenía 23 años.');   // E5 C68
       },
     },
@@ -274,7 +274,7 @@ export default {
         api.take('chicle');
         api.setFlag('tarjeta_con_chicle', true);
         api.sfx('pickup');
-        await api.say('Le pego el chicle por detrás a la foto. Ahora mi cara se adhiere a cosas.');
+        await api.say('Le pego el chicle por detrás a la foto.');
       },
     },
   },

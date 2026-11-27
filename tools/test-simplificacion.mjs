@@ -278,11 +278,15 @@ try {
   await jugar(hasta(43));
   ok(await logDe('ruben', 'Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.') && await logDe('ruben', 'Y Eutimio no da de alta a nadie sin foto.'), 'Brais, en el armario: su alta es el ticket nº 1 de Eutimio (líneas nuevas)');
   ok(!(await logHas('Mi baja está en un pósit del tablero de Anselmo')) && !(await logHas('Y Anselmo no mueve un pósit sin pruebas')), 'fuera el pósit del tablero de Anselmo');
-  ok(await logDe('ruben', 'Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.'), 'sigue «Nadie me ha hecho nunca una foto…»');
+  ok(await logDe('ruben', 'De julio. El ticket es de julio.') && await logDe('ruben', 'Solo salgo de fondo, en las de Eventos.') && !(await logHas('Nadie me ha hecho nunca una foto.')),
+    '[C1] 12: Bruno levanta el móvil; «De julio. El ticket es de julio.» / «Solo salgo de fondo, en las de Eventos.» (fuera «Nadie me ha hecho nunca una foto.»)');
   await R.travel('cpd');
   await clearLog();
   await R.run(['verbo', 'tirar', 'ruben']);
   ok(await logHas('No puedo sacarlo a tirones. Su alta es un ticket, y el ticket es de Eutimio.'), 'Tirar de Brais: «…Su alta es un ticket, y el ticket es de Eutimio.»');
+  await clearLog();
+  await G(() => __game.doVerb('usar', 'ruben', 'movil')); await idle();
+  ok(await logDe('ruben', 'De hoy no le vale. El ticket es de julio.') && !(await logHas('derechos de imagen')), '[C1] 12: Usar el móvil con Brais (en el armario): «De hoy no le vale. El ticket es de julio.»');
   await R.run(['verbo', 'mirar', 'registro_tickets']);
   ok(await logHas('Ticket nº 1, julio: «Alta becario Brais». Estado: pendiente. Falta: foto.'), 'el registro: «…Estado: pendiente. Falta: foto.»');
   {
@@ -298,11 +302,12 @@ try {
   ok(await G(() => window.__taper), 'con el táper dado, Brais se va con el táper en la mano');
   {
     const orden = ['Una foto. Es lo único que le faltaba al nº 1.', 'Ticket nº 1. Estado: cerrado. No he tenido que subir.', '...Ya está. No es para tanto.',
-      'Es lo mejor que me ha pasado en la vida.', '«Ticket nº 1: Alta becario Brais. CERRADO.»', 'Baja como Titulator. Alta como becario.', 'El álbum, de vuelta. La foto se queda en el ticket.'];
+      'Es lo mejor que me ha pasado en la vida.', 'El álbum, de vuelta. La foto se queda en el ticket.'];   // [C1] 3: sin los dos globos de Bruno
     const ix = [];
     for (const t of orden) ix.push(await logIdx(t));
     ok(ix.every((v, i) => v >= 0 && (i === 0 || v > ix[i - 1])), `Dar el álbum a Eutimio: las líneas, en orden (${ix.join(', ')})`);
     ok(!(await logHas('No subo. Nunca subo. Eutimio.')), 'fuera la nota del ticket en el ascensor («No subo…»)');
+    ok(!(await logHas('Alta becario Brais. CERRADO.')) && !(await logHas('Baja como Titulator')), '[C1] 3: fuera «Ticket nº 1: Alta becario Brais. CERRADO.» y «Baja como Titulator. Alta como becario.»');
     ok(await flag('ruben_libre') && await tiene('ticket_n1') && await tiene('album_eventos') && !(await aqui('ruben')), 'Brais libre, el ticket nº 1 en la mano, el álbum de vuelta; el armario, vacío');
   }
   await clearLog();

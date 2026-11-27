@@ -142,6 +142,24 @@ export const RESTOS = [
   { re: /Mi baja está en un pósit|Anselmo no mueve un pósit|Su baja es un pósit/, que: 'la baja de Brais en el tablero de Anselmo ([simplificación] B)' },
   { re: /conectado al registro de Eutimio|No subo\. Nunca subo\. Eutimio|mandado primero el papeleo/, que: 'el ticket nº 1 por el ascensor tras el kanban ([simplificación] B)' },
   { re: /Enséñale las fotos al del tablero|Dar el álbum a Anselmo|sacar a Brais del tablero/, que: 'las pistas viejas del álbum a Anselmo y de la columna ([simplificación] B, D)' },
+  // [C1] COMEDIA: las 20 mejoras del script doctor (docs/informes/comedia/INFORME_SCRIPT_DOCTOR.md §7)
+  { re: /Es más barato, pero se nota/, que: 'el tercer globo del remate A ([C1] 1)' },
+  { re: /Y un asistente consta|Vuelvo a ser persona|¡CIENTO DOCE!/, que: 'Pilar explicando la 112 ([C1] 2)' },
+  { re: /Baja como Titulator|^«Ticket nº 1: Alta becario Brais\. CERRADO\.»$/, que: 'Bruno leyendo el ticket del alta ([C1] 3)' },
+  { re: /espalda desaprovechada/, que: 'el adhesivo anunciado ([C1] 5)' },
+  { re: /fuera del CMS: ahí dentro vive/, que: 'Bruno repitiendo a Aurora al escribir ([C1] 6)' },
+  { re: /no es una IA\. Es un hobby/, que: 'la fórmula de Íñigo ([C1] 7)' },
+  { re: /Es un exnovio/, que: 'el arranque del D1 ([C1] 8)' },
+  { re: /proyector se colgó/, que: 'Bruno explicando el «Siguiente.» ([C1] 9)' },
+  { re: /uno es para no cogerle|Sin Lector Medio no hay plan/, que: 'los globos de más del clímax ([C1] 10)' },
+  { re: /Nadie me ha hecho nunca una foto/, que: 'la foto de Brais, antes del móvil ([C1] 12)' },
+  { re: /Eso no es clickbait/, que: 'la fórmula del Titulator ([C1] 13)' },
+  { re: /Estoy fuera hasta el 8 de enero/, que: 'la autorrespuesta de Brais en la primera lectura ([C1] 14)' },
+  { re: /No hay respuesta\. Gervasio/, que: 'el ordenador de Gervasio ([C1] 15)' },
+  { re: /esperando en el quiosco/, que: 'el último globo de la intro ([C1] 16)' },
+  { re: /Eso no es entusiasmo|no es un acta\. Es un diario|Recorto la distancia/, que: 'las fórmulas de fuera del camino ([C1] 19)' },
+  { re: /se adhiere a cosas|espoleta a una granada|pedir (permiso|perdón) a gritos|chicle en una frontera|cortarle la línea a una pareja|convenio colectivo|pesa una década|su propio fax es de mala/, que: 'la poda de respuestas de objeto ([C1] 20, docs/informes/comedia/PODA_APLICADA.md)' },
+  { re: /se me pega en esta empresa|salgo en un organigrama|lo primero que me quitan|Lo primero que me dice|primera cobertura nacional|primera firma en redes|primero sensato que leo|primero que tengo a mi cargo/i, que: 'el tic «Es lo primero que…», podado a cuatro ([C1] 20)' },
 ];
 /** Ids técnicos que se quedan (no son texto). */
 const ID = /^!?(posit_descopeado|oyo_descopear|descopeado|silla_torcida|teclaGoyita)$/;

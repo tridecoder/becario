@@ -91,7 +91,7 @@ async function intro(api) {
       await api.phone.say('Ya está. Lo he dicho en el grupo del pueblo. Abrígate.');
     });
     await api.wait(300);
-    await api.say(['Vale. Tengo hasta las nueve para firmar en papel.', 'Y a todo un pueblo esperando en el quiosco.']);
+    await api.say('Vale. Tengo hasta las nueve para firmar en papel.');   // [C1] 16
     await api.walkTo('torno');
     await api.anim('bruno', 'reach', 350);
     api.sfx('error');
@@ -276,7 +276,7 @@ export default buildRoom({
     } },
     { id: 'organigrama', name: 'organigrama', handlers: {
       mirar: async (api) => {
-        if (api.flag('foto_en_organigrama')) await api.say('Ahí estoy, en VACANTE. Es la primera vez que salgo en un organigrama.');
+        if (api.flag('foto_en_organigrama')) await api.say('Ahí estoy, en VACANTE.');
         else if (!api.flag('vestibulo_organigrama_visto')) await api.say('Un árbol genealógico en el que todos son primos y nadie sabe quién es el abuelo.');
         else await api.say('Abajo hay una casilla que pone VACANTE. Le falta una cara.');
         api.setFlag('vestibulo_organigrama_visto', true);
@@ -330,8 +330,6 @@ export default buildRoom({
         if (api.flag('torno_abierto')) { await cruzarTorno(api); return; }
         await api.say('Se abre con tarjeta. La mía dice «Pellizco». El torno, con razón, duda.');
       },
-      empujar: 'Empujar un torno es pedir permiso a gritos.',
-      tirar: 'Tirar de un torno es pedir perdón a gritos.',
       hablar: async (api) => {
         if (await tornoViral(api)) return;
         await api.say('Le explico quién soy en treinta segundos. A los veinte, pita.');

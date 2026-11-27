@@ -106,9 +106,10 @@ async function principal() {
   await T.expectFlags({ inigo_presentado: true }, '7.2');
   await T.musts(['¡No entra nada! El CMS, el programa de publicar, lleva dos horas colgado.',
     'Trescientos titulares esta tarde. Sin CMS. Sin silla. Sin convenio.', 'Aquí ya tenemos una IA. Herminia. Hace sola las infografías.',
-    '¿Cuánto factura?', 'Entonces no es una IA. Es un hobby.', 'Y no ha pasado por mis sistemas.',
+    '¿Cuánto factura?', 'Entonces es un hobby.', 'Y no ha pasado por mis sistemas.',
     HERMINIA + 'cinta de Desarrollo · tiras: 1 · motivo: no consta', 'Coste cero, disponibilidad total. Te tengo en la matriz, Vacante.'], '7.2');
   must(!(await T.logHas('Vengo a reimaginar el perímetro.')), '7.2: E5 R4 fuera «Vengo a reimaginar el perímetro.»');
+  must(!(await T.logHas('no es una IA')), '7.2: [C1] 7 fuera «Entonces no es una IA. Es un hobby.» (ahora «Entonces es un hobby.»)');
   let lg = await T.log();
   must(lg.length <= 21, `7.2: ${lg.length} líneas (guion: 19: [N5] [N4] Navidad t2, +2 de la cena)`);
   must(!lg.some(l => /Diseño/.test(l.text) || l.who === 'valentin_reticula' || l.who === 'coro_desarrollo'), '7.2: Diseño, Valentín o el coro en la escena');
@@ -385,7 +386,8 @@ async function principal() {
   }
   await T.idle();
   must((await T.flag('duel:gervasio:perdido_n')) === 1, 'D3: no cuenta la derrota');
-  await T.musts(['«Fuera de la oficina hasta nueva acta.»', 'Mi primera acta.', 'Es un diario.'], 'D3 derrota');
+  await T.musts(['«Fuera de la oficina hasta nueva acta.»', 'Mi primera acta.', 'Eso es un diario.'], 'D3 derrota');
+  must(!(await T.logHas('no es un acta')), 'D3 derrota: [C1] 19 fuera «Un acta escrita por un becario no es un acta. Es un diario.»');
   await R.closeDialog(); await T.idle();
   await T.clearLog();
   await T.hablar('gervasio_acta');
@@ -514,7 +516,7 @@ async function sacarCapturas() {
   sin(T, () => T.goto('pecera', 'vestibulo'));
   await shotWhen(T, '¡No entra nada!', '72-yoli');
   await shotWhen(T, 'Aquí ya tenemos una IA.', '72-leoncio');
-  await shotWhen(T, 'Entonces no es una IA. Es un hobby.', '72-hobby');
+  await shotWhen(T, 'Entonces es un hobby.', '72-hobby');
   await shotWhen(T, 'cinta de Desarrollo · tiras: 1', '72-cinta');
   await shotWhen(T, 'Te tengo en la matriz, Vacante.', '72-matriz');
   await fin(T);

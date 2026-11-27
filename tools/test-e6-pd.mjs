@@ -340,20 +340,24 @@ try {
   const todas = T.filter(r => r[0] === 'rooms/catacumba.js' || r[0] === 'rooms/pajarera.js');
   // [N6] Navidad, tanda 3: el «Coger» del camastro cambia con el guion (la manta la lleva Teodoro; comprobado en test-nav-t3)
   const NAVIDAD = new Set(['E240']);
-  const mios = todas.filter(r => !E7.has(r[0] + '|' + r[2]) && !NAVIDAD.has(r[4]));
+  // [C1] 20 (poda): E241 («Pesa lo que pesa una década.») se va; Coger el fax cae en la de por defecto (comprobado arriba)
+  const C1 = new Set(['E241']);
+  const mios = todas.filter(r => !E7.has(r[0] + '|' + r[2]) && !NAVIDAD.has(r[4]) && !C1.has(r[4]));
   const src = Object.fromEntries(['rooms/catacumba.js', 'rooms/pajarera.js'].map(f => [f, fs.readFileSync(path.join(root, 'content', f), 'utf8')]));
   // E177 se borra solo en `grabacion` (en la opción de Gervasio, M25, se queda): se mira el cuerpo de esa función
   const grabacionSrc = (src['rooms/pajarera.js'].match(/async function grabacion[\s\S]*?\n}/) || [''])[0];
   const sigue = (f, act, id) => (id === 'E177' ? /sayAs\(G|gv\(/.test(grabacionSrc) || grabacionSrc.includes(`'${act}'`) : src[f].includes(act));
   const malos = mios.filter(([f, act, nuevo, , id]) => sigue(f, act, id) || (nuevo !== null && !src[f].includes(nuevo)));
-  ok(todas.length === 40 && malos.length === 0, `las ${mios.length} filas de §4.1 (+ ${todas.length - mios.length} que cambian E7 y la Navidad): ninguna «actual» queda y todas las nuevas están${malos.length ? ' — mal: ' + malos.map(r => r[4]).join(', ') : ''}`);
+  ok(todas.length === 40 && malos.length === 0, `las ${mios.length} filas de §4.1 (+ ${todas.length - mios.length} que cambian E7, la Navidad y [C1]): ninguna «actual» queda y todas las nuevas están${malos.length ? ' — mal: ' + malos.map(r => r[4]).join(', ') : ''}`);
   ok(!src['rooms/catacumba.js'].includes('DATO SIN CONTEXTO. Y DE LA WEB') && !src['rooms/pajarera.js'].includes('No digo quién.'), 'los ataques viejos (R09 de D2, R03 de D3) ya no están');
   // muestra jugada (Papel)
   await partida('catacumba', {}, []);
   const TX = async (v, t, i, nuevo, viejo, msg) => { await clearLog(); await verb(v, t, i); ok(await logHas(nuevo) && (!viejo || !(await logHas(viejo))), `${msg}: «${nuevo}»`); };
   await TX('mirar', 'mesa_teodoro', null, 'La mesa de Teodoro, ordenada al milímetro.', 'Muy ordenada.', 'E223');
   await TX('coger', 'catacumba_a_pecera', null, 'No la cojo: esta puerta separa el papel del clic.', '1994', 'E222');
-  await TX('coger', 'fax', null, 'Pesa lo que pesa una década.', 'de 1992', 'E241');
+  // [C1] 20 (poda): «Pesa lo que pesa una década.» se va; Coger el fax cae en la respuesta por defecto (sin «de 1992»)
+  await clearLog(); await verb('coger', 'fax', null);
+  ok(!(await logHas('Pesa lo que pesa una década.')) && !(await logHas('de 1992')) && await G(() => __game.log.some(l => l.who === 'bruno')), 'E241 + [C1] 20: Coger el fax, la respuesta por defecto (ni «década» ni «de 1992»)');
   await TX('mirar', 'aurora_galerada', null, 'Aurora, correctora. Tiene un boli rojo clavado en el moño. Por si acaso.', null, 'E237 (E7: vuelve «Por si acaso.»)');
   await TX('mirar', 'fax_enmarcado', null, 'Un fax enmarcado: «¿Esto lo has contrastado?».', '2003', 'E242');
   // X1 (Aurora antes del café), con clic en la opción

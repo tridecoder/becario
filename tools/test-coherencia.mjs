@@ -395,7 +395,7 @@ try {
     await T.raton('hablar', 'pilar_escaleta'); await T.pasar();
     await T.clicOpcion('Creo que sé dónde está tu 112.'); await T.pasar();
     L = await dice(async () => { await T.clicOpcion('En el armario 27, en Sistemas.'); });
-    ok(await T.flag('eventos_album_dado') === true && L.includes('¡CIENTO DOCE! ¡Vuelvo a ser persona!'), 'la 112 en el armario 27: «¡CIENTO DOCE! ¡Vuelvo a ser persona!»');
+    ok(await T.flag('eventos_album_dado') === true && L.includes('Ciento doce.') && !L.some(t => /CIENTO DOCE|Vuelvo a ser persona|asistente consta/.test(t)), 'la 112 en el armario 27: «Ciento doce.» ([C1] 2: ya no «¡CIENTO DOCE! ¡Vuelvo a ser persona!»)');
     await T.pasar();
     L = await dice(async () => { await G(() => __game.doVerb('hablar', 'sillas_evento')); await G(() => __game.doVerb('mirar', 'sillas_evento')); await G(() => __game.doVerb('usar', 'mesa_sonido', 'movil')); });
     ok(L.some(t => t.includes('Ciento doce sillas en silencio')) && L.some(t => t.startsWith('Ciento doce, según Pilar.')) && L.some(t => t.includes('Lo oyen ciento doce sillas.')) && !n113(L).length,

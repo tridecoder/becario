@@ -141,7 +141,7 @@ async function presentacionVillano(api) {
     api.faceActor(L, 'left');
     await api.anim(L, 'reach', 500);
     await talk(api, [[L, 'Aquí ya tenemos una IA. Herminia. Hace sola las infografías.'], [I, '¿Cuánto factura?'],
-      [L, 'Nada. La hice yo. En tres fines de semana.'], [I, 'Entonces no es una IA. Es un hobby.']]);
+      [L, 'Nada. La hice yo. En tres fines de semana.'], [I, 'Entonces es un hobby.']]);
     // (Anselmo cruza su cinta, llega a la mesa de Infografía y da una vuelta de cinta al portátil. Rasss. Estado cinta_1.)
     await anselmoALaMesa(api);
     await api.anim(A, 'reach', 600);

@@ -12,7 +12,7 @@ import { SFX, fundidoBlanco } from './planta_noble.js';
 import artAdmin from '../rooms/art/administracion.art.js';
 import artSala, { LECTOR_AT, detalleAtrezo } from '../rooms/art/sala_amazonas.art.js';
 import { getFrame } from '../../engine/sprites.js';
-import { rect, hline, label } from '../../engine/draw.js';
+import { rect, hline, label, ellipse, line, px } from '../../engine/draw.js';
 import { auricularRojo, cableRizado } from '../actors.js';
 
 const INIGO = 'inigo_sinergia', GERV = 'gervasio_acta', LECTOR = 'lector_medio', RUBEN = 'ruben', BEGONA = 'begona_triplicado';
@@ -95,7 +95,10 @@ export const duelInigo = {
         }
         await sayR(api, 'Hola. Soy la inversión.');
         await sayI(api, '...Eso es una alucinación.');
-        await sayR(api, 'No. Es un becario. Es más barato, pero se nota.');
+        // [C1] 1: fuera «No. Es un becario. Es más barato, pero se nota.»: Brais saluda con la mano, sin texto
+        api.faceActor(RUBEN, 'down');
+        await api.anim(RUBEN, 'reach', 650);
+        await api.wait(250);
       } },
     { atScore: 4, text: 'Esto ya lo ha decidido la Reunión de Dirección.', object: 'acta_reunion',
       wrongObject: { ticket_n1: 'Eso ya me lo has enseñado. No escala dos veces.' },
@@ -164,12 +167,14 @@ export async function climaxEntrada(api) {
       await sayI(api, 'Siguiente.');
       await api.wait(700);
       await sayI(api, ['Siguiente.', 'Perfecto. La 247, como veis, tiene mucho recorrido.']);
-      await api.say(['El proyector se colgó en la 247 hace tres semanas.']);
       await sayI(api, ['...y en la fase 3, el papel pasa a ser un recuerdo de marca.',
         '¿Vacante? Esto es una Reunión de Dirección. Los becarios no tienen voz.']);
       await api.say('Pero tienen correo.');
       await api.anim('bruno', 'reach', 500);
       await api.say('Respondo a todos.');
+      // [C1] 4: el «a un metro» de la casa, por fin en boca de Bruno (solo la primera vez)
+      await sayI(api, 'Estoy a un metro, Vacante.');
+      await api.say('Por eso.');
     } else {
       await sayI(api, 'Siguiente.');
       await api.anim('bruno', 'reach', 400);
@@ -254,7 +259,7 @@ export async function climaxEmpujon(api) {
     await sayI(api, '...¿Y quién ha validado la fase 1?');
     await api.wait(1800);                                          // (silencio largo; alguien deja de teclear)
     await sayG(api, 'Diecinueve años y nadie lo había preguntado.');
-    await sayI(api, 'Sin Lector Medio no hay plan. Era toda mi muestra.');
+    await sayI(api, 'Era toda mi muestra.');                       // [C1] 10
     await api.wait(700);                                           // saca su matriz 2x2. Se busca. Se encuentra.
     await sayI(api, ['«Prescindible. Caro.»', 'Es la primera vez que la matriz me pone en algún sitio.']);
     // adenda 9.5 · la diapositiva 248
@@ -286,6 +291,7 @@ export async function climaxEmpujon(api) {
     // «Benita. Tira.» (por los altavoces, la voz de Teodoro por el teléfono rojo): un inserto en la esquina enseña
     // la Catacumba, con Teodoro al aparato, el auricular en la oreja y el cable rizado hasta el teléfono descolgado.
     api.sfx('phone');
+    api.game.relojInserto = '20:59'; api.game.relojInsertoTic = null;
     api.game.hud = insertoTeodoro(api.game); api.game.hudTop = 0;
     try {
       await api.wait(700);
@@ -293,6 +299,8 @@ export async function climaxEmpujon(api) {
       INS.habla = 'aurora_galerada';
       await api.sayAs('aurora_galerada', 'Tira, Teodoro.', { at: [INSERTO.x + (INSERTO.w >> 1), INSERTO.y + INSERTO.h + 16] });
       INS.habla = 'teodoro_cuerpodoce';
+      api.game.relojInserto = '21:00'; api.game.relojInsertoTic = api.game.time; api.sfx('click');   // [C1] 18: tic. Las 21:00
+      await api.wait(650);                                          // el tic se ve antes de que hable Teodoro
       await api.sayAs('teodoro_cuerpodoce', 'Benita. Tira.', { at: [INSERTO.x + (INSERTO.w >> 1), INSERTO.y + INSERTO.h + 16] });
       await api.wait(300);
     } finally { api.game.hud = null; INS.habla = null; }
@@ -322,6 +330,15 @@ export async function climaxEmpujon(api) {
 // ---------------------------------------------------------------- inserto: Teodoro al teléfono rojo, en la Catacumba
 const INSERTO = { x: 6, y: 6, w: 92, h: 60 };
 const INS = { habla: null };                                       // [P11] quién habla en el inserto (anima su boca)
+/** [C1] 18: el reloj de la Redacción de papel en el inserto. Parado en las 20:59 toda la noche; en «Benita. Tira.» da
+ *  un tic: 21:00 (solo aquí: los demás relojes de la casa siguen en las 20:59). `game.relojInserto` lo leen las pruebas. */
+function relojInserto(g, cx, cy, hora, ink) {
+  ellipse(g, cx, cy, 9, 9, ink); ellipse(g, cx, cy, 8, 8, '#9a9488'); ellipse(g, cx, cy, 7, 7, '#ffffff');
+  for (let i = 0; i < 12; i += 3) { const a = i / 12 * Math.PI * 2; px(g, Math.round(cx + Math.sin(a) * 6), Math.round(cy - Math.cos(a) * 6), ink); }
+  if (hora === '21:00') { line(g, cx, cy, cx - 4, cy, ink, 2); line(g, cx, cy, cx, cy - 6, ink); }   // las nueve en punto
+  else { line(g, cx, cy, cx - 4, cy - 1, ink, 2); line(g, cx, cy, cx - 1, cy - 6, ink); }            // las 20:59, como en la sala
+  px(g, cx, cy, '#cc2c20');
+}
 export function insertoTeodoro(game) {
   const t0 = game.time;
   // planos de color de la Redacción de papel (content/rooms/art/lib-catacumba-limpia.js): pared ocre, zócalo verde
@@ -343,6 +360,13 @@ export function insertoTeodoro(game) {
     const cx0 = x + w - 40;
     rect(g, cx0, y + 5, 36, 13, K.ink); rect(g, cx0 + 1, y + 6, 34, 11, K.papel); rect(g, cx0 + 1, y + 6, 34, 2, K.rojo);
     label(g, 'BENITA', cx0 + 18, y + 6, K.rojoSh, { align: 'center' });
+    // [C1] 18: el reloj de pared, entre el rótulo CIERRE y el cartel de la rotativa
+    {                                                                // el tic: el reloj da un bote y se enciende un aro
+      const dt = game.relojInsertoTic == null ? 1e9 : game.time - game.relojInsertoTic;
+      const bote = dt < 120 ? -2 : dt < 240 ? -1 : 0;
+      if (dt < 600) ellipse(g, x + 42, y + 15 + bote, 11, 11, '#f4d23c');
+      relojInserto(g, x + 42, y + 15 + bote, game.relojInserto || '20:59', K.ink);
+    }
     // el teléfono rojo, descolgado, sobre la mesa (a la derecha de Teodoro)
     const bx = x + 70, by = y + 47;
     rect(g, bx - 1, by - 1, 18, 8, K.ink); rect(g, bx, by, 16, 6, K.rojo); rect(g, bx, by + 4, 16, 2, K.rojoSh);
@@ -388,8 +412,7 @@ async function heroeDeLaComa(api, duel) {
     api.sfx('phone');                                              // el teléfono de conferencias: CONTROLLING
     await api.wait(600);
     await evTel(api, 'Buenas noches. Una cosita. Muy pequeña.');
-    await sayI(api, '¿Evaristo? ¿Otra vez?');                         // [P14] Íñigo ya le conoce
-    await sayG(api, 'El que llama. De mis tres móviles, uno es para no cogerle.');
+    await sayI(api, '¿Evaristo? ¿Otra vez?');                         // [P14] Íñigo ya le conoce ([C1] 10: sin Gervasio)
     await evTel(api, 'Cláusula 12: punto de miles y coma decimal. «48,000» son 48 euros.');
     await sayI(api, '¡Es formato internacional! ¡Lo entiende todo el mundo!');
     await evTel(api, ['Cláusula 13: ley española. Lo oscuro, contra quien lo escribe.',

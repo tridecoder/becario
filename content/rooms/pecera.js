@@ -59,7 +59,7 @@ async function leerCorreoRamirez(api) {
   await api.say(['Con silla, el correo se ve. Ramírez, en 2019: «¿Has podido verlo?».',
     'En borradores, mi respuesta: «Poder, he podido».', 'Nunca la mandé. La apunto.']);
   api.learnReply('rep_11');
-  await api.say(['Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».', '«Bueno, fuera no. Dentro. Muy dentro».']);
+  // [C1] 14: fuera la autorrespuesta de Brais de la primera lectura (sale en el «Mirar» de después)
 }
 
 // [N11] el cuadrante de guardias, por estados (el arte lee los mismos flags)
@@ -67,8 +67,7 @@ async function mirarCuadrante(api) {
   if (api.flag('pecera_reyes_brais')) await api.say('Reyes: Brais. A rotulador de Comercial. Es su primer turno.');
   else if (api.flag('ruben_libre')) await api.say(['El pósit del Titulator, arrancado. Debajo, otra vez: Bruno, Bruno, Bruno, Bruno.',
     'Vuelvo a tener las cuatro guardias. Es lo que tiene constar.']);
-  else if (api.flag('acto_2_iniciado')) await api.say(['Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000».',
-    'Es lo primero que me quitan que no quería.']);
+  else if (api.flag('acto_2_iniciado')) await api.say('Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000».');
   else await api.say(['Guardias de fiestas: Nochebuena, Navidad, Nochevieja y Reyes.', 'Las cuatro: Pellejo.']);
 }
 
@@ -392,7 +391,7 @@ export default buildRoom({
         } else {
           // [N4] [N17] rota con el sondeo de la cena (el que ha visto Íñigo)
           if (api.inc('pecera_ordenador_n') % 2 === 0) await api.say('Mi sondeo de fechas para la cena: cuatro días, cero votos.');
-          else await api.say(['Bandeja de entrada. Ramírez sigue preguntando si he podido.', 'Y Brais sigue fuera de la oficina. Bueno, dentro. Muy dentro.']);
+          else await api.say(['Bandeja de entrada. Ramírez sigue preguntando si he podido.', 'Y Brais, fuera de la oficina. Bueno, dentro. Muy dentro.']);
         }
       },
       usar: async (api) => {
@@ -406,7 +405,15 @@ export default buildRoom({
         await api.wait(900);
         api.give('pieza_opa');
         api.setFlag('pieza_escrita', true);
-        await api.say(['Lo escribo fuera del CMS: ahí dentro vive el Titulator.', 'Treinta y una líneas. Sin adjetivos. Bueno, con uno.']);
+        await api.say('Treinta y una líneas. Sin adjetivos. Bueno, con uno.');
+        // [C1] 6: se levanta y se lo anuncia a la Redacción. Nadie levanta la vista; la guardia sigue tecleando. La
+        // única que contesta es Herminia, midiendo (la escena de abajo, que empieza con su pitido).
+        api.face('down');
+        await api.wait(500);
+        await api.say('Tengo una exclusiva.');
+        await api.wait(500);
+        api.sfx('typewriter');
+        await api.wait(1300);
         if (!api.flag('herminia_midio')) await api.scene('pecera_herminia_mide');           // E1.4.1
         await api.scene('pecera_opa_ab');                                                     // E4 S4 (una vez)
       },
@@ -460,7 +467,6 @@ export default buildRoom({
         else await api.sayAs(A, '¡Eh! Eso es infraestructura.');
       },
       coger: 'Si me llevo un trozo, Anselmo me reclama soberanía.',
-      'usar:chicle': 'No. Un chicle en una frontera es un tratado.',
       'usar:chaqueta_ramirez': 'Si la dejo en la frontera, Anselmo la envuelve.',
       empujar: 'La piso. Anselmo me mira el zapato como a un paquete sin declarar.',
     } },

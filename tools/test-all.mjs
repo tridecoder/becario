@@ -2,7 +2,7 @@
 // TODAS LAS PRUEBAS con una tabla de resumen. Cada herramienta levanta su propio servidor en un puerto libre, así que
 // varios agentes pueden lanzarlas a la vez (y este script las lanza en paralelo: --jobs).
 //
-//   node tools/test-all.mjs                      todo (40 pruebas; ≈ 30 min con 3 en paralelo: test-e5, test-e6 y test-bloqueos pasan de 10)
+//   node tools/test-all.mjs                      todo (41 pruebas; ≈ 30 min con 3 en paralelo: test-e5, test-e6 y test-bloqueos pasan de 10)
 //   node tools/test-all.mjs --rapido             muestra: smoke sin dispositivos ni llamadas en tiempo real, play-mouse
 //                                                solo geometría, fuzz --rapido (≈ 2 min)
 //   node tools/test-all.mjs --sala=pecera        lo que toca a esa sala: check, motor, vista previa (tools/sala.mjs),
@@ -83,6 +83,7 @@ if (salas) {
   add('nav-t3', 'test-nav-t3.mjs', [], 1500);         // Navidad, tanda 3: decorado y abrigos, el gorro, los roscones y el haba, termostato, manta, cesta, lotería, respuestas automáticas; sin solapes de clic; partidas viejas; capturas de las diez salas
   add('nav-t4', 'test-nav-t4.mjs', [], 1500);         // Navidad, tanda 4: el epílogo en el mesón con el ratón (cada momento), la cadena final literal contra la copia limpia, variantes de opcionales, partidas viejas (también a mitad del epílogo)
   add('simplificacion', 'test-simplificacion.mjs', [], 1200);   // simplificación de los actos II-III: el hueco sin la reunión, el alta en Sistemas, D2 3 de 4, D4 a cuatro fallos, avisos de réplicas, opcionales, partidas viejas
+  add('comedia-c1', 'test-comedia-c1.mjs', ['--sin-capturas'], 1200);   // [C1] las 20 mejoras del script doctor: cortes, el contador, «a un metro», la exclusiva, el «No.» en el café, la reunión al entrar, el reloj de las 21:00
   add('coherencia', 'test-coherencia.mjs', [], 1200);  // lo que el juego da por hecho, pasa (Evaristo y su L2, correos que llegan, presuposiciones, sillas, Gervasio que insiste, partidas sin L2)     // puertas ocultas: cada paso sin cada requisito, pistas por sub-estado, los tres casos del dueño, partidas antiguas
 }
 const solo = args.solo ? String(args.solo).split(',') : null;

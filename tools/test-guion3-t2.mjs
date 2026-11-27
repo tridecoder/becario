@@ -282,10 +282,10 @@ try {
   await sleep(500); if (vNeg) await shot('maripaz-sin-web');
   await rapido(true); await idle(); await conDismisser();
   ok(await logHas('Aunque la web no publica desde las cuatro.') && vNeg && !(await state()).duel && !(await G(() => __game.game.lastDuel)), '«Aunque la web no publica desde las cuatro.» / «Arréglala y te lo pongo por escrito.» y no hay duelo');
-  ok(await logHas('Es un exnovio.'), 'la primera vez, también lo del exnovio');
+  ok(await logHas('¿Ocho meses sin confirmar?') && await logHas('...Ocho meses.') && !(await logHas('Es un exnovio.')), 'la primera vez, también lo de los ocho meses ([C1] 8: sin «exnovio»)');
   await clearLog();
   await verb('hablar', 'maripaz_remitido'); await G(() => __game.chooseText('Siestatón no ha confirmado')); await idle();
-  ok(await logHas('Aunque la web no publica desde las cuatro.') && !(await logHas('Es un exnovio.')) && !(await state()).duel, 'otra vez: solo la negativa');
+  ok(await logHas('Aunque la web no publica desde las cuatro.') && !(await logHas('Ocho meses')) && !(await state()).duel, 'otra vez: solo la negativa');
   await salir();
 
   step('Acto II · Sistemas atiende con el CMS caído (R12) y no hay «Ticket 0.441»');
@@ -358,7 +358,7 @@ try {
   await rapido(true);
   await d1; await idle(); await salir(); await conDismisser();
   ok(vRot && await tiene('rotulador_rojo') && await flag('casilla_hueco'), 'Maripaz: «Y llévate mi rotulador de objetivos. Lo que pintes, lo cobro como espacio.» → rotulador');
-  ok((await logIdx('Tenías la espalda desaprovechada.')) < (await logIdx('Y llévate mi rotulador')), 'después del adhesivo');
+  ok(!(await logHas('Tenías la espalda desaprovechada.')) && await flag('bruno_con_banner'), 'después del adhesivo ([C1] 5: pegado sin globo)');
   await R.run(['ir', 'ecosistema']); await idle();
   await clearLog();
   await verb('mirar', 'termometro_ventas');
@@ -498,11 +498,12 @@ try {
   await R.run(['ir', 'cpd']); await R.run(['verbo', 'tirar', 'papel_continuo']); await idle();
   for (const t of ['Fuentes Próximas. Muy próximas: la impresora de los Despachos sale aquí.', 'El jueves salió por aquí una reserva: comida con Hidrovoltia. Y la opa.',
     'Te lo mandé yo. Pensé: si sale en papel, alguien bajará a ver quién lo filtró.', 'Nadie baja nunca. Has bajado tú.', '...Eres mi fuente.',
-    'Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.'])
+    'De julio. El ticket es de julio.', 'Solo salgo de fondo, en las de Eventos.'])   // [C1] 12
     ok(await logHas(t), `revelación: «${t}»`);
+  ok(!(await logHas('Nadie me ha hecho nunca una foto.')), 'revelación: [C1] 12 sin «Nadie me ha hecho nunca una foto.»');
   ok(!(await logHas('UN BECARIO VIVE EN UN ARMARIO')) && !(await logHas('la impresora de Íñigo')) && !(await logHas('¿Me traes un táper')), 'fuera de la escena: el contagio de titulares, «la impresora de Íñigo» y el táper');
   const nRev = (await logIdx('Solo salgo de fondo, en las de Eventos.')) - (await logIdx('BECARIO DETECTADO')) + 1;
-  ok(nRev > 0 && nRev <= 21, `la escena automática, de «BECARIO DETECTADO» a la foto de Eventos: ${nRev} líneas (21 con las de Eventos de la tanda 3)`);
+  ok(nRev > 0 && nRev <= 22, `la escena automática, de «BECARIO DETECTADO» a la foto de Eventos: ${nRev} líneas (21 con las de Eventos de la tanda 3; 22 con «De julio. El ticket es de julio.», [C1] 12)`);
   await clearLog();
   await raton('hablar', 'ruben', null, false);
   await until(() => !!__game.currentDialogOptions(), null, 20000);
@@ -519,7 +520,7 @@ try {
   await verb('hablar', 'ruben'); await G(() => __game.chooseText('Ahora vuelvo.')); await idle();
   ok(!(await logHas('Salir, salgo')) && !(await logHas('¿Me traes un táper')), 'la segunda vez, solo «No me voy. No puedo.»');
   await jugar([41, 42, 43, 44, 45]);                      // ([P12] el 42 es la silla del armario)
-  ok(await logHas('Baja como Titulator. Alta como becario.'), '[P14] el ticket nº 1: «Baja como Titulator. Alta como becario.»');
+  ok(await logHas('El álbum, de vuelta. La foto se queda en el ticket.') && !(await logHas('Baja como Titulator. Alta como becario.')) && await tiene('ticket_n1'), '[P14] el ticket nº 1 ([C1] 3: sin «Baja como Titulator. Alta como becario.»)');
   await jugar([46]);
   await guardar('t2_d4');                                // (antes de entrar a la Sala: el paso 47 abre el D4)
 

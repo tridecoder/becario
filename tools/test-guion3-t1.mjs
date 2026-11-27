@@ -201,8 +201,9 @@ try {
   step('[P9] Despachos: el ordenador de Gervasio (R07) · Redacción: el ordenador de Bruno con el borrador (R11)');
   await clearLog();
   await jugarHasta(11, 11);
-  for (const t of ['Teodoro, por fax escaneado: "¿En qué acta consta?".', 'No hay respuesta. Gervasio no ha escrito un acta en su vida.'])
+  for (const t of ['Teodoro, por fax escaneado: "¿En qué acta consta?".', 'Sin respuesta.'])   // [C1] 15
     ok(await logHas(t), `ordenador de Gervasio: «${t}»`);
+  ok(!(await logHas('No hay respuesta. Gervasio no ha escrito un acta en su vida.')), 'ordenador de Gervasio: [C1] 15 fuera «No hay respuesta. Gervasio no ha escrito…»');
   await jugarHasta(12, 12);
   await guardar('t1_acto1');                            // partida del Acto I (para la migración)
   await R.run(['ir', 'pecera']); await idle();
@@ -214,8 +215,9 @@ try {
   await shot('ordenador-borrador');
   await rapido(true); await idle(); await seguir();
   for (const t of ['Con silla, el correo se ve. Ramírez, en 2019: «¿Has podido verlo?».', 'En borradores, mi respuesta: «Poder, he podido».',
-    'Nunca la mandé. La apunto.', 'Y una autorrespuesta de Brais: «Estoy fuera hasta el 8 de enero».'])   // [N10] (Navidad, tanda 3)
+    'Nunca la mandé. La apunto.'])
     ok(await logHas(t), `ordenador de Bruno: «${t}»`);
+  ok(!(await logHas('Estoy fuera hasta el 8 de enero')) && !(await logHas('Muy dentro')), 'ordenador de Bruno: [C1] 14 acaba en «Nunca la mandé. La apunto.» (sin la autorrespuesta de Brais)');
   ok(await flag('rep_11'), 'R11 aprendida');
   await verb('mirar', 'ordenador_bruno');
   ok(await logHas('Bandeja de entrada. Ramírez sigue preguntando si he podido.'), 'Mirar (después): «Ramírez sigue preguntando si he podido.»');

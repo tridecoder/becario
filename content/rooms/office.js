@@ -204,7 +204,7 @@ async function huidaMercados(api) {
   api.sfx('door');
   api.placeActor(MER, null);
   await api.face('right');
-  await api.say('Lo adopto. Es lo primero que tengo a mi cargo.');
+  await api.say('Lo adopto.');
   return 'exit';
 }
 const dialogoMercados = {
@@ -370,7 +370,6 @@ export default buildRoom({
         'dar:*': async (api) => { await lcd(api, 'E-46: ESO NO ES UN CAFÉ.'); },
         empujar: NI_LA_ROZO,
         tirar: NI_LA_ROZO,
-        coger: 'Pesa lo que un convenio colectivo.',
         abrir: 'La abro. Dentro, un pósit: «Si lees esto, salúdala. — C.»',
         cerrar: 'Ya está cerrada. Abierta, solo con buenas palabras.',
         usar: 'Pulso el botón del café. Me mira y espera a que la salude.',

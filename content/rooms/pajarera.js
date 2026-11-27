@@ -108,7 +108,7 @@ async function suplica(api, primera) {
     });
   } finally { api.setState('pantalla_titulator', 'rotando'); }
   if (primera) {
-    await api.say('Un titular pidiendo socorro. Con número de armario. Eso no es clickbait.');
+    await api.say('Un titular pidiendo socorro. Con número de armario.');   // [C1] 13
     if (here(api, I)) await api.sayAs(I, 'Alucinaciones. Es normal en modelos tan avanzados.');
   } else {
     await api.say('Otra vez: «ARMARIO 27». Los titulares no se repiten. Las personas, sí.');
@@ -296,7 +296,7 @@ async function gervasioDerrota(api, info = {}) {
   await api.anim(api.player, 'reach', 700);                    // (Bruno escribe en la libreta, despacio.)
   if ((info.perdidos || 1) > 1) await api.say('«Acuerdos: uno, perder otro duelo». Mi segunda acta. Ya tengo archivo.');
   else await api.say('«Acuerdos: uno, perder un duelo». Ya está. Mi primera acta.');
-  await gv(api, 'Un acta escrita por un becario no es un acta. Es un diario.');
+  await gv(api, 'Eso es un diario.');                                     // [C1] 19
 }
 
 export default buildRoom({
@@ -495,7 +495,7 @@ export default buildRoom({
               do: async (api) => talk(api, [[I, 'Alucinaciones. Es normal en modelos tan avanzados.'], ['B', 'Ha escrito «ayúdame».'],
                 [I, 'Es un modelo muy empático. Le tenemos en un entorno de concentración.']]) },
             { id: 'despedir', text: '¿Usted va a despedir a alguien esta noche?', once: true,
-              reply: ['Yo no recorto personas, Vacante.', 'Recorto la distancia entre las personas y la puerta.'] },
+              reply: 'Yo no recorto personas, Vacante.' },                       // [C1] 19
             { id: 'reunion', text: '¿Y si en la Reunión de Dirección dicen que no?', once: true, tras: 'despedir', reply: 'El Lector Medio nunca dice que no. Lleva tres semanas asintiendo.' },
             { id: 'controlling', text: '¿Y el de Controlling?', once: true, tras: 'reunion',
               reply: ['Me llama por las comas de las facturas. Le tengo en azul.', 'Excusas. Pero muy bien puntuadas.'] },
@@ -565,5 +565,5 @@ async function leerEnviados(api) {
   await api.say(['Enviados. Gervasio a Teodoro: "Me consta que esto ya lo hablamos".',            // paso 11 (E2 §7.4)
     'Teodoro, por fax escaneado: "¿En qué acta consta?".']);                       // [P9] R07
   api.learnReply('rep_07');
-  await api.say('No hay respuesta. Gervasio no ha escrito un acta en su vida.');      // [P9] siembra el D3
+  await api.say('Sin respuesta.');                                     // [P9] siembra el D3 ([C1] 15)
 }

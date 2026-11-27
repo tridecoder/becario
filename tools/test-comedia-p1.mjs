@@ -270,7 +270,8 @@ try {
   must((await logWho('¡Desbandada en la Sala Amazonas!')) === 'celestino', 'rejilla: el hito no lo narra Celestino');
   await clearLog();
   for (let i = 0; i < 6; i++) await verb('usar', 'rejilla_cpd');
-  await expectLog(['¡Vacante encara la planta 2!', 'Es mi primera cobertura nacional.', 'Lo sé desde el chicle.', 'Original. Duplicado.'], 'rejilla, rotación');
+  await expectLog(['¡Vacante encara la planta 2!', 'Me retransmiten hasta el sótano.', 'Lo sé desde el chicle.', 'Original. Duplicado.'], 'rejilla, rotación');
+  await expectNoLog(['Es mi primera cobertura nacional.'], '[C1] 20: la poda del tic «Es mi primera…»');
   must(!(await logHas('¡Desbandada')), 'rejilla: repite el hito');
   ok('Rejilla: retransmite el hito pendiente; rotación con la cobertura de Celestino (Acto II)');
 
@@ -319,7 +320,8 @@ try {
     'A mí, en bocadillos de atún. A Íñigo le pagan por mí 48.000 al mes.',
     'la impresora de los Despachos sale aquí.', 'Te lo mandé yo. Pensé: si sale en papel, alguien bajará a ver quién lo filtró.', '...Eres mi fuente.',
     'Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.',                  // [simplificación] el alta, en Sistemas
-    'Y Eutimio no da de alta a nadie sin foto.', 'Solo salgo de fondo, en las de Eventos.'], '4.6 + E2 §5.4 + [P11] [P14] F.P. + [simplificación]');
+    'Y Eutimio no da de alta a nadie sin foto.', 'De julio. El ticket es de julio.', 'Solo salgo de fondo, en las de Eventos.'], '4.6 + E2 §5.4 + [P11] [P14] F.P. + [simplificación] + [C1] 12');
+  await expectNoLog(['Nadie me ha hecho nunca una foto.'], '[C1] 12: la foto, con el móvil levantado');
   await expectNoLog(['Mi baja está en un pósit', 'Anselmo no mueve un pósit'], '[simplificación] fuera el pósit del tablero de Anselmo');
   await expectNoLog(['EL 4 TE SORPRENDERÁ', '¿Me traes un táper, ya que vas?', 'la impresora de Íñigo'], '[P6] [P14] fuera de la escena');
   await expectNoLog(['Nemesio', 'Cuarenta y ocho mil.', 'Seis años en la web. Se pega.', 'Entonces el nuevo soy yo.', 'Qué ilusión.', '¿Tú eres el nuevo?', 'Bocadillos de máquina',

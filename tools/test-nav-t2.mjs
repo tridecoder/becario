@@ -421,7 +421,7 @@ try {
   // el cuadrante en el Acto II; Íñigo y las guardias; Teodoro
   await clearLog();
   await raton('mirar', 'cuadrante_guardias');
-  ok(await ordenLog('Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000».', 'Es lo primero que me quitan que no quería.'), '[N11] el cuadrante (Acto II): los pósits del Titulator');
+  ok(await ordenLog('Mis cuatro guardias tienen un pósit encima: «TITULATOR 3000».') && !(await logHas('Es lo primero que me quitan')), '[N11] el cuadrante (Acto II): los pósits del Titulator ([C1] 20: sin «Es lo primero que me quitan…»)');
   await enFoto('cuadrante_guardias'); await shot('cuadrante-acto2'); await seguir();
   await R.run(['ir', 'pajarera']);
   await clearLog();

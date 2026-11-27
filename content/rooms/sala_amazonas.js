@@ -248,8 +248,10 @@ export const duelMaripaz = {
       api.faceActor(MARIPAZ, 'right');
       await api.anim(MARIPAZ, 'reach', 350);
       api.setFlag('bruno_con_banner', true);
-      api.sfx('hit');
-      await sayM(api, 'Y esto, por las molestias. Tenías la espalda desaprovechada.');
+      api.sfx('hit');                                               // [C1] 5: sin globo; lo descubre Yoli
+      await api.wait(250);
+      api.face('left'); await api.wait(450);                        // Bruno se vuelve a mirar: nada. Se encoge y sigue
+      api.face('right'); await api.wait(250);
       // [P11] [P14] el rotulador de objetivos: el del termómetro de Marketing, con un trozo de cordel (desde el Acto II el
       // cordel está vacío). Una partida vieja que ya lo cogió del termómetro no lo recibe dos veces.
       if (!api.has('rotulador_rojo')) {
@@ -272,8 +274,29 @@ export const duelMaripaz = {
     if (!api.has('rotulador_rojo')) darRotulador(api);                  // (si se salta la escena)
   },
 };
+/** [C1] 8: el arranque del D1, sin chiste: Maripaz lo pregunta, mira la tableta y se lo confirma a sí misma. */
+async function ochoMeses(api) {
+  await sayM(api, '¿Ocho meses sin confirmar?');
+  api.sostener(MARIPAZ, tabletaAlLado);                             // mira la tableta
+  await api.wait(900);
+  await sayM(api, ['...Ocho meses.', 'Los paso a la web, que allí cabe todo. Pero alguien tiene que llamarles.']);
+  api.sostener(MARIPAZ, null);
+}
 /** [P11] El premio del D1: el rotulador de objetivos (se usa con el kanban en el Acto III). */
 function darRotulador(api) { api.give('rotulador_rojo'); api.sfx('pickup'); }
+// el saludo de la reunión (árbol de Gervasio; [C1] 17: también suena solo al entrar en el Acto II)
+const REUNION_PUNTO_TRES = 'Estamos en el punto tres. Desde marzo. Se está... se avanza.';
+const REUNION_MARIPAZ = 'Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.';
+/** [C1] 17: la reunión, oída al entrar (las líneas del saludo de Gervasio en `gervasio_reunion`, sin texto nuevo). */
+async function reunionSuena(api) {
+  await api.wait(300);
+  await sayG(api, REUNION_PUNTO_TRES);
+  if (aqui(api, 'mercados_2')) await sayMe(api, 2, '¿Sigue siendo marzo?');
+}
+/** La línea de Maripaz en la reunión: una vez, al hablarle a Gervasio (al entrar no suena: son dos globos, no tres). */
+async function reunionMaripaz(api) {
+  if (aqui(api, MARIPAZ) && !api.flag('casilla_hueco') && api.once('sala_amazonas_reunion_maripaz')) await sayM(api, REUNION_MARIPAZ);
+}
 /** [P14] Antes de la estampida, si el CMS sigue caído, Maripaz anuncia la condición de la web (una vez). */
 async function maripazPideWeb(api) {
   if (api.flag('cms_vivo') || !aqui(api, MARIPAZ) || api.flag('maripaz_pide_web')) return;
@@ -607,11 +630,12 @@ export default buildRoom({
       onStart: async (api) => {
         if (!api.once('sala_amazonas_reunion_saludo')) {
           await sayG(api, 'Seguimos en el punto tres. Se avanza.');
+          await reunionMaripaz(api);
           await maripazPideWeb(api);                       // (si la primera vez fue en el Acto I, sin Maripaz)
           return;
         }
-        await sayG(api, 'Estamos en el punto tres. Desde marzo. Se está... se avanza.');
-        if (aqui(api, MARIPAZ) && !api.flag('casilla_hueco')) await sayM(api, 'Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.');
+        await sayG(api, REUNION_PUNTO_TRES);
+        await reunionMaripaz(api);
         await maripazPideWeb(api);
         if (aqui(api, 'mercados_2')) await sayMe(api, 2, '¿Sigue siendo marzo?');
       },
@@ -714,8 +738,7 @@ export default buildRoom({
                 if (!api.flag('cms_vivo')) {
                   if (!api.flag('sala_amazonas_maripaz_exnovio')) {
                     api.setFlag('sala_amazonas_maripaz_exnovio', true);
-                    await sayM(api, ['¿Ocho meses sin confirmar? Eso no es un cliente, cariño. Es un exnovio.',
-                      'Los paso a la web, que allí cabe todo. Pero alguien tiene que llamarles.']);
+                    await ochoMeses(api);
                   }
                   await sayM(api, ['Aunque la web no publica desde las cuatro.', 'Arréglala y te lo pongo por escrito.']);
                   api.setFlag('maripaz_pide_web', true);
@@ -724,8 +747,7 @@ export default buildRoom({
                 if ((api.flag('duel:maripaz:perdido_n') || 0) > 0) await sayM(api, INTRO_REVANCHA);
                 else {
                   if (!api.flag('sala_amazonas_maripaz_exnovio')) {
-                    await sayM(api, ['¿Ocho meses sin confirmar? Eso no es un cliente, cariño. Es un exnovio.',
-                      'Los paso a la web, que allí cabe todo. Pero alguien tiene que llamarles.']);
+                    await ochoMeses(api);
                   }
                   await planteamientoD1(api);
                 }
@@ -793,6 +815,10 @@ export default buildRoom({
     if (api.flag('sala_amazonas_lector_cae')) api.setFlag('sala_amazonas_lector_cae', 0);
     if (api.flag('sala_amazonas_gervasio_agachado')) api.setFlag('sala_amazonas_gervasio_agachado', false);
     if (api.getState('tele_amazonas') === 'entrada_1' && !api.flag('lector_derribado')) api.setState('tele_amazonas', 'normal');
+    // [C1] 17: la primera vez que Bruno entra en la Sala en el Acto II, con la reunión en marcha, la reunión suena sola
+    // (sin texto nuevo: es el saludo del árbol de Gervasio, que ya no se repite al hablarle)
+    if (!api.restoring && api.flag('acto_2_iniciado') && !api.flag('acto_3_iniciado') && !api.flag('reunion_terminada')
+      && aqui(api, GERV) && api.once('sala_amazonas_reunion_saludo')) await reunionSuena(api);
     // P16: «Usar puerta_sala con todo» (lo abre P2) → escena 7.4 y duelo D4. Nunca tras ganar.
     if (climaxActivo(api) && !api.flag('duelo_inigo_ganado')) await api.scene('climax_entrada');
   },

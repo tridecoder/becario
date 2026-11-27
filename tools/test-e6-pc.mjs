@@ -295,7 +295,8 @@ try {
   ok(await flag('ruben_encontrado') && await logHas('A mí, en bocadillos de atún. A Íñigo le pagan por mí 48.000 al mes.'), 'revelación: Brais dice lo de los 48.000');
   ok(!(await logHas('Con coma')) && !(await logHas('Eso es un compañero')), 'sin «Cuarenta y ocho mil. Con coma…» (B8) ni «…compañero» (B2)');
   // [P14] la foto: «Solo salgo de fondo, en las de Eventos.» (antes «Bueno, una. En Eventos. Al fondo.», E244 tumbada)
-  ok(await logHas('Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.') && await logHas('Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.'), 'X11 aplicada; [P14] la foto, en las de Eventos; [simplificación] el alta, de Eutimio');
+  ok(await logHas('Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.') && await logHas('De julio. El ticket es de julio.') && await logHas('Solo salgo de fondo, en las de Eventos.')
+    && !(await logHas('Nadie me ha hecho nunca una foto.')), 'X11 aplicada; [P14] la foto, en las de Eventos; [simplificación] el alta, de Eutimio; [C1] 12 la foto es de julio');
   await G(async () => { await __game.doVerb('hablar', 'ruben'); });
   await G(() => __game.chooseText('Ahora vuelvo'));
   await G(() => __game.waitIdle());
