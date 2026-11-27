@@ -62,7 +62,12 @@ const verA = (id) => G((id) => {
   g.camFollow = null; g.camTarget = null; g.camX = Math.max(0, Math.min(g.room.width - 320, Math.round(cx - 160)));
 }, id);
 const seguir = () => G(() => { __game.game.camFollow = __game.game.G.player; });
-const clicEn = async (id) => { await verA(id); await sleep(60); const c = await G(id => __game.screenPos(id), id); await page.mouse.click(c.x, c.y); };
+// (como haría un jugador: si alguien que anda —Anselmo con la linterna— pasa justo por delante, espera a que pase; con el
+// arte limpio los muñecos son más anchos y el cruce dura más)
+const tapadoPorQuienAnda = (id) => G(id => { const g = __game.game, o = g.roomObjects().find(o => o.id === id); if (!o) return false;
+  const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+  return Object.values(g.actors).some(a => a.room === g.room.def.id && a.visible && a.path && a.path.length && a.id !== g.G.player && (() => { const b = g.actorBox(a); return cx >= b.x - 4 && cx < b.x + b.w + 4 && cy >= b.y - 4 && cy < b.y + b.h + 4; })()); }, id);
+const clicEn = async (id) => { await verA(id); await sleep(60); for (let i = 0; i < 40 && await tapadoPorQuienAnda(id); i++) await sleep(100); const c = await G(id => __game.screenPos(id), id); await page.mouse.click(c.x, c.y); };
 const clicVerbo = async (v) => { const c = await G(v => __game.verbPos(v), v); await page.mouse.click(c.x, c.y); await sleep(40); };
 const clicInv = async (it) => { const c = await G(i => __game.invPos(i), it); await page.mouse.click(c.x, c.y); await sleep(40); };
 /** Verbo con el ratón: clic en el verbo, (en el objeto del inventario) y en el destino. */
@@ -201,12 +206,16 @@ try {
   await partida(III);
   await G(() => { __game.giveItem('rotulador_rojo'); __game.giveItem('album_eventos'); __game.giveItem('boli_muerto'); });
   await raton('usar', 'kanban', 'rotulador_rojo');
-  ok(await logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await opciones()), 'rotulador antes del álbum → «Ni se te ocurra…» (sin menú)');
+  ok(await logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await opciones()), 'rotulador con Brais aún en el armario → «Ni se te ocurra…» (sin menú) ([simplificación]: el kanban es opcional, con Brais libre)');
   await raton('usar', 'kanban', 'boli_muerto');
   ok(await logHas('Un boli no pinta en pizarra. Este, ni en papel.'), 'boli muerto con el tablero → su línea');
   await raton('dar', 'anselmo_monolito', 'album_eventos');
-  ok(await flag('album_validado') === true && !(await G(() => __game.state().inventory.includes('album_eventos'))) && await logHas('Las fotos me valen. Pero yo no escribo columnas nuevas.'),
-    'álbum a Anselmo → album_validado, el álbum se lo queda él, «Las fotos me valen…»');
+  ok(await flag('album_validado') === true && await G(() => __game.state().inventory.includes('album_eventos')) && await logHas('Las fotos me valen. Pero yo no escribo columnas nuevas.'),
+    'álbum a Anselmo → album_validado, «Las fotos me valen…»; [simplificación] el álbum vuelve a Bruno');
+  await raton('usar', 'kanban', 'rotulador_rojo');
+  ok(!(await opciones()), '[simplificación] con el álbum visto pero Brais en el armario, el tablero sigue sin abrirse');
+  // [simplificación] Brais sale con el alta de Eutimio (test-simplificacion.mjs): aquí se pone a mano, con su ticket
+  await G(() => { __game.setFlag('ruben_libre', true); __game.giveItem('ticket_n1'); __game.game.applyPresence(); __game.clearLog(); });
   // [guion3 t4] el rotulador llega siempre con el D1 (antes del Acto III): la línea de Anselmo sin él era inalcanzable y se
   // ha quitado (E6 N11 queda sin caso). En su lugar: el código ya no la tiene
   ok(!fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/rooms/pecera.js'), 'utf8').includes('Mi rotulador no sale de Desarrollo'),
@@ -232,15 +241,12 @@ try {
   await raton('usar', 'kanban', 'rotulador_rojo', false);
   await until(() => !!__game.currentDialogOptions());
   ok((await opciones()).includes('SALIDA EN VALOR') && !(await opciones()).some(o => /DESCOPE/.test(o)), 'con rep_13 sale SALIDA EN VALOR ([P12] y ninguna otra palabra)');
-  // (en modo rápido la escena pasa entera en un instante: se espía la mano de Brais con un setter)
-  await G(() => { window.__taper = false; const r = __game.game.actors.ruben; let h = r.hold;
-    Object.defineProperty(r, 'hold', { configurable: true, get: () => h, set: (v) => { h = v; if (v && v.item === 'taper_huerfano' && r.room === 'pecera') window.__taper = true; } }); });
+  // ([simplificación] Brais ya está en la ventana: lo del táper en la mano pasa a su salida del armario, en el alta de
+  // Eutimio; lo comprueba test-simplificacion.mjs)
   await clicOpcion('SALIDA EN VALOR');
-  await idle();
-  ok(await G(() => window.__taper), 'con taper_dado, Brais va a la ventana con el táper en la mano');
   await idle(); await seguir();
   const s1 = await G(() => ({ pd: __game.getFlag('posit_descopeado'), rl: __game.getFlag('ruben_libre'), col: __game.getFlag('columna_kanban'), inv: __game.state().inventory }));
-  ok(s1.pd && s1.rl && s1.col === 'salida' && s1.inv.includes('ticket_n1') && s1.inv.includes('rotulador_rojo'), `SALIDA EN VALOR → posit_descopeado, ruben_libre, ticket_n1, columna 'salida', el rotulador se queda (${JSON.stringify(s1)})`);
+  ok(s1.pd && s1.rl && s1.col === 'salida' && s1.inv.includes('ticket_n1') && s1.inv.includes('rotulador_rojo'), `SALIDA EN VALOR → posit_descopeado, columna 'salida'; el ticket y el rotulador se quedan (${JSON.stringify(s1)})`);
   ok(await logHas('¿Con qué has escrito eso? ...Rotulador de Comercial. De fuera.') && await logHas('Salida en valor. Ni hecho ni muerto, pero sale.')
     && await logCount('Entonces es de la casa.') === 1 && await logHas('Revocado. Fecha: hoy. Efectos: julio.') && !(await logHas('Consultoría')), 'las tres líneas del arranque (§3.5), C94, sin «Consultoría»');
   await G(() => __game.clearLog());

@@ -20,9 +20,10 @@ await page.goto(`http://localhost:${server.address().port}/`);
 await page.waitForFunction(() => !!window.__game);
 const urls = await page.evaluate(async () => {
   const D = await import('./engine/draw.js');
-  const { getFrame, paperDoll } = await import('./engine/sprites.js');
+  const { getFrame } = await import('./engine/sprites.js');
+  const { munecoLimpio } = await import('./engine/muneco-limpio.js');
   const { drawText } = await import('./engine/font.js');
-  const { microCenter } = await import('./content/rooms/art/lib-vestibulo-micro.js');
+  const { micro } = await import('./content/lib/kit.js');
   const { rect, hline, poly, glow } = D;
   const N = 64;
   const c = document.createElement('canvas'); c.width = N; c.height = N;
@@ -34,10 +35,10 @@ const urls = await page.evaluate(async () => {
     poly(g, [[32, 30], [32 + Math.cos(a0) * 90, 30 + Math.sin(a0) * 90], [32 + Math.cos(a1) * 90, 30 + Math.sin(a1) * 90]], '#b83a24');
   }
   rect(g, 9, 8, 50, 9, '#1a0606'); rect(g, 7, 6, 50, 9, '#1a1210');
-  microCenter(g, 'BECARIO', 32, 8, '#fff4d8');
+  micro(g, 'BECARIO', 32, 8, '#fff4d8', { align: 'center', registrar: false });
   // Bruno (el sprite del juego): cabeza y hombros a doble tamaño, en el centro de la portada
   const def = __game.game.content.actors.bruno;
-  const fr = getFrame(def.sprite || paperDoll(def.doll), 'idle', 'down', 0).canvas;
+  const fr = getFrame(def.sprite || munecoLimpio(def.doll), 'idle', 'down', 0).canvas;
   const d = fr.getContext('2d').getImageData(0, 0, fr.width, fr.height).data;
   let top = fr.height, minX = fr.width, maxX = 0;
   for (let y = 0; y < fr.height; y++) for (let x = 0; x < fr.width; x++) if (d[(y * fr.width + x) * 4 + 3] > 0) { top = Math.min(top, y); minX = Math.min(minX, x); maxX = Math.max(maxX, x); }

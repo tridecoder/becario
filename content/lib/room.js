@@ -102,7 +102,7 @@ export function buildRoom(logic, art = {}) {
 }
 
 // ------------------------------------------------------------------ placeholder drawing (stubs)
-export function drawPlaceholderBox(g, x, y, w, h, label, color = '#c0b8e0') {
+function drawPlaceholderBox(g, x, y, w, h, label, color = '#c0b8e0') {
   g.fillStyle = color; for (let i = 0; i < w; i += 2) { g.fillRect(x + i, y, 1, 1); g.fillRect(x + i, y + h - 1, 1, 1); }
   for (let i = 0; i < h; i += 2) { g.fillRect(x, y + i, 1, 1); g.fillRect(x + w - 1, y + i, 1, 1); }
   if (label && w > 10) {
@@ -114,21 +114,11 @@ export function drawPlaceholderBox(g, x, y, w, h, label, color = '#c0b8e0') {
   }
 }
 /** Flat placeholder room: wall, floor line, the room id. */
-export function drawPlaceholderRoom(g, width, label, { wall = '#3a3450', floor = '#2a2638', line = '#5a5478' } = {}) {
+function drawPlaceholderRoom(g, width, label, { wall = '#3a3450', floor = '#2a2638', line = '#5a5478' } = {}) {
   g.fillStyle = '#1c1828'; g.fillRect(0, 0, width, 16);
   g.fillStyle = wall; g.fillRect(0, 16, width, 82);
   g.fillStyle = floor; g.fillRect(0, 98, width, 46);
   g.fillStyle = line; g.fillRect(0, 98, width, 1);
   for (let x = 0; x < width; x += 32) { g.fillStyle = '#24202f'; g.fillRect(x, 99, 1, 45); }
   if (label) drawText(g, label, 4, 2, '#8a84a8', { outline: null });
-}
-/** Stub helper for art files: placeholder room + a dashed box with its id for every layout rect/poly. */
-export function drawLayoutPlaceholders(g, layout, color = '#a8a0c8') {
-  for (const [k, a] of Object.entries(layout || {})) {
-    if (a.rect) drawPlaceholderBox(g, a.rect[0], a.rect[1], a.rect[2], a.rect[3], k, color);
-    else if (a.poly) {
-      const xs = a.poly.map(p => p[0]), ys = a.poly.map(p => p[1]);
-      drawPlaceholderBox(g, Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), k, color);
-    }
-  }
 }

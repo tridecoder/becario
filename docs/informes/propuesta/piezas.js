@@ -2,7 +2,7 @@
 import { renderSala, ampliar, cargarImg } from './lib/escena.js';
 import { capa, leyenda, etiqueta } from './lib/maqueta.js';
 import { actor as pintaActor, sentado } from './lib/actores.js';
-import { PAL, rect, hline, px, frameRect, label } from '../../../engine/draw.js';
+import { PAL, rect, hline, px, frameRect, label } from './lib/arte-viejo/draw.js';
 import { lamina, visor, copia } from './lib/lamina.js';
 import salaProp from './arte/sala_amazonas.propuesta.art.js';
 
@@ -211,8 +211,8 @@ for (const id of ORDEN) PIEZAS['maqueta-' + id] = () => maqueta(id);
 // ------------------------------------------------------------------ MAPA Y SISTEMA DE DISEÑO
 import { mapaEdificio } from './lib/mapa.js';
 import { placa, rotuloDepto, rotuloDeptoW, umbral, marcoPuerta, huecoAbierto, ascensor as kitAscensor, escalera as kitEscalera, mampara, cantoVivo, DEPTO, PLANTA } from './lib/kit.js';
-import { tiny as tiny35 } from '../../../content/rooms/art/lib-oficina.js';
-import { gradV, paint, ditherPick, hash2 } from '../../../engine/draw.js';
+import { tiny as tiny35 } from './lib/arte-viejo/lib-oficina.js';
+import { gradV, paint, ditherPick, hash2 } from './lib/arte-viejo/draw.js';
 PIEZAS['mapa-edificio'] = async () => mapaEdificio();
 PIEZAS['sistema-kit'] = async () => {
   const c = document.createElement('canvas'); c.width = 400; c.height = 230; const g = c.getContext('2d');
@@ -246,7 +246,7 @@ PIEZAS['sistema-kit'] = async () => {
 };
 
 // ------------------------------------------------------------------ STORYBOARDS EN GREYBOX (resto de remates)
-import { glow as glowK, ellipse as ellK, line as lineK, poly as polyK } from '../../../engine/draw.js';
+import { glow as glowK, ellipse as ellK, line as lineK, poly as polyK } from './lib/arte-viejo/draw.js';
 function cuadro(id, npcs, extra, cam) {
   const d = { ...SALAS[id], npcs };
   const c = pintaGreybox(d, { extra });

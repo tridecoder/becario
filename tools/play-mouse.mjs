@@ -26,7 +26,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
-import { STEPS, ALT, ALT2 } from './walk-data.mjs';
+import { STEPS, ALT, ALT2, paso } from './walk-data.mjs';
 import { createRunner, FAREWELLS, StepFail, fail } from './walk-lib.mjs';
 import { auditRoom } from './geo-audit.mjs';
 
@@ -339,7 +339,7 @@ try {
   await wait(400);
 
   if (!args.solo || args.solo === 'raton') {
-    console.log('Partida con ratón real: pasos 1-49 de E6 (la partida entera, sin modo rápido, hasta los créditos)\n');
+    console.log('Partida con ratón real: los 42 pasos (con --alt2, 46: también los opcionales), sin modo rápido, hasta los créditos\n');
     // título: clic real en «Nueva partida»
     const it = await G(() => { const it = __game.game.titleLayout[0]; return [it.x + 8, it.y + 5]; });
     await vclick(...it);
@@ -364,8 +364,9 @@ try {
     // comprobaciones atadas a un momento del orden canónico —el pop-up de Maripaz ×3, el Vending sin pisar— solo en él)
     const ORDEN = args.alt2 ? ALT2 : args.alt ? ALT : STEPS.map(s => s.n);
     const canon = !args.alt && !args.alt2;
-    for (const s of ORDEN.map(n => STEPS.find(s => s.n === n)).filter(s => s.n >= 2 && (!args.hasta || s.n <= Number(args.hasta)))) {
+    for (const s of ORDEN.map(paso).filter(s => s.n >= 2 && (!args.hasta || s.n <= Number(args.hasta)))) {
       if (s.n === 29 && canon) {         // E2 §4.2.1: el pop-up de la X menguante, tres veces antes de la D1 (sin modo rápido)
+        await travelMouse('sala_amazonas');   // [simplificación] el 29 llega desde la Redacción (la reunión, opcional, ya no va antes)
         for (let k = 1; k <= 3; k++) { await verbOn('hablar', 'maripaz_remitido'); await closeDialogMouse(); }
         const pn = await G(() => __game.getFlag('maripaz_popup_n'));
         ok(pn === 3 && anuncios.x.join() === '3,1' && anuncios.cuentas.length === 1 && anuncios.bloqueoRespetado === 1,
@@ -460,7 +461,10 @@ try {
     await G(() => __game.skipText(true));
     await R.startDismisser();
     await G(() => __game.newGame());
-    for (const s of STEPS.filter(s => s.n > 1 && s.n <= 45)) { for (const a of s.acc) await R.run(a); await G(() => __game.waitIdle()); await R.check(s.esp); }   // 45: Brais libre
+    for (const s of STEPS.filter(s => s.n > 1 && s.n <= 45)) { for (const a of s.acc) await R.run(a); await G(() => __game.waitIdle()); await R.check(s.esp); }   // 44: Brais libre
+    // [simplificación] el 44 acaba en Sistemas (antes, el 45 en la Redacción): se pasa por la Redacción para que salga su
+    // escena de entrada del Acto III (el ganador de Discover) antes de medir dónde aparece Bruno al llegar
+    await R.travel('pecera'); await G(() => __game.waitIdle());
     await G(() => { clearInterval(window.__dismisser); window.__dismisser = null; });
     const exits = await G(() => { const out = []; for (const [rid, r] of Object.entries(__game.game.content.rooms)) for (const o of r.objects || []) { if (o.exit) out.push({ room: rid, id: o.id, to: o.exit.room, entry: o.exit.entry || rid }); if (o.ascensor) out.push({ room: rid, id: o.id, lift: true }); } return out; });
     const lifts = exits.filter(e => e.lift);

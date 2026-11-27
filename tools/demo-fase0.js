@@ -12,7 +12,7 @@
 //   · la pantalla de un objeto con prefijo registrado: api.pantalla('herminia_portatil', …) → «HERMINIA (IA) › …»
 //   · Bruno con el adhesivo «SU ANUNCIO AQUÍ» (flag `bruno_con_banner`; con la chaqueta, `con_chaqueta_banner`)
 import { buildRoom } from '../content/lib/room.js';
-import { PAL, rect, hline, gradV, wall, frameRect } from '../engine/draw.js';
+import { PAL, rect, hline, frameRect } from '../engine/draw.js';
 import { drawText } from '../engine/font.js';
 
 /** Dibujo de ejemplo de un anuncio (el de verdad, `popupComercial`/`interstitialComercial`, es de P4): la X y la cuenta
@@ -33,8 +33,8 @@ function interstitialDemo(g, r) {
 
 const W = 640, FL = 92;
 function drawSala(g) {
-  gradV(g, 0, 0, W, 16, [PAL.ink[1], PAL.metal[1], PAL.metal[2]]);
-  wall(g, 0, 16, W, FL - 16, [PAL.teal[2], PAL.teal[3], PAL.teal[4], PAL.teal[5]], { seed: 5 });
+  rect(g, 0, 0, W, 16, '#2c2830'); rect(g, 0, 14, W, 2, '#4a4450');                  // techo y pared, en planos
+  rect(g, 0, 16, W, FL - 16, '#2f7a74');
   for (let x = 0; x < W; x += 2) rect(g, x, FL, 2, 52, (x >> 4) % 2 ? PAL.wood[3] : PAL.wood[4]);
   hline(g, 0, FL, W, PAL.wood[1]);
   // dos puertas: izquierda (a la Redacción) y derecha (al fondo de la sala)

@@ -1,10 +1,11 @@
 // Core game runtime: state, rooms, actors, rendering, input, scripts.
 import { WalkMap } from './walk.js';
-import { getFrame, paperDoll } from './sprites.js';
+import { getFrame } from './sprites.js';
+import { munecoLimpio } from './muneco-limpio.js';
 import { AudioSystem } from './audio.js';
 import { drawText, wrap, measure, LINE_H } from './font.js';
 import { toggleFullscreen, updateRotateHint } from './fullscreen.js';
-import { shadowEllipse, PAL } from './draw.js';
+import { PAL } from './draw.js';
 import { makeApi } from './script.js';
 import { runDialog } from './dialog.js';
 import { runDuel, drawSobres, retroOffset } from './duel.js';
@@ -35,6 +36,16 @@ const SETTINGS_KEY = 'settings';
 function mergeMaps(...maps) { return Object.assign({}, ...maps.filter(Boolean)); }
 function asArray(x) { return x == null ? [] : Array.isArray(x) ? x : [x]; }
 function rand(a, b) { return a + Math.random() * (b - a); }
+/** Sombra de contacto de los actores (docs/ART_GUIDE.md): plana, un solo tono translúcido, sin trama. */
+function sombraPlana(g, cx, cy, rx, ry) {
+  g.save(); g.globalAlpha = 0.4; g.fillStyle = PAL.shadow;
+  for (let y = -Math.ceil(ry); y <= Math.ceil(ry); y++) {
+    const k = 1 - (y * y) / (ry * ry); if (k <= 0) continue;
+    const w = Math.round(rx * Math.sqrt(k));
+    g.fillRect(cx - w, cy + y, w * 2 + 1, 1);
+  }
+  g.restore();
+}
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
 /** Normalise the content module exported by content/index.js */
@@ -354,11 +365,11 @@ export class Game {
     this.actors = {};
     for (const def of Object.values(this.content.actors)) {
       let sprite = def.sprite;
-      if (!sprite) { try { sprite = paperDoll(def.doll || {}); } catch (e) { this.error('paperDoll falló para ' + def.id, e); sprite = paperDoll({}); } }
+      if (!sprite) { try { sprite = munecoLimpio(def.doll || {}); } catch (e) { this.error('munecoLimpio falló para ' + def.id, e); sprite = munecoLimpio({}); } }
       const s = this.state.actors[def.id] || { room: null, x: 0, y: 0, dir: 'down', visible: true };
       const variants = {};
       for (const [k, v] of Object.entries(def.variants || {})) {
-        try { variants[k] = v.sprite || paperDoll({ ...(def.doll || {}), ...(v.doll || {}) }); } catch (e) { this.error(`variante ${k} de ${def.id} falló`, e); }
+        try { variants[k] = v.sprite || munecoLimpio({ ...(def.doll || {}), ...(v.doll || {}) }); } catch (e) { this.error(`variante ${k} de ${def.id} falló`, e); }
       }
       this.actors[def.id] = {
         variants,
@@ -1355,7 +1366,9 @@ export class Game {
     const s = a.scale || this.roomScale(a.y, a.x);
     const sp = this.spriteOf(a);
     const pose = this.poseOf(a);
-    if (!mask && sp.shadow !== false && pose !== 'tras_mesa') shadowEllipse(g, Math.round(a.x), Math.round(a.y), Math.max(3, 8 * s), Math.max(1.2, 2.2 * s), 0.55);
+    if (!mask && sp.shadow !== false && pose !== 'tras_mesa') {
+      sombraPlana(g, Math.round(a.x), Math.round(a.y), Math.max(3, 9 * s), Math.max(1.2, 2.2 * s));
+    }
     const fr = this.actorFrame(a);
     const { canvas, flip } = getFrame(sp, a.anim, a.dir, fr);
     const dw = Math.round(canvas.width * s), dh = Math.round(canvas.height * s);

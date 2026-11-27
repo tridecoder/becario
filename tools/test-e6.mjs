@@ -29,7 +29,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, CON_OPCIONALES } from './walk-data.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -96,7 +96,9 @@ if (quiere('propias')) {
     await R.startDismisser();
     await G(() => __game.newGame());
     const porPaso = {}, salasPaso = {};
-    for (const s of STEPS) {
+    // [simplificación] el recorrido con los opcionales en su sitio (la reunión 26-28 y el kanban 45): lo que se comprueba de
+    // ellos sigue valiendo; la medida del camino principal cuenta solo los 42 pasos de STEPS
+    for (const s of CON_OPCIONALES) {
       const k0 = await G(() => __game.log.length);
       salasPaso[s.n] = new Set();
       for (const a of s.acc) { await R.run(a); salasPaso[s.n].add(await G(() => __game.state().room)); }
@@ -135,7 +137,7 @@ if (quiere('propias')) {
       '45: la columna acaba en Brais «SEGUIREMOS INFORMANDO.» (sin la explicación de Bruno)');
 
     // §9.1 · medida: cadenas dichas (opciones elegidas incluidas), sin avisos ni tarjeta; minutos = Σ speechDuration (texto ×1)
-    const todo = Object.values(porPaso).flat();
+    const todo = STEPS.flatMap(s => porPaso[s.n] || []);      // [simplificación] solo el camino principal (42)
     const dichas = todo.filter(l => l.who !== 'aviso' && l.who !== 'tarjeta');
     const ms = (t) => Math.max(1100, 900 + t.length * 55);
     const lineas = dichas.length, chars = dichas.reduce((a, l) => a + l.text.length, 0), min = dichas.reduce((a, l) => a + ms(l.text), 0) / 60000;
@@ -145,11 +147,11 @@ if (quiere('propias')) {
     // (el registro antepone «TEODORO (fax): » a los ataques del duelo, que se leen en la ventana del fax: no cuenta)
     const largas = dichas.filter(l => l.text.replace(/^[A-ZÁÉÍÓÚÑ ]+ \((?:fax|correo)\): /, '').length > 80);
     const E5 = { lineas: 552, chars: 26533, min: 32.6 };       // la última medida de E5 con este mismo método (test-e5, 50 pasos)
-    console.log(`    camino principal (45 pasos, modo rápido): ${lineas} líneas · ${chars.toLocaleString('es-ES')} caracteres · ${min.toFixed(1).replace('.', ',')} min de lectura · Bruno ${bruno} · remate seco ${secos} (${(100 * secos / lineas).toFixed(1).replace('.', ',')} %)`);
+    console.log(`    camino principal (${STEPS.length} pasos, modo rápido): ${lineas} líneas · ${chars.toLocaleString('es-ES')} caracteres · ${min.toFixed(1).replace('.', ',')} min de lectura · Bruno ${bruno} · remate seco ${secos} (${(100 * secos / lineas).toFixed(1).replace('.', ',')} %)`);
     console.log(`    frente a E5 (${E5.lineas} líneas · ${E5.chars.toLocaleString('es-ES')} caracteres · ${String(E5.min).replace('.', ',')} min): ${lineas - E5.lineas >= 0 ? '+' : ''}${lineas - E5.lineas} líneas · ${chars - E5.chars >= 0 ? '+' : ''}${(chars - E5.chars).toLocaleString('es-ES')} caracteres · ${(min - E5.min >= 0 ? '+' : '') + (min - E5.min).toFixed(1).replace('.', ',')} min (§9.1 prevé −2)`);
     const tramos = [[1, 18], [19, 23], [24, 29], [30, 39], [40, 45], [46, 49]].map(([a, b]) => `${a}-${b}: ${Object.entries(porPaso).filter(([n]) => n >= a && n <= b).reduce((x, [, X]) => x + X.filter(l => l.who !== 'aviso' && l.who !== 'tarjeta').length, 0)}`);
     console.log(`    por tramos de pasos: ${tramos.join(' · ')}`);
-    fs.writeFileSync(path.join(logDir, 'camino-principal.tsv'), Object.entries(porPaso).flatMap(([n, X]) => X.filter(l => l.who !== 'aviso' && l.who !== 'tarjeta').map(l => `${n}\t${l.who}\t${l.text}`)).join('\n') + '\n');
+    fs.writeFileSync(path.join(logDir, 'camino-principal.tsv'), Object.entries(porPaso).filter(([n]) => STEPS.some(s => s.n === Number(n))).flatMap(([n, X]) => X.filter(l => l.who !== 'aviso' && l.who !== 'tarjeta').map(l => `${n}\t${l.who}\t${l.text}`)).join('\n') + '\n');
     // §9.1 preveía −2, pero contaba la L4 como ya oída en E5 (en el recorrido de E5 se perdía: +4 en este) y la grabación
     // de Gervasio del paso 10 (en modo rápido no salía: 0), y E-53 como una línea (eran tres, más el titular del viaje al
     // Vending: −5 con la ida y vuelta). Con este método el saldo real es +1 (553): lo que manda es el tope de §1, +6.

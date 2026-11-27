@@ -432,8 +432,9 @@ const dialogoAurora = {
         api.sfx('hit');                                     // [P14] le pone su sello en la esquina y le da la ficha
         api.give('ficha_pagina_7');
         api.sfx('pickup');
-        await aurora(api, ['La página está vendida a unos colchones. Eso se decide en la Sala Amazonas.',
-          'Y una reunión solo se acaba cuando alguien pregunta por el punto que nadie toca.']);
+        // [simplificación] el hueco ya no pasa por la reunión: quién tiene la página y dónde
+        await aurora(api, ['La página está vendida a unos colchones.', 'La tiene Maripaz, de Comercial.',
+          'Está en la Sala Amazonas, sentada en el planillo.']);
         api.setFlag('aurora_conto_pasos', true);
         api.setFlag('aurora_hablo_fax', true);
         api.setFlag('acto_2_iniciado', true);
@@ -678,7 +679,9 @@ const dueloTeodoro = {
   // rediseño del duelo: lo que está en juego (pregunta del marcador) y el sello del final; por fax, sin móviles
   pregunta: '¿Quién firma la página 7?',
   veredicto: { verbo: 'FIRMA', gana: 'TEODORO', pierde: 'EL DE LA WEB' },
-  deck: ['R06', 'R02', 'R09'],                        // E2 fase B (6): un ataque menos (sin R03); E6 §5.1: los tres
+  // E2 fase B (6): un ataque menos (sin R03); E6 §5.1: los tres. [simplificación] vuelve la R03, al final: 3 de 4
+  // (la sabe siempre desde el café; con las tres de siempre, el remate llega antes de que salga)
+  deck: ['R06', 'R02', 'R09', 'R03'],
   maxMisses: 3,
   style: 'fax',
   // [N-FAX] la ventana del D2 es el fax: los ataques de Teodoro salen como hojas (la entrada, en inserto; el resto, deprisa)
@@ -690,6 +693,7 @@ const dueloTeodoro = {
     R06: '¿CONTRASTADO? FUENTES. NÚMERO.',
     R02: 'CORRÍGEME SI ME EQUIVOCO: LA WEB NO ES UN PERIÓDICO.',                       // [P9]
     R09: 'DATO SACADO DE CONTEXTO. CONTESTA EN UNA LÍNEA: TREINTA Y OCHO CARACTERES.',   // E6 §5.1 (N7); [P9] «SACADO»
+    R03: 'ESTO LO NECESITABA PARA AYER.',                                                // [simplificación]
   },
   // E6 §5.1 · el tercer asalto, que quepa: el menú trae la R09 entera (el fax la corta y Teodoro la devuelve; nunca es
   // fallo) y la versión corta de Bruno, que cabe en una línea de fax (N8). 1.ª larga: N9; 2.ª y siguientes: el taunt.

@@ -32,6 +32,7 @@ const M = {      // §8.2: la meta en la voz de Bruno (qué quiere ahora, nunca 
   // ENMIENDA E5 §2.1 y §2.5: la estampida por la tele y la columna nueva del kanban
   turno: 'En esa reunión solo pregunta quien sale en la tele. Yo no salgo en nada.',
   columna: 'Anselmo ya cree que Brais existe. Lo que no hay es columna para que se vaya.',
+  alta: 'Brais tiene un ticket de alta desde julio. Le falta una foto.',   // [simplificación] el alta, en Sistemas
   coma: 'Evaristo me llama y Begoña me manda a verle. Algo le quita el sueño.',   // integración: en el paso 28 solo ha sonado la L1
   // [P11] fuera `bendicion`: Evaristo ya no duda de su coma (el correo lo da él; la escena de Aurora es opcional)
   // [bloqueos] metas propias donde antes se repetía «Hueco, fuente y firma» (no decía qué toca ahora)
@@ -86,15 +87,17 @@ export const OBJETIVOS = [
     'Los que corrigen siempre están cansados. Tu abuelo corregía la quiniela.',
     'A la señora del cartel no le hables: dale. Primero el café.',
     ['Dale el café a la que corrige. La del boli rojo.', 'Redacción de papel: Dar el café a Aurora.']] },
-  // [P11] el CMS es la condición del HUECO: cuenta desde que Maripaz lo dice (en la Sala, antes de la estampida o al
-  // negarse al D1); antes, la abuela manda a la reunión. Los tres niveles y la línea de Bruno no cambian.
-  { id: 'cms', acto: 2, hecho: 'cms_vivo', activo: ['acto_2_iniciado', 'maripaz_pide_web'], salas: ['pecera', 'cpd', 'sala_amazonas'], meta: M.cms, niveles: [
+  // [P11] el CMS es la condición del HUECO. [simplificación] cuenta desde que Maripaz pide la web (`maripaz_pide_web`):
+  // antes manda `hueco`, cuya N3 lleva a Maripaz. Los tres niveles y la línea de Bruno no cambian.
+  { id: 'cms', acto: 2, hecho: 'cms_vivo', activo: 'maripaz_pide_web', salas: ['pecera', 'cpd', 'sala_amazonas'], meta: M.cms, niveles: [
     'La tele de tu abuelo no iba si él la miraba. Apágale algo a alguien.',
     'Si te la vuelven a enchufar, apágala donde no lleguen. Sigue el cable.',                     // E5 §2.2
     ['El cable baja a los ordenadores. Apaga la regleta que no dice lo que es.', 'Sistemas: Tirar de la R-3 del regletero. La del pósit de Eutimio.']] },
   // ENMIENDA E5 §2.1: la reunión se parte en dos (preguntar a quien preside → que pregunte quien sale en la tele)
   // [bloqueos] la pregunta a Gervasio ya no pide Mirar el orden del día; el nivel 2 cambia si ya lo ha mirado
-  { id: 'reunion', acto: 2, hecho: (api) => !!api.flag('sala_becario_sin_turno') || !!api.flag('reunion_terminada'), activo: 'acto_2_iniciado',
+  // [simplificación] la reunión y el turno son OPCIONALES: solo hablan de ellos Bruno y la abuela cuando el jugador los
+  // intenta (`api.objetivo.foco`: Mirar el orden del día, la pregunta a Gervasio; sala_amazonas.js)
+  { id: 'reunion', opcional: true, acto: 2, hecho: (api) => !!api.flag('sala_becario_sin_turno') || !!api.flag('reunion_terminada'), activo: 'acto_2_iniciado',
     salas: ['pajarera', 'sala_amazonas'], meta: M.reunion, niveles: [
     'Las reuniones se acaban cuando alguien pregunta lo que nadie quiere tocar.',
     'En esa reunión tienen los puntos en una pantalla. Mira cuál no tocan.',
@@ -104,7 +107,7 @@ export const OBJETIVOS = [
       'Ese punto que nadie toca, pregúntaselo al que preside. En alto.',
       ['Pregúntale al que preside por los pasos que vienen, hijo.', 'Sala Amazonas: a Gervasio, «¿y cuáles son los siguientes pasos?».']] }] },
   // [bloqueos] tres sub-estados: sin turno (tele o Vending), la pregunta ya mandada por Gertrudis, el atasco
-  { id: 'turno', acto: 2, hecho: 'reunion_terminada', activo: 'sala_becario_sin_turno', salas: ['sala_amazonas', 'office', 'pecera'], meta: M.turno, niveles: [
+  { id: 'turno', opcional: true, acto: 2, hecho: 'reunion_terminada', activo: 'sala_becario_sin_turno', salas: ['sala_amazonas', 'office', 'pecera'], meta: M.turno, niveles: [
     'Si a ti no te dejan preguntar, que pregunte alguien que salga en la tele.',
     'Esa cafetera tan educada sale en todas las pantallas, hijo. Hasta en la mía.',
     ['A esa tele dale las buenas noches, como a la cafetera, y pregúntale.', 'Sala Amazonas: a la tele, «Buenas noches, Gertrudis». Y lo de los pasos.']],
@@ -115,7 +118,8 @@ export const OBJETIVOS = [
         'La cafetera sale en la primera tele que se encienda. Prueba la de la reunión.',
         ['Enciende la tele de la reunión, hijo, que la cafetera ya ha hablado.', 'Sala Amazonas: Usar la tele, o hablarle.']] },
     ] },
-  { id: 'hueco', acto: 2, hecho: 'casilla_hueco', activo: 'reunion_terminada', salas: ['sala_amazonas'], meta: M.hueco, niveles: [
+  // [simplificación] el hueco ya no espera a que acabe la reunión: desde el Acto II
+  { id: 'hueco', acto: 2, hecho: 'casilla_hueco', activo: 'acto_2_iniciado', salas: ['sala_amazonas'], meta: M.hueco, niveles: [
     'La que se queda sentada es que quiere que le hables.',
     'Si alguien tiene algo apartado y no lo usa, ya no es suyo.',                                 // E2 §8 / §10.3
     ['Díselo por escrito, que es como se dicen las cosas.', 'Sala Amazonas: a Maripaz, «Siestatón no ha confirmado la página 7».']],
@@ -123,7 +127,7 @@ export const OBJETIVOS = [
   { id: 'nota', acto: 2, hecho: 'nota_gasto_presentada', activo: 'acto_2_iniciado', salas: ['catacumba', 'ecosistema', 'administracion'], meta: M.nota, niveles: [   // E7 F1
     'En las oficinas sin papel siempre hay una que lo gasta en decir que no.',
     '¿Has hecho la cuenta de gastos? Hazla mal, que las malas vuelven con copia.',
-    ['Lo que lleves en el bolsillo vale de justificante. Y pídele una bien hecha.', 'Administración: nota de gasto a Begoña, con el azúcar. Y una bien hecha.']] },
+    ['Lo del bolsillo vale de justificante. Y que te enseñe una bien hecha.', 'Administración: la cena, con el azúcar. Y «enséñeme una nota bien hecha».']] },
   // E2 §10.3 · paso 28: escuchar a Evaristo hasta el final (Administración)
   { id: 'coma', acto: [2, 3], hecho: 'evaristo_escuchado', activo: 'nota_gasto_presentada', salas: ['administracion', 'ecosistema'], meta: M.coma, niveles: [
     'A los mayores hay que dejarlos acabar, hijo. Lo bueno lo dicen al final.',
@@ -183,24 +187,20 @@ export const OBJETIVOS = [
       { si: 'silla_112_vista', niveles: SILLA_PILAR_VISTA },
       { si: 'pilar_nego_album', meta: NEGATIVA },
     ] },
-  // ENMIENDA E5 §2.5: `baja` = enseñar el álbum (album_validado); `columna` = escribir la columna con el rotulador
-  { id: 'baja', acto: 3, hecho: 'album_validado', activo: (api) => api.has('album_eventos'), salas: ['pecera'], meta: M.baja, niveles: [
-    'Las fotos, enséñaselas al que lleva la lista. Que vea que el chico existe.',
-    'El del tablero no se cree nada sin pruebas. Ya tienes pruebas.',
-    ['Enséñale las fotos al del tablero.', 'Redacción: Dar el álbum a Anselmo.']] },
+  // [simplificación] `alta`: el álbum a Eutimio (el ticket nº 1, pendiente desde julio por la foto) saca a Brais. Fuera
+  // `baja` (enseñarle el álbum a Anselmo, ahora opcional y sin pista).
+  { id: 'alta', acto: 3, hecho: 'ruben_libre', activo: (api) => api.has('album_eventos') && !!api.flag('ruben_encontrado'), salas: ['cpd', 'pecera', 'eventos'], meta: M.alta, niveles: [
+    'Para darte de alta en algo, hijo, siempre piden una foto.',
+    'El de los cables tiene los papeles del chico. Llévale una foto.',
+    ['Llévale el libro de fotos al de los cables.', 'Sistemas: Dar el álbum a Eutimio.']] },
   // [bloqueos] `columna` por sub-estados: falta la frase (Brais o Eventos), o solo escribirla. [P11] El rotulador llega
   // siempre con el D1 (antes del Acto III): fuera la variante «sin el rotulador».
-  { id: 'columna', acto: 3, hecho: 'ruben_libre', activo: 'album_validado', salas: ['pecera', 'ecosistema'], meta: M.columna, niveles: [
+  // [simplificación] OPCIONAL (el kanban ya no saca a Brais): con Brais fuera, si el jugador prueba el tablero
+  { id: 'columna', opcional: true, acto: 3, hecho: 'posit_descopeado', activo: (api) => !!api.flag('ruben_libre') && api.has('rotulador_rojo') && !!api.flag('rep_13'), salas: ['pecera'], meta: M.columna, niveles: [
     'Ya tienes con qué y qué escribir. Al tablero, hijo.',
     'Escribe en el tablero la frase fina del chico, y mueve tú el papelito.',
-    ['El rotulador, al tablero del que no se cree nada.', 'Redacción: Usar el rotulador con el kanban. «SALIDA EN VALOR».']],
-    sub: [
-      // [P12] solo cambia la condición: ya no existe la otra palabra
-      { si: '!rep_13', meta: 'Para sacar a Brais del tablero hace falta una columna que no diga «despedido».', niveles: [
-        'Para que alguien se vaya sin que parezca que lo echan, hay palabras finas.',
-        'El chico del armario escribía discursos finos. Pregúntale por ellos.',
-        ['Pregúntale al chico por los discursos de ese señor del traje.', 'Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».']] },
-    ] },
+    ['El rotulador, al tablero del que no se cree nada.', 'Redacción: Usar el rotulador con el kanban. «SALIDA EN VALOR».']] },
+    // ([simplificación] fuera el sub-estado «sin la frase de Brais». [S2] con Brais en la ventana, R13 se aprende allí)
   { id: 'acta', acto: 3, hecho: 'sala_abierta', activo: 'acto_3_iniciado', salas: ['pajarera'], meta: M.acta, niveles: [
     'En una reunión manda el que escribe el acta. Que la escriba otro.',
     'A ese señor no le pises las frases, hijo. Espera a que se le acaben.',

@@ -2,18 +2,19 @@
 // Reproduce Game.drawActor (engine/core.js): sombra, escala por profundidad y espejo; añade la POSE SENTADA que se propone
 // al motor (recorte por la cadera + desplazamiento al asiento) y la caída en 3 fotogramas del Lector Medio.
 import actors from '../../../../content/actors.js';
-import { paperDoll, getFrame } from '../../../../engine/sprites.js';
-import { shadowEllipse } from '../../../../engine/draw.js';
+import { getFrame } from '../../../../engine/sprites.js';
+import { munecoLimpio } from '../../../../engine/muneco-limpio.js';   // el generador del juego (antes, paperDoll)
+import { shadowEllipse } from './arte-viejo/draw.js';
 
 const cache = {};
 export function sprite(id, variante, doll) {
   const k = id + ':' + (variante || '') + (doll ? JSON.stringify(doll) : '');
   if (cache[k]) return cache[k];
-  if (doll) { cache[k] = paperDoll(doll); return cache[k]; }
+  if (doll) { cache[k] = munecoLimpio(doll); return cache[k]; }
   const def = actors[id];
   if (!def) throw new Error('actor desconocido ' + id);
-  let sp = def.sprite || paperDoll(def.doll || {});
-  if (variante && def.variants && def.variants[variante]) { const v = def.variants[variante]; sp = v.sprite || paperDoll({ ...(def.doll || {}), ...(v.doll || {}) }); }
+  let sp = def.sprite || munecoLimpio(def.doll || {});
+  if (variante && def.variants && def.variants[variante]) { const v = def.variants[variante]; sp = v.sprite || munecoLimpio({ ...(def.doll || {}), ...(v.doll || {}) }); }
   cache[k] = sp;
   return sp;
 }

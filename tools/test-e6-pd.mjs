@@ -149,7 +149,7 @@ try {
   const pairs = await G(() => Object.fromEntries(__game.game.content.duels.pairs.map(p => [p.id, p.reply])));
   const opp2 = await G(() => { const o = __game.game.content.duels.opponents.teodoro; return { deck: o.deck, at: o.finishers.map(f => f.atScore), cabe: o.cabe, r09: o.attackText.R09, taunt0: o.taunt[0] }; });
   console.log('§5.1 D2 · datos');
-  ok(JSON.stringify(opp2.deck) === '["R06","R02","R09"]' && opp2.at[0] === 3, `mazo ${JSON.stringify(opp2.deck)}, remate en atScore ${opp2.at[0]}`);
+  ok(JSON.stringify(opp2.deck) === '["R06","R02","R09","R03"]' && opp2.at[0] === 3, `mazo ${JSON.stringify(opp2.deck)}, remate en atScore ${opp2.at[0]} ([simplificación]: 3 de 4, la R03 al final)`);
   ok(opp2.r09 === ATQ_R09 && opp2.taunt0 === 'Treinta y ocho caracteres de nada.', 'attackText.R09 (N7) y taunt[0] de hoy');
   ok(opp2.cabe && opp2.cabe.R09 && opp2.cabe.R09.max === 38 && opp2.cabe.R09.corta === CORTA && opp2.cabe.R09.noCabe === NO_CABE, '`cabe.R09` = { max: 38, corta (N8), noCabe (N9) }');
   ok(CORTA.length <= 38 && pairs.R09.length > 38, `la corta cabe (${CORTA.length}) y la larga no (${pairs.R09.length})`);
@@ -285,7 +285,8 @@ try {
   ok(!(await flag('duelo_teodoro_ganado')), 'sin la R09 no se gana');
   // la abuela: nivel 2 dice dónde está la R09
   const DONDE09 = await G(async () => (await import('/content/pistas.js')).DONDE.rep_09);
-  await G(() => { __game.setFlag('abuela_obj', null); __game.setFlag('abuela_nivel', 0); __game.setFlag('nota_gasto_presentada', true); __game.setFlag('casilla_fuente', true); });
+  // [simplificación] con R06, R02 y R03 el D2 (3 de 4) ya se gana seguro: para que falte una de verdad, sin la R03 tampoco
+  await G(() => { __game.setFlag('abuela_obj', null); __game.setFlag('abuela_nivel', 0); __game.setFlag('nota_gasto_presentada', true); __game.setFlag('casilla_fuente', true); __game.setFlag('rep_03', false); });
   const llamada = () => G(async () => { __game.clearLog(); await __game.scene('pistas'); return { obj: __game.getFlag('abuela_obj'), l: __game.log.filter(l => l.who === 'abuela_remedios' || l.who === 'bruno').map(l => (l.who === 'bruno' ? 'B: ' : 'A: ') + l.text) }; });
   const L1 = await llamada(), L2 = await llamada(), L3 = await llamada();
   ok(L2.obj === 'firma' && L2.l.includes('A: ' + DONDE09[0]), `abuela, nivel 2 (objetivo ${L2.obj}): «${DONDE09[0]}»`);

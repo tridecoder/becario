@@ -11,7 +11,7 @@
 //   TITULAR   · api.titular(texto, { who, from }) la línea sale como franja de titular de periódico.
 //   TARJETA   · api.tarjeta({ titulo, lineas, minMs }) pantalla fija (la fe de erratas final); espera al clic.
 import { drawText, measure, wrap, LINE_H } from './font.js';
-import { rect, hline, vline, frameRect, line, ditherPick, PAL } from './draw.js';
+import { rect, hline, vline, frameRect, line, PAL } from './draw.js';
 import { makeApi } from './script.js';
 
 const asArray = x => x == null ? [] : Array.isArray(x) ? x : [x];
@@ -396,10 +396,8 @@ export function drawCard(game, g) {
   else {
     rect(g, 0, 0, 320, 200, '#0a0810');
     const x0 = 34, y0 = 14, w = 252, h = 168;
-    for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x += 2) {
-      g.fillStyle = ditherPick(x, y, [PAL.paper[4], PAL.paper[5], PAL.paper[6]], 0.9 - (x - x0) / (w * 3) - (y - y0) / (h * 3)); g.fillRect(x, y, 2, 1);
-    }
-    vline(g, x0 + w, y0 + 2, h, '#000'); hline(g, x0 + 2, y0 + h, w, '#000');
+    rect(g, x0 + 2, y0 + 2, w, h, '#000000');                                                // la hoja, en un plano liso con su sombra dura
+    rect(g, x0, y0, w, h, '#f3ead0');
     const ink = '#1c1820';
     drawText(g, C.titulo || 'FE DE ERRATAS', 160, y0 + 10, '#a82a24', { align: 'center', scale: 2, outline: null, bold: true });
     hline(g, x0 + 16, y0 + 36, w - 32, ink); hline(g, x0 + 16, y0 + 38, w - 32, ink);

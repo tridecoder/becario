@@ -189,8 +189,15 @@ export async function runDuel(game, api, idOrDef) {
   };
   let won = false;
   try {
+    // [P7] se aprende perdiendo (pistas en la libreta). [simplificación] D.antes (content/duelo.js, antesDelDuelo):
+    // si con lo que sabe Bruno el duelo no se gana seguro, lo dice antes del primer ataque y deja elegir; false = luego
+    if (typeof D.antes === 'function' && !(await D.antes(api, id, info, opp))) {
+      S.result = 'aplazado';
+      if (opp.recoger) await opp.recoger(api, 'aplazado', ctl);
+      game.lastDuel = { id, result: 'aplazado', hits: 0, misses: 0, perdidos: flags['duel:' + id + ':perdido_n'] || 0 };
+      return false;
+    }
     if (music) api.music(music, 0.6);
-    // [P7] ya no hay aviso de «faltan réplicas» al entrar: se aprende perdiendo (pistas en la libreta)
     await sayList(opp.intro);
     // el rival, a la vista y de frente (D1: Maripaz rodea la mesa); los dos con el aparato en la mano
     if (opp.puesta) await opp.puesta(api, ctl);
@@ -581,7 +588,9 @@ function cabeza(g, game, id, x, y) {
   const a = game.actors[id];
   if (!a) return;
   try {
-    const cv = getFrame(game.spriteOf(a), 'idle', 'down', 0).canvas;
+    const sp = game.spriteOf(a), cv = getFrame(sp, 'idle', 'down', 0).canvas;
+    // el sprite dice dónde tiene la cara (engine/muneco-limpio.js: `cabeza.duelo`; la cabeza es grande y el pelo, alto)
+    if (sp.cabeza && sp.cabeza.duelo) { const [sx, sy, w, h] = sp.cabeza.duelo; g.drawImage(cv, sx, sy, w, h, x, y, w, h); return; }
     let top = topes.get(cv);
     if (top == null) {                       // primera fila con algo pintado (el pelo)
       const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;

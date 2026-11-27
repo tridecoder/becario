@@ -295,7 +295,7 @@ try {
   ok(await flag('ruben_encontrado') && await logHas('A mí, en bocadillos de atún. A Íñigo le pagan por mí 48.000 al mes.'), 'revelación: Brais dice lo de los 48.000');
   ok(!(await logHas('Con coma')) && !(await logHas('Eso es un compañero')), 'sin «Cuarenta y ocho mil. Con coma…» (B8) ni «…compañero» (B2)');
   // [P14] la foto: «Solo salgo de fondo, en las de Eventos.» (antes «Bueno, una. En Eventos. Al fondo.», E244 tumbada)
-  ok(await logHas('Mi baja está en un pósit del tablero de Anselmo, en POR HACER.') && await logHas('Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.'), 'X11 aplicada; [P14] la foto, en las de Eventos');
+  ok(await logHas('Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.') && await logHas('Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.'), 'X11 aplicada; [P14] la foto, en las de Eventos; [simplificación] el alta, de Eutimio');
   await G(async () => { await __game.doVerb('hablar', 'ruben'); });
   await G(() => __game.chooseText('Ahora vuelvo'));
   await G(() => __game.waitIdle());
@@ -307,7 +307,8 @@ try {
   // ENMIENDA E7 (tabla_e7.mjs) restaura o cambia algunas de estas filas: las que E7 sustituye ya no son de E6
   const E7 = new Set((await import('../docs/guion2/e7/tabla_e7.mjs')).filas.map(r => r.fichero + '|' + r.actual));
   // guion nuevo, tanda 2 ([P14]): E251 («No me muevo» → «No me voy») y E244 (la foto de Eventos) cambian otra vez
-  const G3 = new Set(['E251', 'E244']);
+  // [simplificación] X11 (la baja de Brais en el tablero) pasa a ser su alta en Sistemas: se comprueba arriba, en la escena
+  const G3 = new Set(['E251', 'E244', 'X11']);
   const filas = T.filter(r => /rooms\/(cpd|vestibulo)\.js$/.test(r[0]) && !E7.has(r[0] + '|' + r[2]) && !G3.has(r[4]));
   const deE7 = T.filter(r => /rooms\/(cpd|vestibulo)\.js$/.test(r[0])).length - filas.length;
   const q = (t) => "'" + t.replace(/'/g, "\\'") + "'";

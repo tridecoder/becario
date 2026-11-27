@@ -4,7 +4,7 @@
 // Las interacciones «objeto con objeto de sala / PNJ» las implementa la sala en su lógica
 // (handlers 'usar:<item>' / 'dar:<item>' del hotspot o del PNJ).
 // Regla anti-callejón (§4): ningún objeto se gasta salvo en su uso correcto.
-import { PAL, rect, px, hline, vline, ellipse, poly, ditherPick, frameRect, line } from '../engine/draw.js';
+import { PAL, rect, px, hline, vline, ellipse, poly, frameRect, line } from '../engine/draw.js';
 import { drawText, citar } from '../engine/font.js';
 import { menuMovil } from './lib/movil.js';
 
@@ -30,9 +30,7 @@ export function pistasLibreta(api) {
 // ------------------------------------------------------------------ icon helpers
 const P = PAL;
 function sheet(g, x, y, w, h, ramp = [P.paper[4], P.paper[5], P.paper[6], P.paper[7]]) {
-  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) {
-    g.fillStyle = ditherPick(xx, yy, ramp, 0.85 - (xx - x) / (w * 2.2) - (yy - y) / (h * 3)); g.fillRect(xx, yy, 1, 1);
-  }
+  rect(g, x, y, w, h, ramp[2]);                                     // un plano liso y su sombra (sin trama)
   vline(g, x + w - 1, y + 1, h - 1, ramp[0]); hline(g, x + 1, y + h - 1, w - 1, ramp[0]);
 }
 function textLines(g, x, y, w, n, c = P.paper[1], gap = 2, seed = 3) {
@@ -62,19 +60,19 @@ const icons = {
   },
   movil(g) {
     rect(g, 9, 1, 11, 17, P.ink[2]); hline(g, 10, 1, 9, P.metal[3]); vline(g, 9, 2, 15, P.metal[2]);
-    for (let yy = 3; yy < 14; yy++) for (let xx = 11; xx < 18; xx++) { g.fillStyle = ditherPick(xx, yy, [P.blue[3], P.blue[4], P.blue[5], P.blue[6]], 0.9 - (yy - 3) / 14 - (xx - 11) / 30); g.fillRect(xx, yy, 1, 1); }
+    rect(g, 11, 3, 7, 11, P.blue[4]);
     rect(g, 12, 5, 5, 2, P.paper[6]); hline(g, 12, 9, 4, P.blue[7]); hline(g, 12, 11, 3, P.blue[7]);
     ellipse(g, 18, 3, 1.6, 1.6, P.red[4]);  // missed call
     rect(g, 13, 15, 3, 1, P.metal[4]);
   },
   chicle(g) {
-    poly(g, [[4, 9], [22, 4], [24, 10], [6, 15]], (xx, yy) => ditherPick(xx, yy, ['#a03068', '#d04888', '#f080b0', '#ffc0d8'], 0.85 - (yy - 4) / 14 - (xx - 4) / 50));
+    poly(g, [[4, 9], [22, 4], [24, 10], [6, 15]], '#e060a0'); line(g, 6, 15, 24, 10, '#a03068');
     line(g, 10, 7, 12, 13, P.paper[6]); line(g, 16, 6, 18, 12, P.paper[6]);
     px(g, 7, 9, '#ffe0ec'); px(g, 8, 9, '#ffe0ec');
   },
   cafe(g) {
     // paper cup «cortado», with steam
-    poly(g, [[8, 5], [21, 5], [19, 17], [10, 17]], (xx, yy) => ditherPick(xx, yy, [P.paper[3], P.paper[5], P.paper[6], P.paper[7]], 0.95 - (xx - 8) / 16));
+    poly(g, [[8, 5], [21, 5], [19, 17], [10, 17]], P.paper[6]); line(g, 20, 6, 18, 16, P.paper[3]);
     rect(g, 7, 4, 15, 2, P.paper[7]); hline(g, 7, 5, 15, P.paper[3]);
     rect(g, 9, 9, 11, 4, P.wood[3]); hline(g, 9, 9, 11, P.wood[5]); px(g, 11, 10, P.wood[6]);
     for (let i = 0; i < 3; i++) { px(g, 11 + i * 3, 2 - (i % 2), '#dcdcec'); px(g, 12 + i * 3, i % 2, '#b8b8d0'); }
@@ -82,7 +80,7 @@ const icons = {
   chaqueta_ramirez(g) {
     const c = ['#6e583e', '#a08a68', '#c8b088', '#e0cca8'];
     const shape = [[9, 2], [12, 1], [14, 6], [16, 1], [19, 2], [24, 5], [27, 15], [23, 16], [21, 10], [21, 17], [7, 17], [7, 10], [5, 16], [1, 15], [4, 5]];
-    poly(g, shape, (xx, yy) => ditherPick(xx, yy, c, 0.95 - (xx - 1) / 36 - (yy - 1) / 44));
+    poly(g, shape, c[2]);
     poly(g, [[12, 1], [14, 9], [16, 1]], P.paper[6]);                    // shirt V
     line(g, 11, 2, 13, 10, c[0]); line(g, 17, 2, 15, 10, c[0]); vline(g, 14, 10, 7, c[0]);
     line(g, 7, 10, 5, 15, c[0]); line(g, 21, 10, 23, 15, c[0]);           // sleeve seams
@@ -90,7 +88,7 @@ const icons = {
     hline(g, 16, 12, 4, c[0]); rect(g, 17, 10, 2, 2, P.paper[7]);          // pocket with the sugar sachet
   },
   sobre_azucar(g) {
-    poly(g, [[5, 5], [23, 3], [24, 14], [6, 16]], (xx, yy) => ditherPick(xx, yy, [P.paper[4], P.paper[5], P.paper[6], P.paper[7]], 0.6 + (yy - 3) * 0.02 - (xx - 5) * 0.02));
+    poly(g, [[5, 5], [23, 3], [24, 14], [6, 16]], P.paper[6]); line(g, 6, 16, 24, 14, P.paper[3]);
     for (let xx = 6; xx < 24; xx += 2) px(g, xx, 5 - Math.round((xx - 5) / 9), P.paper[2]);
     rect(g, 9, 8, 11, 4, P.blue[4]); hline(g, 9, 8, 11, P.blue[6]);
     px(g, 11, 9, P.white); px(g, 13, 10, P.white); px(g, 15, 9, P.white); px(g, 17, 10, P.white);
@@ -212,14 +210,15 @@ const dice = (who, line) => async (api) => {
 
 // ------------------------------------------------------------------ plan §8.1: la ficha viva (textos literales del plan)
 export const FICHA = {
-  titulo: 'Ficha de la página 7. Hueco, fuente, firma.',
+  titulo: 'Ficha de la página 7, con el sello de Aurora. Hueco, fuente, firma.',
   hueco: ['HUECO: vendida a Siestatón, sin confirmar. Lo decide la Sala Amazonas.',          // E2 L34
     'HUECO: la reunión ha acabado. Maripaz no. Sigue sentada en el planillo.',
     'HUECO, hecho: Siestatón, a la web. Veintitrés líneas abajo, mías.',
     'HUECO: Siestatón se va a la web. Si la web publica.'],                                  // [P11] Maripaz lo ha dicho; el CMS, caído
   fuente: ['FUENTE: dos fuentes, dice Aurora. Tengo cero.',
     'FUENTE: tengo una nota de gasto con un reverso. Me falta otra fuente.',
-    'FUENTE, hecho: una anónima y otra con IVA.'],
+    'FUENTE, hecho: una anónima y otra con IVA.',
+    'FUENTE: un fax anónimo y una nota con reverso. Falta que Aurora las contraste.'],
   firma: ['FIRMA: Teodoro solo habla por fax. Y el fax no tiene papel.',
     'FIRMA: el fax ya habla. Ahora hay que ganárselo contestando.',
     'FIRMA, hecho: «Trece con espacios. Cabe.»'],
@@ -242,7 +241,7 @@ export function fichaViva(api) {
   // [P11] el CMS es la condición del HUECO: desde que Maripaz lo dice, con la web caída
   const sinWeb = f('maripaz_pide_web') && !f('cms_vivo');
   out.push(FICHA.hueco[f('casilla_hueco') ? 2 : sinWeb ? 3 : f('reunion_terminada') ? 1 : 0]);
-  out.push(FICHA.fuente[f('casilla_fuente') ? 2 : (api.has('fotocopia_nota_direccion') || api.has('mensaje_fp')) ? 1 : 0]);
+  out.push(FICHA.fuente[f('casilla_fuente') ? 2 : (api.has('fotocopia_nota_direccion') && api.has('mensaje_fp')) ? 3 : (api.has('fotocopia_nota_direccion') || api.has('mensaje_fp')) ? 1 : 0]);
   out.push(f('casilla_firma') ? FICHA.firma[2] : f('fax_con_papel') ? FICHA.firma[1] : f('oyo_papel_begona') ? FICHA.firmaPapel : FICHA.firma[0]);
   if (sinWeb) out.push(FICHA.margen);                 // [P14] solo después de oír a Maripaz
   if (f('casilla_fuente') || f('pieza_escrita')) out.push(FICHA.pieza[f('pieza_recortada') ? 2 : f('pieza_escrita') ? (f('catacumba_corta_tu') ? 4 : f('herminia_midio') ? 3 : 1) : 0]);

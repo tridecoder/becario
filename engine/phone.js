@@ -12,7 +12,7 @@
 //   await api.phone.app({ title: 'Correo', rows: [{ text, sub?, dot?, color? }], body?: ['línea', ...] })   // abre o cambia
 //   await api.phone.read('tadeo_adjunto', 'texto', { color })   // un globo anclado al móvil (quien escribe el correo)
 //   await api.phone.close()
-import { PAL, rect, hline, vline, px, line, ellipse, ditherOverlay, gradV, glow } from './draw.js';
+import { rect, hline, vline, px, line, ellipse } from './draw.js';
 import { drawText, measure, wrap } from './font.js';
 import { getFrame } from './sprites.js';
 import { hora as horaJuego } from './objetivos.js';
@@ -159,6 +159,12 @@ function portraitCanvas(game, P, st) {
   const pg = cv.getContext('2d'); pg.imageSmoothingEnabled = false;
   const def = a && a.def;
   if (def && def.portrait) def.portrait(pg, PORT_W, PORT_H, st);
+  else if (a && game.spriteOf(a).cabeza) {
+    // la cara, recortada donde dice el sprite (engine/muneco-limpio.js: `cabeza.movil`) y ampliada ×3, sobre fondo liso
+    const [sx, sy, sw, sh] = game.spriteOf(a).cabeza.movil;
+    rect(pg, 0, 0, PORT_W, PORT_H, '#2a2c3c');
+    pg.drawImage(getFrame(game.spriteOf(a), st.mouth ? 'talk' : 'idle', 'down', st.mouth || (st.blink ? 1 : 0)).canvas, sx, sy, sw, sh, (PORT_W - sw * 3) >> 1, 0, sw * 3, sh * 3);
+  }
   else retratoDeSprite(pg, PORT_W, PORT_H, a ? getFrame(game.spriteOf(a), 'idle', 'down', 0).canvas : null);
   P._pc = cv; P._pck = key;
   return cv;
@@ -190,7 +196,6 @@ export function draw(g, game) {
   // la sala se apaga detrás del móvil
   g.globalAlpha = 0.5 * Math.max(0, Math.min(1, s)); g.fillStyle = '#05040a'; g.fillRect(0, 0, 320, 144); g.globalAlpha = 1;
   const cx = x0 + PW / 2;
-  glow(g, cx, y0 + 66, 68, 74, '#8cc8ff', 0.1 * Math.min(1, s), 4);
 
   // sombra y cuerpo
   g.globalAlpha = 0.4; rrect(g, x0 + 3, y0 + 3, PW, PH, '#000000', 4); g.globalAlpha = 1;
@@ -203,7 +208,7 @@ export function draw(g, game) {
   const sx = x0 + 5, sy = y0 + 10, sw = PW - 10, sh = PH - 14;
   g.save(); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip();
   const hang = P.state === 'hang';
-  gradV(g, sx, sy, sw, sh, hang ? [PAL.red[1], PAL.ink[1], PAL.ink[0]] : [PAL.night[2], PAL.night[1], PAL.night[0], PAL.ink[1]]);
+  rect(g, sx, sy, sw, sh, hang ? '#3a1418' : '#1c2440'); rect(g, sx, sy, sw, 12, hang ? '#5a1c20' : '#26305a');   // la pantalla: un plano y su barra
   if (P.mode === 'app') { drawApp(g, game, P, sx, sy, sw, sh); g.restore(); crack(g, sx, sy, sw); g.restore(); return; }
   // barra de estado: cobertura · nombre · batería casi muerta
   for (let i = 0; i < 4; i++) rect(g, sx + 3 + i * 2, sy + 9 - i * 2, 1, 1 + i * 2, i < 3 ? '#e8ecf8' : '#4a5070');
@@ -229,7 +234,7 @@ export function draw(g, game) {
   rect(g, px0 - 2, py0 - 2, PORT_W + 4, PORT_H + 4, P.color);
   rect(g, px0 - 1, py0 - 1, PORT_W + 2, PORT_H + 2, '#10101a');
   g.drawImage(portraitCanvas(game, P, st), px0, py0);
-  if (P.state === 'ring' && !blink) ditherOverlay(g, px0, py0, PORT_W, PORT_H, '#05040a', 0.15);
+  if (P.state === 'ring' && !blink) { g.globalAlpha = 0.15; g.fillStyle = '#05040a'; g.fillRect(px0, py0, PORT_W, PORT_H); g.globalAlpha = 1; }
   // ecualizador junto al nombre del estado y rótulo «en llamada»
   const ry = py0 + PORT_H + 5;
   if (P.state === 'talk') {
@@ -316,7 +321,7 @@ export function drawEar(g, game, a, box) {
   const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
   const top = box.y, sideX = a.x + f * 7 * s;
   // brazo: manga hasta el codo, antebrazo piel hasta la mano
-  const sh = a.def.doll && a.def.doll.shirt || '#9cc8ec';
+  const d = a.def.doll || {}, sh = d.coat || d.jacket || d.shirt || '#9cc8ec';   // la manga: la prenda de encima
   const bx = a.x + f * 6 * s;
   R(bx - (f < 0 ? 1.5 * s : 0), top + 21 * s, 3 * s, 7 * s, sh);
   R(bx - (f < 0 ? 1.5 * s : 0) + f * 2 * s, top + 14 * s, 3 * s, 8 * s, sh);

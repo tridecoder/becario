@@ -2,7 +2,7 @@
 
 *Una aventura de cierre.* Aventura gráfica «point and click» original, al estilo de las de los noventa (9 verbos,
 inventario, diálogos y duelos verbales por correo: «Responder a todos»), hecha en JavaScript sin dependencias ni
-compilación: todo el arte es pixel art procedural y la música se sintetiza en el navegador.
+compilación: todo el arte es pixel art procedural en planos de color (`docs/ART_GUIDE.md`) y la música se sintetiza en el navegador.
 
 Viernes, 18:30. Bruno Pellejo, becario desde hace seis años en el periódico ficticio **El Incontable** (elincontable.es), tiene hasta el
 cierre de las 21:00 para firmar, por fin, en papel.
@@ -53,14 +53,15 @@ Necesitan Node 18+ y `playwright` (con Chromium) accesible para Node.
 
 | comando | qué hace |
 |---|---|
-| `node tools/test-all.mjs [--rapido] [--sala=<id>]` | **todas las pruebas** (23) en paralelo con tabla de resumen (cada una en su propio puerto libre); con `--sala`, solo lo que toca a esa sala (incluido el test de comedia de su paquete) |
+| `node tools/test-all.mjs [--rapido] [--sala=<id>]` | **todas las pruebas** (40) en paralelo con tabla de resumen (cada una en su propio puerto libre); con `--sala`, solo lo que toca a esa sala (incluido el test de comedia de su paquete) |
 | `node tools/sala.mjs <id>` | vista previa de una sala para los artistas: todos los actos, depuración, «ver hotspots» e informe de PNJ (rediseño: `docs/GUIA_REDISENO.md`) |
 | `node tools/test-motor.mjs` | motor y kit del rediseño (pose sentada, penumbra, plano detalle, ver hotspots, objetivos táctiles) sobre una sala de demostración |
 | `node tools/test-fase0.mjs` | sistemas comunes del plan de comedia (duelo, ficha viva, pistas en 3 niveles, hora por hitos, ambiente, doble clic/correr, apagón, estampida, megafonía, titular, tarjeta final) sobre `tools/demo-fase0.js` |
 | `node tools/check.mjs` | comprobación estática del contenido (ids lógica/arte, flags, salidas, líneas de más de 80 caracteres) |
 | `node tools/smoke.mjs` | prueba de humo de la interfaz (título, 10 salas, inventario, duelo, guardar/cargar, menú, créditos, táctil) |
 | `node tools/test-titulo.mjs` | el título: el cartel rojo por defecto (`content/titulo.js`), su menú de tres o cuatro entradas con ratón y dedo, el nombre nuevo (`<title>`, manifest, créditos), la cartela FE DE ERRATAS literal y una partida guardada antigua |
-| `node tools/walkthrough.mjs [--alt]` | la partida completa (los 49 pasos de la ENMIENDA E6 §7: el plan de comedia con Evaristo en el camino, el apagón y el regletero, la pregunta a la tele de la Sala y el atasco, la columna del kanban y los duelos de E6) hasta la tarjeta FE DE ERRATAS y los créditos, en el orden de la tabla o en el alternativo |
+| `node tools/walkthrough.mjs [--alt\|--alt2]` | la partida completa (los 42 pasos del recorrido simplificado, `tools/walk-data.mjs`: el apagón y el regletero, el D1 con la reunión en marcha, Evaristo, el alta de Brais con Eutimio y los cuatro duelos) hasta la tarjeta FE DE ERRATAS y los créditos, en el orden de la tabla o en los alternativos (`--alt2` juega también los opcionales: la reunión con la estampida y el atasco, y el kanban) |
+| `node tools/test-simplificacion.mjs` | la simplificación de los Actos II-III (`docs/informes/simplificacion/`): el hueco sin la reunión, el alta de Brais en Sistemas, D2 3 de 4, D4 a cuatro fallos, los avisos de réplicas, los opcionales y las partidas viejas |
 | `node tools/extras.mjs` | la partida completa con todos los extras y momentos de situación intercalados (118 pasos: plan §3.5, E1.9, E2 §10.1, E5 §7.4, E6 §11.1 y E7 §6: las cuatro salidas del atasco, los fallos del regletero, las columnas equivocadas, a oscuras, el corte «MIENTRAS, EN LA REDACCIÓN», la vía del Vending, D2 con la réplica larga, la tele con Usar, el sobre de azúcar que abre el impreso, «Importe cero», los folios de Begoña…) |
 | `node tools/test-comedia-p{1,2,3,4}.mjs` | pruebas detalladas de cada paquete de la reescritura de comedia: P1 Vestíbulo, Sistemas y final · P2 Redacción y Despachos · P3 Vending, Redacción de papel y Administración · P4 Sala Amazonas, Marketing y Comercial, Eventos y clímax |
 | `node tools/test-e5.mjs` | ENMIENDA E5: las pruebas de sus paquetes (`test-e5-motor` y `test-e5-pa` … `test-e5-pe`: estampida y atasco, apagón jugable, regletero, ticket 0.441, armario 27, columna del kanban, rotulador, señal tras el clímax, ascensor con atajos) y la medida del camino principal |
@@ -77,6 +78,8 @@ Necesitan Node 18+ y `playwright` (con Chromium) accesible para Node.
 | `node tools/music-check.mjs` | comprueba las pistas de música |
 | `node tools/review.mjs` | hojas de contactos para revisión visual (todas las salas por acto y los momentos clave) |
 | `node tools/shot.mjs <sala> [--debug]` | captura de una sala · `node tools/actors.mjs`: hoja del reparto |
+| `node tools/capturas-arte.mjs [--solo=<sala>,reparto,duelo,movil,climax,epilogo,insertos,resumen]` | capturas del arte (`tools/shots/final-*.png`): cada sala entera en sus estados, el reparto, un duelo, el móvil, el clímax, el epílogo, los planos detalle y una hoja con una captura por sala (estilo: `docs/ART_GUIDE.md`) |
+| `node tools/test-arte.mjs` | el arte: todas las salas en todos sus estados sin errores, el reparto en todas sus animaciones y variantes, ni rastro de tramado en los fondos y un color dominante distinto por personaje |
 
 Depuración en el navegador: `?debug=1` (hotspots, suelo, consola con F3) y `?room=<sala>` (empezar en una sala).
 
@@ -98,7 +101,7 @@ engine/                    motor: bucle, salas, actores, caminos, diálogos, due
 content/game.js            título, respuestas por defecto, pistas, avisos comunes · content/titulo.js: el cartel del título
 content/actors.js          el reparto · content/items.js: el inventario · content/duelo.js: datos de los duelos
 content/flags.js           todos los flags · content/music.js: la música
-content/rooms/<sala>.js    lógica de cada sala (textos, puzles, diálogos) · content/rooms/art/<sala>.art.js: su arte y geometría
+content/rooms/<sala>.js    lógica de cada sala (textos, puzles, diálogos) · content/rooms/art/<sala>.art.js: su geometría, y lib-<sala>-limpia.js: su dibujo
 content/escenas/           escenas largas (clímax, final y créditos)
 docs/                      guion (GUION_BIBLIA.md, GUION_ADENDA.md) y referencias técnicas (CONTENT_SCHEMA.md, ART_GUIDE.md)
 tools/                     servidor local, pruebas y utilidades de captura

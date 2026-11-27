@@ -113,7 +113,9 @@ try {
       'E124', 'N7', 'N9',     // [guion3 t2] [P11] Herminia mide, corta (fuera «Ya te la ha leído…»); el CMS, condición del HUECO:
                               // la meta y la nota al margen nuevas (comprobadas abajo, en el nudo, y en test-guion3-t2)
       'E040',                 // [N9] Navidad t2: la R01 sale del hilo de «Felices fiestas» (comprobado en test-nav-t2)
-      'TIC-S5']);             // [N6] Navidad t3: sale «Los tickets nunca se van a casa…»; entra la calefacción (test-nav-t3)
+      'TIC-S5',               // [N6] Navidad t3: sale «Los tickets nunca se van a casa…»; entra la calefacción (test-nav-t3)
+      'E118',                 // [simplificación] fuera «Eutimio ha mandado primero el papeleo…»: el alta la cierra Eutimio (test-simplificacion)
+      'P-nota3a']);           // [S2] (VEREDICTO_JUEZ.md) la N3 de la nota ya no dice «pídele una bien hecha» (test-simplificacion)
     for (const r of filas) {
       if (SUSTITUIDAS.has(r.id)) continue;
       const L = lit(src(r.fichero));
@@ -137,8 +139,8 @@ try {
     let O = await objetivo(G, 'catacumba');
     ok(O.actual === 'nota' && O.meta === 'Teodoro no habla sin papel. Y en esta casa no queda un folio sin sellar.', `delante del fax: objetivo «nota» y meta N6 («${O.meta}»)`);
     O = await objetivo(G, 'pecera');
-    // [P11] el CMS cuelga del HUECO: sin haber oído a Maripaz, en la Redacción manda la reunión; tras oírla, el CMS
-    ok(O.actual === 'reunion' && O.meta === 'La página 7 se decide en esa reunión. Y esa reunión no se acaba nunca.', `[P11] en la Redacción, sin haber oído a Maripaz: la reunión («${O.meta}»)`);
+    // [P11] el CMS cuelga del HUECO. [S2] cuenta desde que Maripaz pide la web: antes, el hueco (su N3 lleva a Maripaz)
+    ok(O.actual === 'hueco' && O.meta === 'Maripaz se ha quedado sentada en el planillo. La página 7 está debajo.', `[S2] en la Redacción, sin haber oído a Maripaz: el hueco, no el CMS («${O.meta}»)`);
     await G(() => __game.setFlag('maripaz_pide_web', true));
     O = await objetivo(G, 'pecera');
     ok(O.actual === 'cms' && O.meta === 'Sin web, Maripaz no pasa a Siestatón. Y la web no publica desde las cuatro.', `[P11] tras oír a Maripaz: el CMS, con la meta nueva («${O.meta}»)`);
@@ -433,8 +435,8 @@ try {
   if (toca('f6')) {
     console.log('\n§2.4 · F6: la escena de Anselmo tras el kanban, en dos tiempos');
     const III = { ...ACTO2, cms_vivo: true, acto_3_iniciado: true, ruben_encontrado: true, dos_ias_vista: true, anselmo_dijo_regla: true, herminia_midio: true,
-      pieza_escrita: true, discover_ganador: 'opa', album_validado: true, rep_13: true };
-    const T = await open(III, 'pecera', ['rotulador_rojo']);
+      pieza_escrita: true, discover_ganador: 'opa', album_validado: true, rep_13: true, ruben_libre: true };   // [simplificación] el kanban, con Brais ya libre
+    const T = await open(III, 'pecera', ['rotulador_rojo', 'ticket_n1']);
     const { page, G, until, clicOpcion, raton, logIdx, logHas, shot } = T;
     await raton('usar', 'kanban', 'rotulador_rojo');
     await until(() => !!__game.currentDialogOptions(), null, 15000);
@@ -452,7 +454,7 @@ try {
     await sleep(250); await shot('f6-mira');
     ok(await enPantalla('alta de usuario: no'), 'la pantalla de Herminia');
     await sleep(600); await shot('f6-herminia');
-    for (let k = 0; k < 400 && !(await G(() => __game.getFlag('ruben_libre') && !__game.game.busy && __game.log.some(l => l.text === 'SEGUIREMOS INFORMANDO.'))); k++) { await sk(); await sleep(60); }
+    for (let k = 0; k < 400 && !(await G(() => __game.getFlag('posit_descopeado') && !__game.game.busy && __game.log.some(l => l.text === 'SEGUIREMOS INFORMANDO.'))); k++) { await sk(); await sleep(60); }
     const iR = await logIdx('Revocado. Fecha: hoy. Efectos: julio.'), iN = await logIdx('Nos hemos quedado sin IA de la casa.'), iH = await logIdx('alta de usuario: no'), iS = await logIdx('SEGUIREMOS INFORMANDO.');
     ok(iR >= 0 && iR < iN && iN < iH && iH < iS, `orden: Revocado → sin IA de la casa → Herminia → SEGUIREMOS INFORMANDO (${[iR, iN, iH, iS].join(' < ')})`);
     const entre = await G(([a, b]) => __game.log.slice(a + 1, b).filter(l => l.who === 'anselmo_monolito').map(l => l.text), [iH, iS]);
@@ -524,7 +526,7 @@ try {
       await R.check(s.esp);
       porPaso[s.n] = await G((k) => __game.log.slice(k).map(l => ({ who: l.who, text: String(l.text), room: l.room })), k0);
     }
-    ok(Object.keys(porPaso).length === STEPS.length && STEPS.length === 46, `los ${Object.keys(porPaso).length} pasos ([P11] [P12]: 46), cada uno con su resultado (hasta juego_terminado)`);
+    ok(Object.keys(porPaso).length === STEPS.length && STEPS.length === 42, `los ${Object.keys(porPaso).length} pasos ([simplificación]: 42), cada uno con su resultado (hasta juego_terminado)`);
     const dichas = Object.values(porPaso).flat().filter(l => l.who !== 'aviso' && l.who !== 'tarjeta');
     const ms = (t) => Math.max(1100, 900 + t.length * 55);
     const lineas = dichas.length, chars = dichas.reduce((a, l) => a + l.text.length, 0), min = dichas.reduce((a, l) => a + ms(l.text), 0) / 60000;
@@ -537,7 +539,8 @@ try {
     ok(lineas <= E6.lineas + 8 && min <= E6.min + 1, `saldo de §8: ${lineas - E6.lineas >= 0 ? '+' : ''}${lineas - E6.lineas} líneas (≤ +8) y ${(min - E6.min).toFixed(1).replace('.', ',')} min (≤ +1)`);
     ok(porPaso[46].some(l => l.who === 'aviso' && l.text === 'El acta se necesitaba para... para... para ayer.'), '46 en modo rápido: la R03 entera, al registro como aviso');
     const F6 = ['Y en nuestros corazones, Brais está en HECHO.', 'Integró una IA que era un becario. Y rechaza una IA que es una IA.', '...Lo miro en la próxima versión.'];
-    ok(!porPaso[45].some(l => F6.includes(l.text)) && porPaso[45].some(l => l.text === 'Nos hemos quedado sin IA de la casa.'), '45: F6 (fuera las tres; «Nos hemos quedado sin IA de la casa.» dentro)');
+    // [simplificación] el kanban (45) ya no es camino principal (lo comprueba F6, arriba): ni el paso ni las tres de F6
+    ok(!porPaso[45] && !Object.values(porPaso).flat().some(l => F6.includes(l.text)), '45 (kanban) fuera del camino principal; F6 (fuera las tres) en ningún paso');
     const { rematePorPersonaje, REMATE_PERSONAJE_AVISO } = await import('./plan-rules.mjs');
     const per = rematePorPersonaje(Object.values(porPaso).flat());
     const top = per.filter(p => p.n >= REMATE_PERSONAJE_AVISO.minimo);

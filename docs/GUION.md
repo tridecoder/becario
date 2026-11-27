@@ -22,6 +22,8 @@
 > - **[N16] Fuera el 26 %:** desaparece de todo el guion (Herminia, Leoncio, cartel, ficha de Begoña, factura, pistas, diagrama, Titulator).
 > - **[N17] Arreglos tras el informe del lector (decisión del dueño):** fax de bandeja y un taco de copias; rasga Bruno; la cena presentada en la intro; cifras del correo; la trituradora a las nueve; Pilar en el epílogo con las croquetas; fuera el belén; lotería en una línea; poda de ecos y cortes de líneas. Ver las notas [N17].
 > - **[N-FAX] Lo que dice el fax es una hoja:** Teodoro teclea con dos dedos sin mirar, el fax pita y sale una hoja suelta, de bandeja, con el texto en matricial; él la corta y la tiende de lado. Inserto en siete momentos; hoja corta en la sala para lo demás. Las hojas se amontonan en el suelo y al cerrar la página 7 se grapan en un cuadernillo. En el guion, «TEODORO (fax):» pasa a «HOJA (Teodoro):» (cambio global, sin tachar).
+> - **[S] Simplificación de los actos II y III** (`docs/informes/simplificacion/PROPUESTA_SIMPLIFICACION.md`, opciones A1, B1, C1 y D1, aplicadas): el hueco ya no pasa por la reunión (Maripaz atiende en el planillo aunque la reunión siga; la reunión, la tele, la estampida y el atasco pasan a opcionales); Maripaz ya no «firma» la página, la suelta; el alta de Brais la cierra Eutimio con una foto del álbum de Pilar (el kanban de Anselmo pasa a escena opcional); el D2 pide 3 de 4 (entra la R03); el D4 aguanta cuatro fallos; antes de cada duelo y en la puerta de la Sala, Bruno dice cuántas réplicas le faltan y dónde. Del recorrido canónico de 46 pasos a 42. Busca «NOTA: [S]».
+> - **[S2] Revisión de jugabilidad** (`docs/informes/simplificacion/VEREDICTO_JUEZ.md`, P1 y parte de P2 y P3, aplicadas): la N3 de la nota de gasto ya no contradice a la N2; Bruno ata la silla 112 a Pilar; la puerta de la Sala no nombra a Brais antes de tiempo; el ordenador de Gervasio se lee en el Acto III; el objetivo del CMS cuenta desde que Maripaz pide la web; líneas de apoyo (café, chicle, chaqueta, ficha, pieza, correo de Evaristo en el D4); Brais en la ventana enseña R13 y R15 si faltan; las opciones de la baja de Anselmo, solo con Brais libre. Busca «NOTA: [S2]».
 
 ## Cómo usar este documento
 
@@ -120,17 +122,19 @@
 **Qué se lo impide.** Una casa en la que nadie le ve: el torno no le reconoce, no tiene silla, la cafetera no da café si no la saludas, el CMS se cae (y sin web Comercial no suelta la página), la reunión no se acaba nunca, Administración lo hace todo por triplicado y Comercial cobra cada píxel. Y sobre todo **Íñigo Sinergia**, consultor de Optimal Brains, que esa noche presenta el **Plan Cero Papel** en la Reunión de Dirección de las nueve: apagar la rotativa y sustituir la redacción por su «Titulator 3000», una inteligencia artificial de titulares que cuesta 48.000 € al mes. A las nueve y media, la hora de la cena de Bruno, lo celebra en Eventos, con croquetas y sin papel. Bruno es, en la matriz de Íñigo, el empleado ideal: «Vacante». En cuanto Bruno consigue algo, Íñigo lo pasa a «Prescindible».
 > NOTA: [N5] El brindis pasa a las nueve y media, a la misma hora que la cena: la cena tiene villano sin pasos nuevos.
 
-**Cómo lo consigue.** Bruno cotillea por la casa y apunta en su libreta las mejores réplicas a las frases hechas del correo corporativo; con ellas gana cuatro duelos «Responder a todos». Consigue el hueco ganándole a Maripaz (Comercial) cuando vuelve la web, la fuente con un fax anónimo y el reverso de una nota de gasto de Gervasio (una comida con Hidrovoltia: hay una opa sobre Banco Robledal), y la firma contestando a Teodoro con la respuesta automática de su propio fax. Por el camino, don Evaristo, de Controlling, le cuenta que el contrato del Titulator, por una coma, dice 48 euros y no 48.000, y le deja un correo para enviarlo «en el momento oportuno». La página 7 se cierra e Íñigo baja en persona a anunciar que a las nueve se apaga la rotativa: empieza el Acto III. Entonces Bruno descubre que el Titulator es **Brais**, un becario de verano encerrado en el armario 27 de Sistemas, sentado en una silla de Eventos, que titula a cambio de bocadillos de atún; y que el fax anónimo se lo mandó él. Para sacarlo del tablero de Desarrollo hace falta el álbum de Eventos, que el rider de Íñigo manda a la trituradora: Pilar lo salva cuando Bruno le dice dónde está su silla 112. Bruno saca a Brais con una «salida en valor», consigue el acta de Gervasio y entra en la Reunión de Dirección.
+**Cómo lo consigue.** Bruno cotillea por la casa y apunta en su libreta las mejores réplicas a las frases hechas del correo corporativo; con ellas gana cuatro duelos «Responder a todos». Consigue el hueco ganándole a Maripaz (Comercial) cuando vuelve la web, la fuente con un fax anónimo y el reverso de una nota de gasto de Gervasio (una comida con Hidrovoltia: hay una opa sobre Banco Robledal), y la firma contestando a Teodoro con la respuesta automática de su propio fax. Por el camino, don Evaristo, de Controlling, le cuenta que el contrato del Titulator, por una coma, dice 48 euros y no 48.000, y le deja un correo para enviarlo «en el momento oportuno». La página 7 se cierra e Íñigo baja en persona a anunciar que a las nueve se apaga la rotativa: empieza el Acto III. Entonces Bruno descubre que el Titulator es **Brais**, un becario de verano encerrado en el armario 27 de Sistemas, sentado en una silla de Eventos, que titula a cambio de bocadillos de atún; y que el fax anónimo se lo mandó él. Su alta como becario es el ticket nº 1 de Eutimio, pendiente desde julio: le falta una foto. Las fotos están en el álbum de Eventos, que el rider de Íñigo manda a la trituradora: Pilar lo salva cuando Bruno le dice dónde está su silla 112. Eutimio cierra el ticket y Brais sale; Bruno consigue el acta de Gervasio y entra en la Reunión de Dirección.
+> NOTA: [S] El alta de Brais la cierra Sistemas (Eutimio) con una foto del álbum; el tablero de Anselmo ya no saca a nadie.
 
 **Cómo acaba.** En la Sala Amazonas, Bruno «responde a todos» a Íñigo: el ticket de alta de Brais, el acta (que solo dice «pedir más café») y el correo de Evaristo desmontan el plan. Bruno empuja al Lector Medio, el cartón de Marketing que lo aprobaba todo asintiendo; cae. Teodoro, por el teléfono rojo: «Benita. Tira.» La rotativa arranca. Sábado, 0:50: en el reservado vacío del mesón pegado a la rotativa, Bruno corta el roscón de la cena, le sale el haba y la esconde. Llegan los periódicos, con la pieza de Bruno bien firmada, y la casa va llegando «a la copa». La abuela le cuenta que ya no lee el papel: lo lee en el móvil y le pone «abrígate» en todo. Bruno, por fin, contesta: «Abrígate tú.» Y ella: «¡Me ha contestado el periódico!» Fe de erratas, créditos, fin.
 > NOTA: [N14] El epílogo pasa del Vestíbulo a las 6:00 a la cena vacía, a las 0:50. La cadena final no cambia.
 
 ## Estructura
-<!-- orden canónico: tools/walk-data.mjs (STEPS, 46 pasos; ALT = orden alternativo) · objetivos y dependencias: content/pistas.js (OBJETIVOS: hecho / activo) -->
+<!-- orden canónico: tools/walk-data.mjs (STEPS, 42 pasos; OPCIONALES; ALT = orden alternativo) · objetivos y dependencias: content/pistas.js (OBJETIVOS: hecho / activo) -->
 
 Tres actos, diez salas en cuatro plantas (−1 Sistemas · 0 Vestíbulo · 1 Redacción, Redacción de papel, Despachos, Sala Amazonas, Vending · 2 Marketing y Comercial, Eventos, Administración). El reloj del móvil va de las 18:30 a las 21:00; los relojes del edificio están parados en las 20:59. Los rótulos de acto los ponen dos escenas: el café de Aurora («ACTO II: HUECO, FUENTE, FIRMA») y el cierre de la página («ACTO III: CIERRE»).
 
-**Las réplicas** (R01–R16) son el hilo de fondo: se aprenden cotilleando (casi todas son opcionales una a una, pero cada duelo necesita cierto número de las de su mazo). Dónde está cada una: *Sistemas transversales · Duelos*. Cuántas pide cada duelo: **D1** 3 de R08, R04, R11, R14 · **D2** las 3: R06, R02, R09 · **D3** 2 de R07, R03, R01, R05 · **D4** 5 de R10, R12, R13, R05, R16, R01, R07, R15.
+**Las réplicas** (R01–R16) son el hilo de fondo: se aprenden cotilleando (casi todas son opcionales una a una, pero cada duelo necesita cierto número de las de su mazo). Dónde está cada una: *Sistemas transversales · Duelos*. Cuántas pide cada duelo: **D1** 3 de R08, R04, R11, R14 · **D2** 3 de R06, R02, R09, R03 · **D3** 2 de R07, R03, R01, R05 · **D4** 5 de R10, R12, R13, R05, R16, R01, R07, R15. Se pierde al tercer fallo; el D4, al cuarto. Si con lo que sabe Bruno un duelo no se gana seguro, lo dice antes de empezar.
+> NOTA: [S] D2 con un ataque más (la R03, que Bruno sabe siempre desde el café): 3 de 4. El D4 aguanta cuatro fallos: con cinco réplicas se gana siempre.
 
 ### Acto I — Entrar en la casa (18:30 → 19:07)
 1. **Pasar el torno.** Celestino da el **chicle** («¿Tiene algo para los nervios?») → chicle en la **tarjeta** → tarjeta en el **organigrama** (casilla VACANTE) → tarjeta en el **torno** → «BIENVENIDO, VACANTE.» · Desbloquea: subir a la Redacción (y el ascensor). *Opcional aquí: R05 (Celestino, «¿Algún cotilleo?»), la pista del café.*
@@ -146,14 +150,13 @@ Tres actos, diez salas en cuatro plantas (−1 Sistemas · 0 Vestíbulo · 1 Red
 *Los bloques A–D se pueden hacer en casi cualquier orden; dentro de cada uno, el orden es fijo. Cada bloque llena una casilla de la ficha.*
 *Una dependencia cruza bloques: el D2 (FIRMA, bloque C) se remata con el manual del fax, que Eutimio da en el bloque A (la R-3).*
 
-**A. La reunión y el CMS → el HUECO**
-1. En la Sala Amazonas, a Gervasio (al abrir, si el CMS sigue caído, Maripaz avisa: «Siestatón se va a la web. Si la web publicara.»): «**…¿y cuáles son los siguientes pasos?**» → «Los becarios no tienen turno… y los conectados.»
-2. Que pregunte un conectado: **hablar con la tele** → «Buenas noches, Gertrudis.» → «¿Y cuáles son los siguientes pasos?» *(o preguntárselo a Gertrudis en el Vending y luego encender la tele; o insistir tres veces a Gervasio)* → **estampida**. El atasco de la puerta se resuelve solo (el anuncio de cinco segundos de Maripaz) y se levanta la sesión.
-3. A Maripaz (sigue sentada en el planillo): «Siestatón no ha confirmado la página 7.» *Con el CMS caído:* «Aunque la web no publica desde las cuatro. / Arréglala y te lo pongo por escrito.» *(Si el CMS ya va, este paso no existe: se pasa directo al 6.)*
-4. En la Redacción, **tirar del enchufe** de la pantalla de métricas → apagón; Anselmo lo vuelve a enchufar: «Que te la apague Eutimio».
-5. En Sistemas, **tirar del regletero → R-3** (la del pósit) → el CMS vuelve. Eutimio, con su único hueco, le da el **manual del fax** (el remate del D2).
-6. A Maripaz: «Siestatón no ha confirmado la página 7.» → **duelo D1** (remate: la **ficha**) → **HUECO** hecho. Maripaz le da a Bruno su **rotulador de objetivos** y le pega un adhesivo en la espalda (Aurora se lo quita).
-*Los pasos 4–5 se pueden hacer antes que los 1–3: lo único que no se puede es ganar el D1 con la web caída.* *Réplicas del bloque:* Yoli «¿Algún hilo bueno esta noche?» → **R08** (con el CMS vivo) · Eutimio «¿Algún cotilleo del consultor?» → **R12** · Anselmo «¿Qué tal con Yoli?» → **R09**.
+**A. El CMS → el HUECO**
+1. En la Redacción, **tirar del enchufe** de la pantalla de métricas → apagón; Anselmo lo vuelve a enchufar: «Que te la apague Eutimio».
+2. En Sistemas, **tirar del regletero → R-3** (la del pósit) → el CMS vuelve. Eutimio, con su único hueco, le da el **manual del fax** (el remate del D2).
+3. En la Sala Amazonas, a Maripaz (sentada en el planillo, aunque la reunión siga): «Siestatón no ha confirmado la página 7.» → **duelo D1** (remate: la **ficha**) → **HUECO** hecho. Maripaz le da a Bruno su **rotulador de objetivos** y le pega un adhesivo en la espalda (Aurora se lo quita). *Con el CMS caído, no hay duelo:* «Aunque la web no publica desde las cuatro. / Arréglala y te lo pongo por escrito.»
+*Réplicas del bloque:* Yoli «¿Algún hilo bueno esta noche?» → **R08** (con el CMS vivo) · Eutimio «¿Algún cotilleo del consultor?» → **R12** · Anselmo «¿Qué tal con Yoli?» → **R09**.
+*Opcional: la reunión.* A Gervasio, «…¿y cuáles son los siguientes pasos?» → «Los becarios no tienen turno… y los conectados.» → la tele, «Buenas noches, Gertrudis.» → **estampida** y el atasco (el anuncio de cinco segundos de Maripaz). Si Bruno ya ha ganado el D1, Maripaz sigue en la Sala hasta que la reunión se acaba.
+> NOTA: [S] A1: el hueco solo pide la web (la R-3) y ganar el D1. La reunión, la tele, Gertrudis, la estampida y el atasco se quedan enteros, como opcionales.
 
 **B. Administración → papel, segunda fuente y el correo de Evaristo**
 1. (Por Marketing y Comercial; la primera vez, el anuncio de Maripaz antes de entrar.) A Begoña: **nota de gasto** → «La señal de la cena de Navidad.» → «Noventa euros. Dos menús de cuarenta y cinco.» → **el sobre de azúcar** → «enséñeme cómo es una nota bien hecha» → **fotocopia de la nota de Gervasio** (Bruno le da la vuelta: «OPA ROBLEDAL — jueves — NO PUBL.»; es su noticia) + **duplicado y triplicado** rechazados. Begoña le manda a Controlling.
@@ -180,11 +183,11 @@ Tres actos, diez salas en cuatro plantas (−1 Sistemas · 0 Vestíbulo · 1 Red
 2. **El armario 27.** En Sistemas, **tirar del papel continuo** → aparece **Brais**, el Titulator, en una silla plegable de Eventos. Brais es F.P.: «Te lo mandé yo.» Y cuenta que Íñigo ha mandado el álbum de Eventos a la trituradora cuando empiece la Reunión. Brais: «¿Escribiste tú los discursos de Íñigo?» → **R13** («salida en valor»). **Mirar la silla** («EVENTOS · 112») o preguntarle a Brais «¿De dónde es esa silla?» (hace falta una de las dos para el paso 3). *Opcional: R15 («¿Te llegaban correos de Tadeo?»), darle el táper.*
 > NOTA: [N5] [N17] Solo cambia la hora de la trituradora: la de la Reunión de Dirección, a las nueve.
 3. **El álbum.** En Eventos, Pilar cuenta al entrar: «La 112, sin aparecer.» A Pilar: «**Creo que sé dónde está tu 112.**» → «¿Dónde?» → «En el armario 27, en Sistemas.» → «…Entonces se sentó.» → **álbum de Eventos** (y la croqueta). *Si antes le pide el álbum, Pilar se niega: va a la trituradora, y «quien no se sienta no asiste».*
-4. **La baja.** En la Redacción, **dar el álbum a Anselmo** → «Las fotos me valen. Pero yo no escribo columnas nuevas.»
-5. **La columna.** **Usar el rotulador con el kanban** (el de Maripaz, desde el D1) → «SALIDA EN VALOR» → el pósit de Brais sale, llega el **ticket nº 1** y Brais queda libre.
-6. **El acta.** En los Despachos, a Gervasio: «Necesito el acta de la última reunión.» → **duelo D3** (sin pisarle la frase; remate: la **fotocopia** de su nota) → **acta de la reunión**.
-7. **El clímax.** **Usar la puerta de la Sala** (con acta, Brais libre y ticket) → **duelo D4** con Íñigo (remates: **ticket nº 1**, **acta**, **correo de Evaristo**).
-8. **El empujón.** **Empujar al Lector Medio** → Pilar, por el walkie de Íñigo: «Empezamos sin ponente.» → Aurora: «Tira, Teodoro.» → «Benita. Tira.» → **final**.
+4. **El alta.** En Sistemas, **dar el álbum a Eutimio** → «Una foto. Es lo único que le faltaba al nº 1.» → el **ticket nº 1**, cerrado; Brais sale y sube a la ventana de la Redacción. El álbum vuelve a Bruno.
+> NOTA: [S] B1: el ticket nº 1 es de Eutimio y le falta una foto; el álbum de Pilar la aporta. D1: el kanban de Anselmo pasa a opcional (ver *Opcional*). 10 → 9 pasos en el Acto III.
+5. **El acta.** En los Despachos, a Gervasio: «Necesito el acta de la última reunión.» → **duelo D3** (sin pisarle la frase; remate: la **fotocopia** de su nota) → **acta de la reunión**.
+6. **El clímax.** **Usar la puerta de la Sala** (con acta, Brais libre y ticket; si faltan réplicas, Bruno lo dice antes de entrar) → **duelo D4** con Íñigo (remates: **ticket nº 1**, **acta**, **correo de Evaristo**).
+7. **El empujón.** **Empujar al Lector Medio** → Pilar, por el walkie de Íñigo: «Empezamos sin ponente.» → Aurora: «Tira, Teodoro.» → «Benita. Tira.» → **final**.
 
 ### Opcional (no hace falta para acabar)
 - **Boli muerto, boli nuevo** (Custodia ↔ Aurora): preguntar a Custodia cómo se consigue un boli → coger los bolis de Aurora → dárselo a Custodia → «Para apuntar lo que me digan.» → desbloquea «¿Dónde está…?».
@@ -194,6 +197,10 @@ Tres actos, diez salas en cuatro plantas (−1 Sistemas · 0 Vestíbulo · 1 Red
 - **Eventos en el Acto II** (planta 2): el rider del ponente, la trituradora, la escaleta de memoria («21:00, rotativa apagada. 21:01, aplauso espontáneo.») y, en los Despachos, Íñigo sobre el brindis y la silla que se llevó en julio.
 - **La profecía** (ventilador de Sistemas) → una opción de Teodoro. **«RECHAZADO» en la frente** (concepto «Varios.» con Begoña) → comentarios sueltos.
 - **El titulador de Yoli** → cambia el titular ganador de Discover del epílogo.
+- **La reunión** (Sala Amazonas): el orden del día, Gervasio («Los becarios no tienen turno… y los conectados»), la tele con Gertrudis, la estampida, el atasco con el anuncio de Maripaz, el medio cruasán de Jacinto y «Se levanta la sesión». Ya no hace falta para el hueco.
+- **El kanban de Anselmo** (Redacción, con Brais ya libre y la R13): usar el rotulador con el kanban → «SALIDA EN VALOR» y la pantalla de Anselmo: «ACCESO REVOCADO: TITULATOR 3000».
+- **Enseñarle el álbum a Anselmo**: sus cinco líneas; el álbum vuelve a Bruno.
+> NOTA: [S] Tres opcionales nuevos: salen del camino principal y se juegan igual.
 - **La Navidad, sin pasos** (todo opcional): el cuadrante de guardias (Redacción), el termostato, la lotería de Custodia, la pila de regalos de Ramírez (Vestíbulo), el correo de la cena, las excusas (Eutimio, Begoña, Evaristo, el Lector Medio, Celestino, Gervasio), Pilar y la escaleta de la cena, el patrocinio de Maripaz, la cesta con Evaristo, «Me han dado Reyes» (Brais, Acto III).
 > NOTA: [N1] [N4] [N6]–[N12] Lista de lo opcional de temporada; ninguno es paso de walk-data.
 
@@ -206,7 +213,7 @@ graph TD
   torno --> villano[Escena: Íñigo, el Titulator y el brindis de Eventos]
   torno --> chaqueta[Chaqueta de Ramírez + sobre de azúcar] --> silla[Silla libre: chaqueta al Lector Medio] --> R11[Correo: R11]
   torno --> cafe[Café de Gertrudis: R03 R04 R10 R14] --> aurora[Café a Aurora: ficha] --> A2((ACTO II))
-  A2 --> sinturno[Gervasio: sin turno] --> tele[Tele / Gertrudis: la pregunta] --> estampida[Estampida: el atasco se resuelve solo] --> D1{D1 Maripaz}
+  A2 -.-> reunion[Opcional: reunión, tele, estampida y atasco]
   A2 --> apagon[Apagón: tirar del enchufe] --> cms[R-3 en Sistemas: CMS vivo]
   cms --> D1
   cms --> manual[Manual del fax: Eutimio, en la R-3]
@@ -223,9 +230,10 @@ graph TD
   nota --> fuente
   papel --> D2{D2 Teodoro}
   manual --> D2
-  R06[Fax enmarcado: R06] --> D2
-  R02[Aurora: R02] --> D2
-  R09[Anselmo: R09] --> D2
+  R06[Fax enmarcado: R06] -.-> D2
+  cafe -. R03 .-> D2
+  R02[Aurora: R02] -.-> D2
+  R09[Anselmo: R09] -.-> D2
   D2 --> firma[FIRMA]
   firma --> prescindible[Escena: Íñigo pasa a Bruno a Prescindible]
   fuente --> pieza[Escribir la pieza] --> recorte[Corte: la pieza con el tipómetro de Teodoro, por abajo]
@@ -236,23 +244,22 @@ graph TD
   cierre --> amenaza[Íñigo: a las nueve se apaga la rotativa] --> A3((ACTO III))
   A3 --> dosias[Escena: Dos IAs + llamada de los atunes]
   A3 --> armario[Papel continuo: Brais, F.P. y la silla 112] --> R13[Brais: R13]
-  armario --> sillaarm[Mirar la silla del armario o preguntar a Brais] --> silla112[Pilar: «Creo que sé dónde está tu 112»: el armario 27] --> album[Álbum de Eventos] --> baja[Álbum a Anselmo]
+  armario --> sillaarm[Mirar la silla del armario o preguntar a Brais] --> silla112[Pilar: «Creo que sé dónde está tu 112»: el armario 27] --> album[Álbum de Eventos] --> alta[Álbum a Eutimio: ticket nº 1 y Brais libre]
   armario -.-> negativa[Pilar: el álbum va a la trituradora]
-  baja --> columna[Rotulador + kanban: SALIDA EN VALOR]
-  rotulador --> columna
-  R13 --> columna
-  columna --> ticket[Ticket nº 1 y Brais libre]
+  alta -.-> kanban[Opcional: rotulador + kanban, SALIDA EN VALOR]
+  rotulador -.-> kanban
+  R13 -.-> D4
   A3 --> D3{D3 Gervasio}
   nota --> D3
   D3 --> acta[Acta de la reunión]
   acta --> D4{D4 Íñigo}
-  ticket --> D4
+  alta --> D4
   evaristo --> D4
   R12[Eutimio: R12] -.-> D4
   D4 --> empujon[Empujar al Lector Medio] --> final((Final))
 ```
-*Flechas de puntos: réplicas que ayudan pero no son imprescindibles (basta con reunir el número que pide cada mazo), y la negativa de Pilar, que el jugador se puede saltar. «SALIDA EN VALOR» (R13) es la única columna posible del kanban, así que su flecha es continua. Las réplicas que no salen en el esquema (R01, R03–R05, R07, R10, R14, R15) entran en los mazos de los duelos según la tabla de arriba.*
-> NOTA: Recuento (walk-data): 46 pasos (Acto I 16 · Acto II 20 · Acto III 10); 47 si el jugador pide el álbum antes de saber lo de la silla. Cambios de planta en el orden de walk-data: 8.
+*Flechas de puntos: réplicas que ayudan pero no son imprescindibles (basta con reunir el número que pide cada mazo), los opcionales (la reunión y el kanban) y la negativa de Pilar, que el jugador se puede saltar. Las réplicas que no salen en el esquema (R01, R04, R05, R07, R10, R14, R15) entran en los mazos de los duelos según la tabla de arriba.*
+> NOTA: [S] Recuento (walk-data): 42 pasos (Acto I 16 · Acto II 17 · Acto III 9); 43 si el jugador pide el álbum antes de saber lo de la silla. Fuera del camino: el orden del día, Gervasio «sin turno», la tele con la estampida (pasos 26-28) y el kanban (45), que pasan a `OPCIONALES` de walk-data; el 44 es el álbum a Eutimio.
 > NOTA: [N17] Los comentarios de pasos (49; 17-39; 40-49) se ponen al día con el recuento de 46 (Acto I 1-16, Acto II 17-36, Acto III 37-46). Hay que comprobarlos contra walk-data al programar.
 > NOTA: [N15] En el diagrama solo cambia el nodo del recorte. Con la ronda de Navidad el recuento sigue en 46: no entra ni sale ningún paso (el paso «Recortarla» de walk-data pasa a ser «usar la pieza con el tipómetro → Las ocho de abajo»).
 
@@ -525,10 +532,11 @@ graph TD
 ### La ficha de la página 7 (lista viva)
 <!-- content/items.js · FICHA, fichaViva -->
 *Mirar la ficha dice el título, el estado de cada casilla, una nota al margen y la línea de la pieza; el icono marca las casillas hechas.*
-- **Título:** Ficha de la página 7. Hueco, fuente, firma.
+- **Título:** Ficha de la página 7, con el sello de Aurora. Hueco, fuente, firma.
 - **HUECO:** HUECO: vendida a Siestatón, sin confirmar. Lo decide la Sala Amazonas. / *(reunión terminada)* HUECO: la reunión ha acabado. Maripaz no. Sigue sentada en el planillo. / *(Maripaz ya lo ha dicho y el CMS sigue caído)* HUECO: Siestatón se va a la web. Si la web publica. / *(hecho)* HUECO, hecho: Siestatón, a la web. Veintitrés líneas abajo, mías.
-- **FUENTE:** FUENTE: dos fuentes, dice Aurora. Tengo cero. / *(con una)* FUENTE: tengo una nota de gasto con un reverso. Me falta otra fuente. / *(hecho)* FUENTE, hecho: una anónima y otra con IVA.
+- **FUENTE:** FUENTE: dos fuentes, dice Aurora. Tengo cero. / *(con una)* FUENTE: tengo una nota de gasto con un reverso. Me falta otra fuente. / *(con las dos, sin contrastar)* FUENTE: un fax anónimo y una nota con reverso. Falta que Aurora las contraste. / *(hecho)* FUENTE, hecho: una anónima y otra con IVA.
 - **FIRMA:** FIRMA: Teodoro solo habla por fax. Y el fax no tiene papel. / *(tras preguntar por el papel)* FIRMA: el fax no tiene papel. El papel, en esta casa, sale de Begoña. / *(con papel)* FIRMA: el fax ya habla. Ahora hay que ganárselo contestando. / *(hecho)* FIRMA, hecho: «Trece con espacios. Cabe.»
+> NOTA: [S2] El título dice quién sella la ficha (el remate del D1 la llama «sellada por Aurora»); la FUENTE tiene un estado para las dos fuentes en la mano.
 - **Al margen, con el CMS caído y después de oír a Maripaz:** Al margen, a lápiz: «CMS en coma. Sin web, Maripaz no suelta la página».
 - **PIEZA** (desde la FUENTE): PIEZA: sin escribir. Primero las fuentes; luego, mi ordenador. / PIEZA: treinta y una líneas. El hueco, veintitrés. Me sobran ocho. / *(medida por Herminia)* PIEZA: sobran ocho, dice Herminia. Y quitar me toca a mí. / *(tras el «Corta tú» de Teodoro)* PIEZA: el tipómetro está en la mesa de Teodoro. / *(cortada)* PIEZA: veintitrés líneas. Lista para Teodoro.
 > NOTA: [N15] [N16] Estados nuevos de la casilla PIEZA; sale el porcentaje y entra el estado de después del «Corta tú».
@@ -710,7 +718,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Mirar (1.ª vez):** Un árbol genealógico en el que todos son primos y nadie sabe quién es el abuelo.
 - **Mirar (después):** Abajo hay una casilla que pone VACANTE. Le falta una cara.
 - **Mirar (con la foto puesta):** Ahí estoy, en VACANTE. Es la primera vez que salgo en un organigrama.
-- **Usar tarjeta (sin chicle):** La pongo en la casilla. Se cae. Ni mi foto quiere estar en el organigrama.
+- **Usar tarjeta (sin chicle):** La pongo en la casilla. Se cae. Ni mi foto quiere estar en el organigrama. // Necesito algo que pegue.
+> NOTA: [S2] Una línea detrás del chiste: apunta al chicle.
 - **Usar tarjeta (con chicle) — camino principal:**
   **BRUNO:** Ya consto.
   *La foto resbala un centímetro. Se para.*
@@ -891,7 +900,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **YOLI:** ¡Quieto! Una chaqueta en una silla es propiedad.
   **YOLI:** Si la quitas, que sea para dejarla en un sitio con más autoridad.
   *Bruno la descuelga.*
-  **BRUNO:** Del bolsillo cae un sobre de azúcar. Me lo quedo. Es casi un ticket de gasto.
+  **BRUNO:** La descuelgo. // Del bolsillo cae un sobre de azúcar. Me lo quedo. Es casi un ticket de gasto.
+> NOTA: [S2] Bruno dice que coge la chaqueta.
 - **Usar:** No me la pongo aún. Primero la descuelgo. · **Tirar:** Tiro un poco. Cruje. Hace siete años que nadie la mueve. · **Hablar:** "¿Ramírez?" La chaqueta no contesta. Uno de la guardia, sin mirar: «Presente».
 
 **Silla de Ramírez**
@@ -919,7 +929,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Usar (con la casilla FUENTE hecha)** → Bruno escribe la pieza: ver *Acto II · Redacción · escribir la exclusiva*.
 - **Usar (ya escrita):** Ya está escrita. Si la toco más, le salen adjetivos.
 - **Usar café:** Tentador. Pero el teclado de al lado ya lo probó en 2017. // Sigue escribiendo en negrita.
-- **Usar la pieza:** Ya está escrita. Ahora le faltan hueco, fuente y firma. · **Hablar:** Le susurro "papel". Se le acelera el ventilador. Le ha dado miedo. · **Coger:** Es de El Incontable. Lo pone una pegatina. Con mi nombre mal escrito. · **Cerrar:** Lo cierro. Cuatro mil ciento doce piezas me miran desde el escritorio.
+- **Usar la pieza:** Ya está escrita. Ahora, a la Redacción de papel. · **Hablar:** Le susurro "papel". Se le acelera el ventilador. Le ha dado miedo. · **Coger:** Es de El Incontable. Lo pone una pegatina. Con mi nombre mal escrito. · **Cerrar:** Lo cierro. Cuatro mil ciento doce piezas me miran desde el escritorio.
 
 ##### «Ramírez ha vuelto» (opcional: entrar o ponerse la chaqueta en la Redacción, una vez)
 <!-- pecera.escenas.js · pecera_chaqueta; items.js · chaqueta_ramirez.usar -->
@@ -1139,19 +1149,20 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **ANSELMO:** ¿Desde dónde?
   **BRUNO:** Desde Sistemas. Una regleta.
   **ANSELMO:** Solución de terceros. Funciona, pero no es mía.
-- **▸** Necesito la baja de Brais. _(Acto III, tras encontrar a Brais y antes de tener el álbum; una vez)_
+- **▸** Necesito la baja de Brais. _(Acto III, con Brais ya libre, antes de validar el álbum o mover el pósit; una vez)_
   **ANSELMO:** ¿Brais? «Baja becario Brais». En POR HACER. Letra de julio.
   **ANSELMO:** De mi tablero se sale de dos formas: hecho o muerto.
   **ANSELMO:** Para darlo por hecho, pruebas de que existió. Fotos. Actas. Algo.
   **ANSELMO:** Y que no venga de fuera.
-- **▸** Mira este álbum. _(con el álbum de Eventos)_ → *el álbum, ver Acto III.*
+- **▸** Mira este álbum. _(con el álbum de Eventos y Brais ya libre)_ → *el álbum, ver Acto III.*
+> NOTA: [S2] Las dos opciones pasan a la parte opcional (el kanban): antes, con Brais aún en el armario, mandaban a Anselmo un álbum que es para Eutimio. Sin texto nuevo.
 - **▸** El Titulator era un becario. _(con Brais encontrado y aún sin liberar; una vez)_
   **ANSELMO:** Tenía alta y estaba en mis sistemas.
   *Pausa.*
   **ANSELMO:** ...En un armario de mis sistemas. Lo miro en la próxima versión.
 - **▸** Me voy. _(salida)_
   **ANSELMO:** Cierra la frontera al salir. No tiene puerta. Ciérrala igual.
-> NOTA: **Seis opciones a la vez, como mucho** (contando la de salida). Se encadenan: «¿Por qué bloqueas a Herminia?» → «¿Por qué invades la sección de Leoncio?» (desde el Acto II), y «¿Qué tal con Yoli?» (R09, a la vista desde el principio) → «He arreglado el CMS.» (con el CMS vivo). «Necesito la baja de Brais.» y «Mira este álbum.» (camino principal) no coinciden nunca.
+> NOTA: **Seis opciones a la vez, como mucho** (contando la de salida). Se encadenan: «¿Por qué bloqueas a Herminia?» → «¿Por qué invades la sección de Leoncio?» (desde el Acto II), y «¿Qué tal con Yoli?» (R09, a la vista desde el principio) → «He arreglado el CMS.» (con el CMS vivo). «Necesito la baja de Brais.» y «Mira este álbum.» solo salen con Brais libre, cuando ya no sale «El Titulator era un becario.».
 >
 > | Estado | Se ven | Máx. |
 > |---|---|---|
@@ -1567,7 +1578,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **BRUNO:** Enviados. Gervasio a Teodoro: "Me consta que esto ya lo hablamos".
   **BRUNO:** Teodoro, por fax escaneado: "¿En qué acta consta?".
   **BRUNO:** No hay respuesta. Gervasio no ha escrito un acta en su vida.
-- **Mirar (con Gervasio delante):** Con Gervasio delante, leerle el correo sería periodismo de investigación.
+- **Mirar (con Gervasio delante, Actos I-II):** Con Gervasio delante, leerle el correo sería periodismo de investigación.
+> NOTA: [S2] En el Acto III Gervasio guarda la puerta de la Sala, no su mesa: el ordenador se lee (la pista de R07 manda aquí).
 - **Hablar:** Le hablo. Me contesta con una notificación: "Se verá". · **Cerrar:** No lo cierro. Una sesión abierta aquí es lo más parecido a un acta.
 
 **Matriz 2x2**
@@ -1582,8 +1594,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Ir / Usar / Abrir / Empujar**: en los Actos I-II entra en la Sala. En el Acto III:
   *Sin acta, con Gervasio delante:* **GERVASIO:** Sin acta de la anterior no se abre la siguiente. Es el reglamento. // Se escribió en una reunión.
   *Sin acta y sin Gervasio:* **BRUNO:** OCUPADO hasta 2031. Llamar a esta puerta es pedir una prórroga.
-  *Con el acta, pero sin Brais libre o sin el ticket nº 1:* **BRUNO:** Tengo el acta. Pero sin lo de Brais, Íñigo me desapalanca.
-  *Con todo* → entra en la Sala: empieza el clímax.
+  *Con el acta, sin haber encontrado a Brais:* **BRUNO:** Tengo el acta. Pero en el armario 27 sigue tecleando alguien.
+  *Con el acta y Brais encontrado, pero sin Brais libre o sin el ticket nº 1:* **BRUNO:** Tengo el acta. Pero sin el alta de Brais, Íñigo me desapalanca.
+> NOTA: [S2] El D3 se juega antes de encontrar a Brais: Bruno no nombra a quien aún no conoce.
+  *Con todo* → entra en la Sala: empieza el clímax. *(Si faltan réplicas para el D4, antes, el aviso de los duelos: «Para Íñigo me falta una réplica…», los sitios y «Contestar igual.» o «Luego vuelvo.»; ver* Los duelos*.)*
 - **Hablar:** Toc, toc en el marco. Desde dentro: "Siguiente punto". / *(Acto III)* Toc, toc. Desde dentro: "Siguiente diapositiva". No era a mí.
 - **Cerrar:** Tiene una cuña. Si la quito, alguien tendría que salir. / *(cerrada)* Cerrada por dentro. Se oye pasar una diapositiva. Muy despacio.
 
@@ -1634,6 +1648,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   *La primera vez — camino principal:*
   **GERTRUDIS:** NADIE ME SALUDABA DESDE 2019.
   *Muele. Pita. Cae un vaso: el café.*
+  **BRUNO:** Un café. Este no es para mí. _(si no tenía café)_
+> NOTA: [S2] Bruno dice que ha caído un café, y para quién no es.
   **GERTRUDIS:** CHISME: GERVASIO A YOLI: "ESTO LO NECESITABA PARA... PARA... PARA AYER".
   **GERTRUDIS:** YOLI: "AYER FUE CUANDO EMPEZASTE LA FRASE".
   *Bruno saca la libreta y apunta (réplica R03).*
@@ -1812,8 +1828,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **AURORA:** Para firmar hacen falta tres cosas: hueco, fuente y firma.
 **AURORA:** Toma la ficha de la página 7. Ahí lo tienes todo, en casillas.
 *Le pone su sello en la esquina y le da la ficha (`ficha_pagina_7`).*
-**AURORA:** La página está vendida a unos colchones. Eso se decide en la Sala Amazonas.
-**AURORA:** Y una reunión solo se acaba cuando alguien pregunta por el punto que nadie toca.
+**AURORA:** La página está vendida a unos colchones.
+**AURORA:** La tiene Maripaz, de Comercial.
+**AURORA:** Está en la Sala Amazonas, sentada en el planillo.
+> NOTA: [S] A1: Aurora ya no manda a acabar la reunión; dice quién tiene la página y dónde (dos líneas nuevas).
 
 *Rótulo:*
 **NARRADOR:** ACTO II: HUECO, FUENTE, FIRMA
@@ -2213,7 +2231,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Al abrirlo:*
 - *Con el CMS caído:* **EUTIMIO:** Tengo 312 tickets que dicen «el CMS no va». // **EUTIMIO:** Y uno que dice «el CMS no va, URGENTE». Es el mismo, con mayúsculas.
 - *La primera vez con el CMS vivo (si no lo dijo ya en la escena de la regleta):* **EUTIMIO:** Se ha arreglado el CMS. Nadie sabe cómo. Ya hay ticket para saberlo.
-- *Con Brais ya libre (Acto III, una vez):*
+- *Con Brais ya libre (Acto III, una vez; si no lo ha dicho ya en la escena del alta, ver III.2):*
   **EUTIMIO:** Ticket nº 1. Estado: cerrado. No he tenido que subir.
   *Pausa.*
   **EUTIMIO:** ...Ya está. No es para tanto.
@@ -2285,7 +2303,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Dar el manual:** **EUTIMIO:** Ese manual ya es tuyo. Las devoluciones van por ticket. Estado: en cola.
 - **Dar el ticket nº 1:** **EUTIMIO:** Quédatelo. Yo ya tengo el recuerdo.
 - **Dar la tarjeta:** **EUTIMIO:** «Pellizco». Te abro un ticket: «Nombre mal escrito». Ponte a la cola.
-- **Dar el álbum:** **EUTIMIO:** Fotos de eventos. Yo no salgo en ninguna. Lo tengo por ticket.
+- **Dar el álbum:** *(con Brais en el armario: la escena del alta, ver III.2; si no:)* **EUTIMIO:** Fotos de eventos. Yo no salgo en ninguna. Lo tengo por ticket.
 - **Dar el táper:** **EUTIMIO:** Ticket abierto: «objeto huérfano». Estado: tuyo.
 - **Dar otra cosa:** **EUTIMIO:** ¿Viene con número de ticket? Pues no lo veo.
 - **Empujar:** Eutimio ni se gira. Escribe algo. Creo que ya consto. · **Tirar:** Le tiro del forro polar. Me mira como a una impresora sin driver. · **Coger:** Eutimio no se mueve de Sistemas. Es infraestructura. Tiene número de inventario.
@@ -2313,7 +2331,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 **Registro de tickets**
 **BRUNO:** Este registro lo empezó Eutimio en julio. El contador lleva la otra numeración.
-**BRUNO:** Ticket nº 1, julio: «Alta becario Brais». Estado: pendiente. *(con Brais libre:)* Ticket nº 1, julio: «Alta becario Brais». Estado: cerrado. Por fin.
+**BRUNO:** Ticket nº 1, julio: «Alta becario Brais». Estado: pendiente. Falta: foto. *(con Brais libre:)* Ticket nº 1, julio: «Alta becario Brais». Estado: cerrado. Por fin.
+> NOTA: [S] B1: el registro dice qué le falta al ticket nº 1.
 **BRUNO:** Nº 2, hoy: «Alta portátil de Infografía». Denegado.
 **BRUNO:** Motivo: «No ha pasado por Desarrollo». Firmado: Anselmo.
 **BRUNO:** Nº 3: «El CMS se cuelga con la pantalla de la Redacción».
@@ -2360,21 +2379,24 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 *La sala de reuniones del fondo de los Despachos. Una mesa larga; en la cabecera, Gervasio preside. Tres de Mercados, sentados, llevan en el punto 3 desde marzo. Al fondo, Maripaz sentada encima del planillo (la hoja que reparte las páginas: la 7 está vendida a Colchones Siestatón). En la pared, la pantalla del orden del día y una tele de videollamadas; en la mesa, ochenta mini-cruasanes y catorce botellines; una caja de cables; carteles cruzados sobre las tazas. La puerta, abierta: nadie sale «hasta terminar el orden del día».*
 
-**Quién hay**: Actos I-II: Gervasio (preside), Fermín Plazofijo, Rogelio Diferido y Jacinto Dividendo (de Mercados). Acto II: Maripaz, en el planillo (hasta ganarle el duelo). Acto III: ver *III.6 · El clímax*.
+**Quién hay**: Actos I-II: Gervasio (preside), Fermín Plazofijo, Rogelio Diferido y Jacinto Dividendo (de Mercados). Acto II: Maripaz, en el planillo (hasta ganarle el duelo; si gana con la reunión en marcha, sigue en su silla hasta que la reunión se acaba). Acto III: ver *III.6 · El clímax*.
 
 ##### Camino principal del Acto II en la Sala
-1. (Opcional, pista) **Mirar el orden del día** → el punto 3, «Siguientes pasos», «que muerde».
+1. A Maripaz, en el planillo (también con la reunión en marcha): **«Siestatón no ha confirmado la página 7.»** → *con el CMS caído*, no hay duelo: «Aunque la web no publica desde las cuatro» (vuelve con el CMS vivo) → **duelo D1** → `casilla_hueco` (HUECO hecho) y el **rotulador de objetivos**.
+
+##### La reunión (opcional)
+1. (Pista) **Mirar el orden del día** → el punto 3, «Siguientes pasos», «que muerde».
 2. A Gervasio: **«Bueno... ¿y cuáles son los siguientes pasos?»** → «Los becarios no tienen turno. Pregunta la mesa... y los conectados.» (`sala_becario_sin_turno`).
 3. Que pregunte «un conectado»: **Hablar con la tele** (o Usarla) → «Buenas noches, Gertrudis.» → «¿Y cuáles son los siguientes pasos?» (también vale preguntárselo a Gertrudis en el Vending, o insistir tres veces a Gervasio) → **estampida**: los de Mercados se encajan en la puerta.
 4. El atasco de la puerta se resuelve solo (escena automática: el anuncio de cinco segundos de Maripaz) → se levanta la sesión (`reunion_terminada`).
-5. A Maripaz: **«Siestatón no ha confirmado la página 7.»** → *con el CMS caído*, no hay duelo: «Aunque la web no publica desde las cuatro» (vuelve con el CMS vivo) → **duelo D1** → `casilla_hueco` (HUECO hecho) y el **rotulador de objetivos**.
+> NOTA: [S] A1: la reunión ya no es camino principal; se juega igual, antes o después del D1.
 
 ##### Árbol: Gervasio en la reunión
 <!-- sala_amazonas.js · dialogs.gervasio_reunion (GV_REUNION) -->
 
 *La primera vez:*
 **GERVASIO:** Estamos en el punto tres. Desde marzo. Se está... se avanza.
-**MARIPAZ (si está):** Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.
+**MARIPAZ (si está, antes del D1):** Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.
 **MARIPAZ (si está y el CMS sigue caído):** Siestatón se va a la web. Si la web publicara.
 **ROGELIO:** ¿Sigue siendo marzo?
 *Las siguientes:* **GERVASIO:** Seguimos en el punto tres. Se avanza.
@@ -2496,14 +2518,17 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **BRUNO:** ¿Usted no huye?
 **MARIPAZ:** ¿Huir? Esta sala la tengo pagada hasta las nueve, cariño. La amortizo.
 **MARIPAZ:** Y estoy sentada en el planillo. La página 7 no se mueve sin mí.
+*(Si Bruno ya le ha ganado el D1, esta última línea no sale: Maripaz se queda en la Sala hasta que Bruno sale; luego, en Marketing y Comercial.)*
+> NOTA: [S] A1: el atasco funciona igual con el D1 ya ganado; solo se omite la línea del planillo.
 *El jugador vuelve a tener el control.*
 
 ##### Maripaz en la Sala y el duelo D1
 <!-- sala_amazonas.js · actors maripaz_remitido, popupMaripaz, dialogs.maripaz_sala, duelMaripaz, d1Siestaton -->
 
-*Antes de la estampida:* **MARIPAZ:** Ahora no. Le estoy vendiendo el orden del día a Mercados.
+*Murmullo, mientras dura la reunión:* **MARIPAZ:** Ahora no. Le estoy vendiendo el orden del día a Mercados.
+> NOTA: [S] A1: ya no bloquea: Maripaz atiende aunque siga la reunión.
 
-**El pop-up antes del menú** (cada vez que Bruno le habla tras la estampida, hasta el primer duelo; plano detalle «PUBLICIDAD» con una X cada vez más pequeña):
+**El pop-up antes del menú** (cada vez que Bruno le habla, también con la reunión en marcha, hasta el primer duelo; plano detalle «PUBLICIDAD» con una X cada vez más pequeña):
 - *1.ª (X de 3 px):*
   **BRUNO:** ¿Dónde se cierra esto?
   **MARIPAZ:** En la X, cariño.
@@ -2529,7 +2554,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **MARIPAZ:** Por eso. Lo que no está en copia no ha pasado.
   *En las revanchas:* **MARIPAZ:** ¿Llamar yo a Siestatón un viernes? Te lo pongo por escrito.
   *→ **Duelo D1** (ataques y réplicas en* Sistemas transversales · Duelos*).*
-- **▸** ¿Qué hace usted con el planillo? _(una vez)_
+- **▸** ¿Qué hace usted con el planillo? _(una vez; antes del D1)_
   **MARIPAZ:** Mi propuesta para la página 7. Mira.
   *Plano detalle: «PÁGINA 7 · PROPUESTA DE COMERCIAL»: faldón, robapáginas, cuatro módulos y una línea gris.*
   **MARIPAZ:** ¿Ves esa línea gris?
@@ -2543,7 +2568,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **MARIPAZ:** Aquí estaré. Si me cierras, vuelvo a aparecer.
 
 **Remate del D1** (a los tres aciertos):
-**MARIPAZ:** ¿Y quién me firma que esa página es noticia y no un hueco para anuncios?
+**MARIPAZ:** ¿Y si suelto la página y se queda en blanco? Un blanco no lo cobro.
+> NOTA: [S] A1: Maripaz ya no «aprueba» la página; solo no quiere un blanco que no puede cobrar (línea nueva).
 *[Usar objeto] → la ficha de la página 7.*
 **BRUNO:** Ficha de la página 7. Sellada por {Aurora o Teodoro}. Impar.
 *(Otro objeto:* **MARIPAZ:** Eso no lleva sello. Sin sello, para mí es un hueco. Y los huecos los vendo.*)*
@@ -2558,7 +2584,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **MARIPAZ:** Y llévate mi rotulador de objetivos. Lo que pintes, lo cobro como espacio.
 *Lo saca del bolso: es el del termómetro de Marketing, con un trozo de cordel. Bruno recibe el **rotulador de objetivos**.*
 *Si Bruno había perdido antes:* **MARIPAZ:** Y quitad el ronquido de la espera. Me lo ha chivado el becario.
-*Sale hacia los Despachos (vuelve a Marketing y Comercial). HUECO hecho.*
+*Si la reunión ya se ha acabado, sale hacia los Despachos (vuelve a Marketing y Comercial); si no, vuelve a su silla y sigue en la Sala. HUECO hecho.*
 
 **Si Bruno pierde el D1:** *(sello «LLAMA: B. POLLEJO»)*
 **MARIPAZ:** Llamas tú.
@@ -2581,13 +2607,13 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **MARIPAZ:** Por eso. Llamada a tres metros: tarifa de proximidad.
 
 **Otras respuestas de Maripaz en la Sala:**
-- **Mirar:** Maripaz, Comercial. Sentada en el planillo, con una tableta llena de anuncios.
+- **Mirar:** Maripaz, Comercial. Sentada en el planillo, con una tableta llena de anuncios. / *(tras el D1)* Maripaz, Comercial. Con una tableta llena de anuncios.
 - **Usar / Empujar:** **MARIPAZ:** ¡Uy! Si me mueves a mí, se mueve la página 7.
 - **Coger:** **MARIPAZ:** ¿Cogerme? Antes, el formulario de contacto, cariño: catorce campos.
-- **Dar la ficha:** **MARIPAZ:** Una ficha sin hueco. El hueco lo tengo yo, aquí debajo.
+- **Dar la ficha:** **MARIPAZ:** Una ficha sin hueco. El hueco lo tengo yo, aquí debajo. / *(tras el D1)* **MARIPAZ:** Ya te la he soltado. Soltarla dos veces es un contrato de permanencia.
 - **Dar café:** **MARIPAZ:** ¿Café? Ya tengo. Y la taza lleva anuncio. Mira: Cafés Madrugón.
 - **Dar otra cosa:** **MARIPAZ:** Si no lleva logo, no lo cojo. Y si lo lleva, lo cobro.
-- **Murmullos:** **MARIPAZ:** Entre esta silla y aquella cabe un roll-up. Lo he medido. · **MARIPAZ:** Esta reunión, con un pop-up al principio, ya sería rentable.
+- **Murmullos:** **MARIPAZ:** Entre esta silla y aquella cabe un roll-up. Lo he medido. · **MARIPAZ:** Esta reunión, con un pop-up al principio, ya sería rentable. · *(mientras dura la reunión)* **MARIPAZ:** Ahora no. Le estoy vendiendo el orden del día a Mercados.
 
 **El planillo** (bajo Maripaz): **Mirar:** Asoma un borde del planillo. Página 7: «Colchones Siestatón». Encima, Maripaz. · **Coger:** **MARIPAZ:** Ese planillo tiene un hueco. Es mío hasta que alguien llame a Siestatón. · **Tirar:** Tiro un milímetro. Maripaz pesa más que el planillo. · **Usar:** Para usarlo tendría que levantarse Maripaz. Eso se negocia aparte. · **Empujar:** Lo empujo hacia dentro y Maripaz se acomoda encima.
 
@@ -2687,7 +2713,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Empujar (1.ª, con gong):** **MARIPAZ:** Uy. Eso en la web se llama «interacción». Te la facturo. / *(después)* **MARIPAZ:** Segunda interacción: tarifa plana. Ya puedes empujar lo que quieras.
 - **Dar café:** **MARIPAZ:** ¿Café? Te lo patrocino: «Despertar, con Cafés Madrugón». El vaso ya es soporte.
 - **Dar la tarjeta:** **MARIPAZ:** ¿«Pellizco»? Eso no es un nombre, cariño. Es un formato publicitario.
-- **Dar la ficha:** **MARIPAZ:** Una ficha sin hueco. El hueco lo tengo yo. En la Sala Amazonas. / *(tras el D1)* **MARIPAZ:** Ya te he firmado. Firmar dos veces es un contrato de permanencia.
+- **Dar la ficha:** **MARIPAZ:** Una ficha sin hueco. El hueco lo tengo yo. En la Sala Amazonas. / *(tras el D1)* **MARIPAZ:** Ya te la he soltado. Soltarla dos veces es un contrato de permanencia.
+> NOTA: [S] A1: una palabra: Maripaz ya no firma, suelta (el chiste de la permanencia se queda).
 - **Dar la pieza** *(la primera vez la lee entera, con el dedo; tres golpecitos donde iría un módulo):*
   **MARIPAZ:** Línea nueve: «Hidrovoltia, a por el Robledal». Quita el sueño. Siestatón.
   **MARIPAZ:** Y la conclusión vale un faldón entero. Que no te la recorten.
@@ -3326,9 +3353,10 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 ##### Camino principal
 1. **Tirar del papel continuo** → la revelación de Brais (`ruben_encontrado`).
-2. A Brais: **«¿Escribiste tú los discursos de Íñigo?»** → réplica **R13** («salida en valor»: también es la columna que hará falta en el kanban).
+2. A Brais: **«¿Escribiste tú los discursos de Íñigo?»** → réplica **R13** («salida en valor»; del D4, y la columna del kanban opcional).
 3. **Mirar la silla** del armario («EVENTOS · 112») o preguntarle a Brais **«¿De dónde es esa silla?»** → se abre, en Eventos, la opción «Creo que sé dónde está tu 112.».
 4. *(Opcional)* «¿Te llegaban correos de Tadeo?» → réplica R15. Darle el táper del Vending.
+5. Con el álbum de Eventos (III.3): **dar el álbum a Eutimio** → el alta de Brais (abajo) → **ticket nº 1** y Brais libre.
 
 ##### Escena: dos titulares en un armario
 *Bruno tira. La tira se tensa. Tres tirones. Tiembla todo.*
@@ -3351,8 +3379,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **BRAIS:** Nadie baja nunca. Has bajado tú.
 **BRUNO:** ...Eres mi fuente.
 **BRUNO:** Sal de ahí. Vámonos.
-**BRAIS:** Mi baja está en un pósit del tablero de Anselmo, en POR HACER.
-**BRAIS:** Y Anselmo no mueve un pósit sin pruebas de que existo.
+**BRAIS:** Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.
+**BRAIS:** Y Eutimio no da de alta a nadie sin foto.
+> NOTA: [S] B1: dos líneas nuevas: su alta es un ticket de Sistemas, no un pósit del tablero.
 **BRAIS:** Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.
 **BRAIS:** Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».
 > NOTA: [N5] [N17] Solo cambia la hora: la de la Reunión (ver la nota de coherencia en *Eventos*).
@@ -3382,6 +3411,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 > NOTA: [N2] Opción nueva en el hueco de «lo primero»: el máximo (6) no cambia. Las catorce habas, en fila dentro del armario (arte), salen de los roscones de los proveedores de Sistemas (las cajas junto al 27). El atún se queda.
 - **▸** ¿De dónde es esa silla? _(una vez; sale desde el «Me dio una silla y wifi» de la escena)_
   **BRAIS:** Me la trajo Íñigo. Dijo que en la última fila no se sentaba nadie.
+  **BRUNO:** La 112 que le falta a Pilar. Tengo que decírselo. _(si Pilar ya ha dicho que le falta la 112)_
+> NOTA: [S2] Bruno ata la silla a Pilar (también al mirarla, abajo).
 - **▸** ¿Y el táper? _(hasta dárselo)_
   *Sin táper:* **BRAIS (en titular):** ¿TRAES TÁPER? · **BRAIS:** ...Perdona. Hola. ¿Traes táper?
   *Con el táper:* **BRUNO:** Aquí lo tienes. Es huérfano. *(y se lo da)*
@@ -3405,12 +3436,28 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Mirar:** Brais, alias Titulator 3000. Sudadera, ojeras y migas de bocadillo de máquina.
 - **Dar café:** **BRAIS:** ¿Café? Gracias. Pero lo que necesito es un táper. · **Dar el álbum:** **BRAIS:** Ahí salgo. Al fondo. Siempre al fondo. Es mi encuadre.
 - **Dar otra cosa:** **BRAIS (en titular):** ¿ES COMIDA? · **BRAIS:** ...No. Pues gracias igual.
-- **Empujar:** No. Bastante empujado está. Lleva cuatro meses en un armario. · **Tirar:** No puedo sacarlo a tirones. Su baja es un pósit. Y el pósit es de Anselmo.
+- **Empujar:** No. Bastante empujado está. Lleva cuatro meses en un armario. · **Tirar:** No puedo sacarlo a tirones. Su alta es un ticket, y el ticket es de Eutimio.
 - **Murmullos:** **BRAIS:** UN BECARIO ENCUENTRA UN ARMARIO. EL ARMARIO, OCUPADO. · **BRAIS:** ¿Hay alguien? ¿Me traéis algo de comer?
 - **Armario 27 (abierto):** **Mirar:** Brais asoma la cabeza. Tiene más ojeras que el armario. · **Abrir:** Ya está abierto. Por dentro. Brais lo prefiere entornado. · **Cerrar:** ¿Cerrarlo con él dentro? Eso ya lo hizo un consultor. No seré el segundo. · **Tirar del papel:** Ya no hace falta. Ahora Brais me abre él.
 - **Armario 27 (vacío, con Brais libre):** **Mirar:** Armario 27. Vacío. Huele a atún y a becario. · **Abrir:** Vacío. Cables, envoltorios de atún, catorce habas en fila y un «Gracias, Tadeo». · **Hablar:** Le hablo al armario vacío. Contesta el eco. · **Tirar del papel:** Brais ya no está, y la matricial sigue imprimiendo.
 > NOTA: [N2] Entran las habas (de N3, con la cifra de Brais).
-- **Silla del armario 27** (camino principal, o preguntarle a Brais de dónde es: una de las dos abre la opción de Pilar): **Mirar:** Una silla plegable con una cruz de cinta pegada a las patas. // Debajo del asiento: «EVENTOS · 112 · NO SACAR DE SU CRUZ». · **Coger:** **BRAIS:** Es mi silla. Bueno. Es la única cosa que tengo con número.
+- **Silla del armario 27** (camino principal, o preguntarle a Brais de dónde es: una de las dos abre la opción de Pilar): **Mirar:** Una silla plegable con una cruz de cinta pegada a las patas. // Debajo del asiento: «EVENTOS · 112 · NO SACAR DE SU CRUZ». // *(si Pilar ya ha dicho que le falta la 112)* La 112 que le falta a Pilar. Tengo que decírselo. · **Coger:** **BRAIS:** Es mi silla. Bueno. Es la única cosa que tengo con número.
+
+##### Escena: el alta de Brais (Dar el álbum a Eutimio) — camino principal
+<!-- cpd.js · altaBrais -->
+*Con Brais en el armario y el álbum de Eventos. Bruno se lo da. Eutimio se gira (la segunda vez en el juego).*
+**EUTIMIO:** Una foto. Es lo único que le faltaba al nº 1.
+*Teclea. Pita.*
+**EUTIMIO:** Ticket nº 1. Estado: cerrado. No he tenido que subir.
+*Pausa.*
+**EUTIMIO:** ...Ya está. No es para tanto.
+**EUTIMIO:** Es lo mejor que me ha pasado en la vida.
+*Le da el **ticket nº 1**.*
+**BRUNO:** «Ticket nº 1: Alta becario Brais. CERRADO.»
+**BRUNO:** Baja como Titulator. Alta como becario.
+**EUTIMIO:** El álbum, de vuelta. La foto se queda en el ticket.
+*Eutimio vuelve a lo suyo. Brais sale del armario y se va al ascensor: sube a la ventana de la Redacción (`ruben_libre`).*
+> NOTA: [S] B1: la escena nueva, casi toda con líneas que ya existían (las de Eutimio al abrir su árbol con Brais libre; las de Bruno con el ticket, que antes salían en el ascensor de la Redacción). Dos líneas nuevas de Eutimio. Fuera: «No subo. Nunca subo. Eutimio.», «Eutimio ha mandado primero el papeleo. Es el procedimiento.» y «El tablero va conectado al registro de Eutimio.».
 
 #### III.3 · Marketing y Eventos: el rotulador y el álbum (planta 2)
 <!-- content/rooms/ecosistema.js · termometro_ventas; content/rooms/eventos.js · sala eventos (+ eventos.dialogos.js) -->
@@ -3633,8 +3680,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- content/rooms/pecera.dialogos.js · anselmo AN_ALBUM_INTRO, columnas, columnaMal, salida -->
 
 ##### Camino principal
-1. **Dar el álbum a Anselmo** (o «Mira este álbum.») → «Las fotos me valen. Pero yo no escribo columnas nuevas.» (`album_validado`; Anselmo se queda el álbum).
-2. **Usar el rotulador con el kanban** (el de Maripaz, desde el D1) → menú de columnas → **SALIDA EN VALOR** (con R13, que se aprende en el camino principal con Brais) → el pósit de Brais cambia de columna, el ascensor deja el **ticket nº 1** y Brais sale a la ventana (`ruben_libre`).
+1. *(Opcional)* **Dar el álbum a Anselmo** (o «Mira este álbum.») → «Las fotos me valen. Pero yo no escribo columnas nuevas.» (`album_validado`; el álbum vuelve a Bruno).
+2. *(Opcional, con Brais ya libre)* **Usar el rotulador con el kanban** (el de Maripaz, desde el D1) → menú de columnas → **SALIDA EN VALOR** (con R13) → el pósit de Brais cambia de columna y la pantalla de Anselmo: «ACCESO REVOCADO: TITULATOR 3000».
+> NOTA: [S] D1: el kanban es escena opcional, sin poder sobre nadie: ni ticket ni ascensor. Solo se escribe con Brais ya fuera (no hace falta haberle enseñado el álbum a Anselmo).
 
 ##### Escena: el álbum
 **ANSELMO:** ¿De dónde vienen estas fotos? De Eventos. De fuera.
@@ -3642,7 +3690,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **ANSELMO:** Barbacoa de julio. Al fondo, un chico pálido con un táper.
 **ANSELMO:** Photocall. Al fondo, el mismo. Yendo al baño. Es de la casa: sale en todas.
 **ANSELMO:** Pero darle de baja es despedir. Y despedir no es una columna de mi tablero.
-*Se queda el álbum. Grapa una foto al pósit de Brais.*
+*Grapa una foto al pósit de Brais y le devuelve el álbum.*
 **ANSELMO:** Las fotos me valen. Pero yo no escribo columnas nuevas.
 *Tapa su rotulador y se lo guarda en el cinto: el suyo no sale de Desarrollo.*
 
@@ -3661,14 +3709,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 **ANSELMO:** Salida en valor. Ni hecho ni muerto, pero sale.
 **ANSELMO:** La frase la escribió Brais. Brais tenía alta. ...Entonces es de la casa.
 **ANSELMO:** Columna nueva. La primera que no dice que no.
-**ANSELMO:** El tablero va conectado al registro de Eutimio.
-*Tin. El ascensor se abre. Vacío. En el suelo, un papel: el **ticket nº 1**.*
-**BRUNO:** «Ticket nº 1: Alta becario Brais. CERRADO.»
-**BRUNO:** «No subo. Nunca subo. Eutimio.»
-**BRUNO:** Baja como Titulator. Alta como becario.
-*Tin. Sale Brais del ascensor y va derecho a la ventana (con el táper en la mano, si se lo dieron).*
-**BRAIS:** Eutimio ha mandado primero el papeleo. Es el procedimiento.
-**BRAIS:** Estoy esperando a que salga el sol. Me han dicho que existe.
+*Brais ya está en la ventana (salió con el alta de Eutimio).*
 *La pantalla de Anselmo cambia sola: «ACCESO REVOCADO: TITULATOR 3000».*
 **ANSELMO:** Revocado. Fecha: hoy. Efectos: julio.
 *Anselmo mira el portátil envuelto. Da un paso hacia Infografía.*
@@ -3682,6 +3723,12 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- pecera.js · actors ruben -->
 - **Mirar:** Brais mira por la ventana. Espera al sol como quien espera una nómina.
 - **Hablar:** *si Bruno dio de alta a Herminia y Brais no lo oyó, una vez:* **BRAIS:** ¿A ella le dieron el alta en cuarenta segundos? · **BRUNO:** Es una herramienta. · **BRAIS:** Yo también. Pero sin pegatina. *(y siempre:)* **BRAIS:** Estoy esperando a que salga el sol. Me han dicho que existe.
+  *Si a Bruno aún le falta R13 o R15, en vez de la línea de siempre, un árbol con las opciones del armario:*
+  - **▸** ¿Escribiste tú los discursos de Íñigo? _(sin R13; una vez)_ → *como en el armario (R13).*
+  - **▸** ¿Te llegaban correos de Tadeo? _(sin R15; una vez)_ → *como en el armario (R15).*
+  - **▸** Ahora vuelvo. _(salida)_
+    **BRAIS:** Estoy esperando a que salga el sol. Me han dicho que existe.
+> NOTA: [S2] Con Brais libre se pueden aprender aún R13 y R15 (el kanban opcional pide R13). Sin líneas nuevas: las opciones son las del armario.
 - **Dar café:** **BRAIS:** Gracias. Lo primero caliente que no es un servidor. · **Dar el ticket nº 1:** **BRAIS:** Guárdalo tú. Si lo toco, me vuelvo a dar de alta. · **Dar el táper**: como en Sistemas.
 - **Murmullos:** **BRAIS:** AMANECER DETECTADO. LO QUE PASÓ DESPUÉS... Perdón. Aún no ha salido. · **BRAIS:** ¿El sol también va con ticket?
 
@@ -3692,7 +3739,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 ##### Camino principal
 1. A Gervasio: **«Necesito el acta de la última reunión.»** → **duelo D3** (no hay que pisarle la frase: escribe a trozos); remate con la **fotocopia de su nota de gasto** (la comida con Hidrovoltia) → el **acta de la reunión** (`sala_abierta`).
-2. **Usar la puerta de la Sala** con el acta, Brais libre y el ticket nº 1 → el clímax.
+2. **Usar la puerta de la Sala** con el acta, Brais libre y el ticket nº 1 → el clímax. *Si con lo que sabe Bruno el D4 no se gana seguro, antes de entrar lo dice (ver* Los duelos*): «Contestar igual.» entra; «Luego vuelvo.», no.*
 
 ##### Árbol: Gervasio (Despachos)
 *Al abrirlo:* **GERVASIO:** Vacante. Se te iba a llamar. Por alguien. Ya se verá por quién.
@@ -3755,7 +3802,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *La Reunión de Dirección, a las 20:59. Íñigo presenta bajo la pantalla, con el proyector colgado en la diapositiva 247 de 400; Gervasio, de vuelta del Vending, de pie junto a su sillón vacío; a la izquierda de la pantalla, el Lector Medio (con la chaqueta de Ramírez), asintiendo. En el Acto III no se sale de la Sala hasta ganar (salvo que falten réplicas).*
 
 ##### Camino principal
-1. Entrar → la escena de entrada → **duelo D4** con Íñigo: cinco aciertos y tres remates (**ticket nº 1**, **acta de la reunión**, **correo de Evaristo**).
+1. Entrar → la escena de entrada → **duelo D4** con Íñigo: cinco aciertos y tres remates (**ticket nº 1**, **acta de la reunión**, **correo de Evaristo**); aguanta cuatro fallos.
 2. **Empujar al Lector Medio** → el ¡PLOF! → el final.
 
 ##### Escena de entrada (la primera vez)
@@ -3801,7 +3848,9 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 *Clic.*
 **LECTOR MEDIO:** ...Y ahorrar.
 
-**Objetos equivocados en los remates:** **ÍÑIGO:** Un acta. Muy analógico. Luego la leemos. *(el acta en el A)* · **ÍÑIGO:** Eso ya me lo has enseñado. No escala dos veces. *(el ticket después)* · **ÍÑIGO:** Un acta de café. Ya la he leído. *(el acta en el C)*
+**Objetos equivocados en los remates:** **ÍÑIGO:** Un acta. Muy analógico. Luego la leemos. *(el acta en el A)* · **ÍÑIGO:** Controlling, en azul. Cuando haya algo firmado, lo leo. *(el correo de Evaristo en el A)* · **ÍÑIGO:** Eso ya me lo has enseñado. No escala dos veces. *(el ticket después)* · **ÍÑIGO:** Un acta de café. Ya la he leído. *(el acta en el C)*
+
+> NOTA: [S2] El correo de Evaristo en el primer remate ya no da el genérico «Ese input no escala».
 
 **Al ganar el D4:**
 **ÍÑIGO:** Ni un gesto en contra. Ni una pregunta. El mejor lector que he tenido.
@@ -3876,7 +3925,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 ### Los duelos «Responder a todos»
 <!-- content/duelo.js (parejas, flojas, comodín, objetos equivocados, hurtByPair, masUno, cameos, texts) · engine/duel.js (reglas) · rivales: sala_amazonas.js duelMaripaz, catacumba.js dueloTeodoro, pajarera.js dueloGervasio, escenas/climax.js duelInigo -->
 
-**Cómo funcionan** (en llano): el rival ataca con frases hechas de correo corporativo, en un orden fijo (su «mazo»). Bruno contesta eligiendo de un menú de hasta cinco líneas: la réplica buena (si la ha aprendido por la casa), otras réplicas aprendidas como señuelo y una «floja» que siempre falla. Acertar suma un punto; fallar mete a más gente «en copia». Con tres fallos, Bruno pierde (sin consecuencias graves: escena cómica y revancha, que empieza por el ataque que le ganó). A ciertas puntuaciones llega un **remate**: el rival suelta una frase y solo vale **[Usar objeto]** con el objeto adecuado (un objeto equivocado da una línea, no un fallo). En los remates se puede **[Retirarse del hilo]**. En un duelo no se aprende nada. La ventana es el móvil de Bruno con la app de correo (en D2, el fax), con marcador de puntos, la pregunta de lo que está en juego y, al final, un **sello** con la respuesta.
+**Cómo funcionan** (en llano): el rival ataca con frases hechas de correo corporativo, en un orden fijo (su «mazo»). Bruno contesta eligiendo de un menú de hasta cinco líneas: la réplica buena (si la ha aprendido por la casa), otras réplicas aprendidas como señuelo y una «floja» que siempre falla. Acertar suma un punto; fallar mete a más gente «en copia». Con tres fallos, Bruno pierde (en el D4, con cuatro); sin consecuencias graves: escena cómica y revancha, que empieza por el ataque que le ganó. A ciertas puntuaciones llega un **remate**: el rival suelta una frase y solo vale **[Usar objeto]** con el objeto adecuado (un objeto equivocado da una línea, no un fallo). En los remates se puede **[Retirarse del hilo]**. En un duelo no se aprende nada. La ventana es el móvil de Bruno con la app de correo (en D2, el fax), con marcador de puntos, la pregunta de lo que está en juego y, al final, un **sello** con la respuesta.
 
 > NOTA: **Aprender perdiendo.** Dos reglas:
 > 1. **Se puede entrar a cualquier duelo aunque falten réplicas.**
@@ -3886,6 +3935,13 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 > - Al perder, tras la escena de derrota, Bruno repasa: **BRUNO:** Me faltan réplicas. Están apuntadas en la libreta.
 > - Las pistas se borran de la libreta al aprender la réplica.
 > - «En un duelo no se aprende nada» tiene esta única excepción: no se aprende la réplica, se aprende dónde está.
+
+**El aviso antes del duelo** (en los cuatro; el del D4, en la puerta de la Sala). Si con lo que sabe Bruno el duelo no se gana seguro (le faltan réplicas para llegar a los aciertos, o le faltan tantas que los fallos no le llegan), antes del primer ataque lo dice: cuántas le faltan y dónde están (como mucho tres sitios, con las notas de «Dónde está cada réplica»; solo las que aún se pueden aprender). Desde ese momento quedan apuntadas en la libreta.
+*Bruno, por ejemplo: «Para este hilo me falta una réplica. La tengo apuntada.» · «Para Íñigo me faltan dos réplicas. Las tengo apuntadas.» · si le valen varias: «Para este hilo me falta una réplica. Me vale una de estas.» («Me valen dos de estas.», etc.).*
+*Y los sitios, uno por globo. Luego elige:*
+- **▸** Contestar igual. → *el duelo, como siempre (se puede perder y aprender).*
+- **▸** Luego vuelvo. → *no hay duelo, ni derrota, ni nada que perder.*
+> NOTA: [S] Avisos nuevos (cuenta «seguro»: faltan = el mayor de aciertos que pide − réplicas sabidas del mazo y réplicas sin saber − fallos permitidos + 1). La abuela usa la misma cuenta.
 
 - **`cabe`** (solo D2, R09): el fax de Teodoro solo admite 38 caracteres por línea; la réplica larga no cabe (nunca cuenta como fallo: Teodoro la devuelve) y gana la versión corta.
 - **`aTiempo`** (solo D3): Gervasio escribe a trozos; si Bruno contesta antes de que acabe la frase, le corta (no es fallo, pero el ataque vuelve a empezar). Hay que esperar a que se le acaben las palabras.
@@ -3988,7 +4044,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 
 #### D1 · Maripaz
 <!-- duelo «maripaz» -->
-- **Dónde**: Sala Amazonas, Acto II (tras la estampida y con el CMS vivo). Se abre con «Siestatón no ha confirmado la página 7.» Con el CMS caído, Maripaz no lo juega («Aunque la web no publica desde las cuatro»).
+- **Dónde**: Sala Amazonas, Acto II (con el CMS vivo; con la reunión en marcha o ya acabada). Se abre con «Siestatón no ha confirmado la página 7.» Con el CMS caído, Maripaz no lo juega («Aunque la web no publica desde las cuatro»).
 - **Mazo**: R08, R04, R11, R14; **fallos para perder**: 3; **remates**: a los 3 aciertos, con «ficha de la página 7»
 - **Asunto del hilo**: «Llamar a Siestatón para pasarlos a la web (contiene publicidad)»; **en juego**: «¿Quién llama a Siestatón?»; **sello**: «LLAMA: MARIPAZ» si gana Bruno, «LLAMA: B. POLLEJO» si pierde.
 - **+1 al acertar** (notificaciones en el móvil, en orden): Celestino, Yoli, Gertrudis
@@ -4013,7 +4069,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 <!-- duelo «teodoro» -->
 - **Dónde**: Redacción de papel, Acto II (con papel en el fax). «Quiero firmar en tu página 7.» Por fax: sus líneas salen en mayúsculas, en hojas.
 > NOTA: [N-FAX] La ventana del D2 es el fax: los ataques de Teodoro salen como hojas (la entrada y el remate, en inserto; el resto, deprisa). El marcador, el menú de Bruno y el «en copia», como en los demás duelos.
-- **Mazo**: R06, R02, R09; **fallos para perder**: 3; **remates**: a los 3 aciertos, con «manual del fax»
+- **Mazo**: R06, R02, R09, R03; **fallos para perder**: 3; **remates**: a los 3 aciertos, con «manual del fax» (gana con 3 de 4)
 - **Asunto del hilo**: «Firma de la web en papel. Asignado a: quien se atreva»; **en juego**: «¿Quién firma la página 7?»; **sello**: «FIRMA: TEODORO» si gana Bruno, «FIRMA: EL DE LA WEB» si pierde.
 - **+1 al acertar** (notificaciones en el móvil, en orden): Begoña, Celestino, Yoli
 - **Entrada:** **HOJA (Teodoro):** ¿Tú? ¿El de la web? ¿En mi página? Contesta.
@@ -4021,6 +4077,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   - R06 · **HOJA (Teodoro):** ¿CONTRASTADO? FUENTES. NÚMERO.
   - R02 · **HOJA (Teodoro):** CORRÍGEME SI ME EQUIVOCO: LA WEB NO ES UN PERIÓDICO.
   - R09 · **HOJA (Teodoro):** DATO SACADO DE CONTEXTO. CONTESTA EN UNA LÍNEA: TREINTA Y OCHO CARACTERES.
+  - R03 · **HOJA (Teodoro):** ESTO LO NECESITABA PARA AYER. *(al final del mazo: con las tres de siempre, el remate llega antes)*
+  > NOTA: [S] C (margen del D2): un cuarto ataque, la R03 («Ayer fue cuando empezaste la frase.», 35 caracteres: cabe en el fax).
 - **`cabe` R09**: en el menú salen la réplica larga y la corta; gana la corta y la larga no cabe en 38 caracteres.
   **BRUNO (la larga):** Claro que lo saqué. El contexto no cabía en la pieza.
   **BRUNO (la corta):** Lo saqué yo. No cabía.
@@ -4077,7 +4135,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 #### D4 · Íñigo
 <!-- duelo «inigo» -->
 - **Dónde**: Sala Amazonas, clímax del Acto III (empieza solo al entrar).
-- **Mazo**: R10, R12, R13, R05, R16, R01, R07, R15; **fallos para perder**: 3; **remates**: a los 2 aciertos, con «ticket nº 1»; a los 4 aciertos, con «acta de la reunión»; a los 5 aciertos, con «correo de Evaristo»
+- **Mazo**: R10, R12, R13, R05, R16, R01, R07, R15; **fallos para perder**: 4; **remates**: a los 2 aciertos, con «ticket nº 1»; a los 4 aciertos, con «acta de la reunión»; a los 5 aciertos, con «correo de Evaristo»
+> NOTA: [S] C1: aguanta cuatro fallos. Con cinco réplicas de ocho se gana siempre (con tres fallos, cinco justas podían perder siempre).
 - **Asunto del hilo**: «Plan Cero Papel – Llamar a la rotativa para apagarla»; **en juego**: «¿Quién apaga la rotativa?»; **sello**: «APAGA: NADIE» si gana Bruno, «APAGA: VACANTE» si pierde.
 - **+1 al acertar** (notificaciones en el móvil, en orden): Yoli, Eutimio, Aurora, Begoña, Celestino
 - **Cameo** (tras el primer acierto, una vez por partida): notificación de Tadeo: «RV: Resumen IA: todos de acuerdo»!!
@@ -4101,7 +4160,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   - con R05 *(opcional)*: **ÍÑIGO:** Eso es una filtración. Lo pongo en rojo.
   - con R07 *(opcional)*: **ÍÑIGO:** El acta es un formato legacy.
 - **Fallo** (rota): **ÍÑIGO:** Ese input no escala. · **ÍÑIGO:** Rosa. Emociones. Siguiente. *(o la respuesta del rival a la floja)*
-- **En copia**: 1.er fallo, Optimal Brains & Partners (en pantalla: Optimal → la planta → toda la empresa); luego Toda la planta, Toda la empresa.
+- **En copia**: 1.er fallo, Optimal Brains & Partners (en pantalla: Optimal → Mercados → la planta → toda la empresa); luego Toda la planta, Toda la empresa.
 - **Objeto equivocado en un remate**:
   - móvil: **ÍÑIGO:** Grábame. Lo subimos como caso de éxito. Tú sales en «aprendizajes».
   - tarjeta de becario: **ÍÑIGO:** Sin foto no estás en mi matriz. Ah, sí: en «Prescindible».
@@ -4191,7 +4250,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Una vez, tras la cafetera viral:** **ABUELA:** Hijo, en el grupo del pueblo ha salido una cafetera. Muy educada. · **ABUELA:** Y un chico dándole las buenas noches. Se te parecía. Más flaco. · **BRUNO:** Era yo, abuela. Once mil personas. Es mi récord de audiencia. · **ABUELA:** Pues come algo. Que en el vídeo se te ve el codo.
 - **Si repite el nivel 3:** **ABUELA:** Te lo digo otra vez, hijo, que no comes.
 - **Despedida:** **ABUELA:** Abrígate.
-- **Si el objetivo es un duelo y faltan réplicas**: en el nivel 2-3 la abuela dice dónde está la primera que falta; en el nivel 3 Bruno, al colgar, dice «Me faltan réplicas.» y los sitios (abajo, «Dónde está cada réplica»).
+- **Si el objetivo es un duelo y faltan réplicas** (la misma cuenta que el aviso de antes del duelo: si no se gana seguro): en el nivel 2-3 la abuela dice dónde está la primera que falta; en el nivel 3 Bruno, al colgar, dice «Me faltan réplicas.» y los sitios (abajo, «Dónde está cada réplica»).
 
 #### Los objetivos, en orden, con sus tres niveles
 ##### Entrar (el torno)
@@ -4229,20 +4288,24 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **ABUELA (3):** Dale el café a la que corrige. La del boli rojo. · **BRUNO, al colgar:** Redacción de papel: Dar el café a Aurora.
 ##### El CMS
 <!-- pistas.js · OBJETIVOS cms -->
+*Desde que Maripaz pide la web (antes manda el hueco, cuya N3 lleva a Maripaz).*
+> NOTA: [S2] «Mirar a Bruno» ya no habla de Maripaz y Siestatón antes de conocerla.
 - **Meta (Mirar a Bruno):** Sin web, Maripaz no pasa a Siestatón. Y la web no publica desde las cuatro.
 - **ABUELA (1):** La tele de tu abuelo no iba si él la miraba. Apágale algo a alguien.
 - **ABUELA (2):** Si te la vuelven a enchufar, apágala donde no lleguen. Sigue el cable.
 - **ABUELA (3):** El cable baja a los ordenadores. Apaga la regleta que no dice lo que es. · **BRUNO, al colgar:** Sistemas: Tirar de la R-3 del regletero. La del pósit de Eutimio.
-##### La reunión (los siguientes pasos)
+##### La reunión (los siguientes pasos) — opcional
 <!-- pistas.js · OBJETIVOS reunion -->
+*Opcional: solo si el jugador la intenta (Mirar el orden del día). La abuela ya no la pide sola.*
 - **Meta (Mirar a Bruno):** La página 7 se decide en esa reunión. Y esa reunión no se acaba nunca.
 - **ABUELA (1):** Las reuniones se acaban cuando alguien pregunta lo que nadie quiere tocar.
 - **ABUELA (2):** En esa reunión tienen los puntos en una pantalla. Mira cuál no tocan.
 - **ABUELA (3):** Pregúntale al que preside por los pasos que vienen, hijo. · **BRUNO, al colgar:** Sala Amazonas: a Gervasio, «¿y cuáles son los siguientes pasos?».
 - *Variante tras mirar el orden del día:*
   **ABUELA (1):** Las reuniones se acaban cuando alguien pregunta lo que nadie quiere tocar. · **ABUELA (2):** Ese punto que nadie toca, pregúntaselo al que preside. En alto. · **ABUELA (3):** Pregúntale al que preside por los pasos que vienen, hijo. · **BRUNO, al colgar:** Sala Amazonas: a Gervasio, «¿y cuáles son los siguientes pasos?».
-##### Que pregunte un conectado
+##### Que pregunte un conectado — opcional
 <!-- pistas.js · OBJETIVOS turno -->
+*Opcional: solo tras «sin turno».*
 - **Meta (Mirar a Bruno):** En esa reunión solo pregunta quien sale en la tele. Yo no salgo en nada.
 - **ABUELA (1):** Si a ti no te dejan preguntar, que pregunte alguien que salga en la tele.
 - **ABUELA (2):** Esa cafetera tan educada sale en todas las pantallas, hijo. Hasta en la mía.
@@ -4251,6 +4314,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
   **ABUELA (1):** La cafetera ya lo ha mandado. Ahora alguien tiene que sintonizarla. · **ABUELA (2):** La cafetera sale en la primera tele que se encienda. Prueba la de la reunión. · **ABUELA (3):** Enciende la tele de la reunión, hijo, que la cafetera ya ha hablado. · **BRUNO, al colgar:** Sala Amazonas: Usar la tele, o hablarle.
 ##### HUECO (Maripaz, D1)
 <!-- pistas.js · OBJETIVOS hueco -->
+*Desde el Acto II (antes, desde que acababa la reunión).*
 - **Meta (Mirar a Bruno):** Maripaz se ha quedado sentada en el planillo. La página 7 está debajo.
 - **ABUELA (1):** La que se queda sentada es que quiere que le hables.
 - **ABUELA (2):** Si alguien tiene algo apartado y no lo usa, ya no es suyo.
@@ -4260,7 +4324,8 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **Meta (Mirar a Bruno):** Teodoro no habla sin papel. Y en esta casa no queda un folio sin sellar.
 - **ABUELA (1):** En las oficinas sin papel siempre hay una que lo gasta en decir que no.
 - **ABUELA (2):** ¿Has hecho la cuenta de gastos? Hazla mal, que las malas vuelven con copia.
-- **ABUELA (3):** Lo que lleves en el bolsillo vale de justificante. Y pídele una bien hecha. · **BRUNO, al colgar:** Administración: nota de gasto a Begoña, con el azúcar. Y una bien hecha.
+- **ABUELA (3):** Lo del bolsillo vale de justificante. Y que te enseñe una bien hecha. · **BRUNO, al colgar:** Administración: la cena, con el azúcar. Y «enséñeme una nota bien hecha».
+> NOTA: [S2] La N3 ya no se lee como «hazla bien» (la N2 dice «hazla mal»).
 ##### Escuchar a Evaristo
 <!-- pistas.js · OBJETIVOS coma -->
 - **Meta (Mirar a Bruno):** Evaristo me llama y Begoña me manda a verle. Algo le quita el sueño.
@@ -4328,20 +4393,21 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - **ABUELA (3):** Mira bien en qué se sienta el chico del armario, hijo. · **BRUNO, al colgar:** Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.
 - *Variante tras mirar la silla del armario o preguntarle a Brais de dónde es (la opción de Pilar ya está abierta):*
   **ABUELA (1):** La que cuenta las sillas sabe siempre quién falta, hijo. · **ABUELA (2):** Esa silla que le falta la has visto tú, hijo. Con alguien encima. · **ABUELA (3):** Dile a la de las fiestas dónde está su silla. Y quién se sienta. · **BRUNO, al colgar:** Eventos: a Pilar, «Creo que sé dónde está tu 112». En el armario 27.
-##### Enseñar el álbum
-<!-- pistas.js · OBJETIVOS baja -->
-- **Meta (Mirar a Bruno):** A las nueve apagan la rotativa. Y Brais sigue de alta en un armario.
-- **ABUELA (1):** Las fotos, enséñaselas al que lleva la lista. Que vea que el chico existe.
-- **ABUELA (2):** El del tablero no se cree nada sin pruebas. Ya tienes pruebas.
-- **ABUELA (3):** Enséñale las fotos al del tablero. · **BRUNO, al colgar:** Redacción: Dar el álbum a Anselmo.
-##### La columna del kanban
+##### El alta (el álbum a Eutimio)
+<!-- pistas.js · OBJETIVOS alta -->
+- **Meta (Mirar a Bruno):** Brais tiene un ticket de alta desde julio. Le falta una foto.
+- **ABUELA (1):** Para darte de alta en algo, hijo, siempre piden una foto.
+- **ABUELA (2):** El de los cables tiene los papeles del chico. Llévale una foto.
+- **ABUELA (3):** Llévale el libro de fotos al de los cables. · **BRUNO, al colgar:** Sistemas: Dar el álbum a Eutimio.
+> NOTA: [S] B1: pistas nuevas (las de la propuesta). Sustituyen a «Enseñar el álbum».
+##### La columna del kanban — opcional
 <!-- pistas.js · OBJETIVOS columna -->
+*Opcional: con Brais ya libre, el rotulador y la R13. La abuela no la pide sola.*
 - **Meta (Mirar a Bruno):** Anselmo ya cree que Brais existe. Lo que no hay es columna para que se vaya.
 - **ABUELA (1):** Ya tienes con qué y qué escribir. Al tablero, hijo.
 - **ABUELA (2):** Escribe en el tablero la frase fina del chico, y mueve tú el papelito.
 - **ABUELA (3):** El rotulador, al tablero del que no se cree nada. · **BRUNO, al colgar:** Redacción: Usar el rotulador con el kanban. «SALIDA EN VALOR».
-- *Variante sin «salida en valor»:* **Meta:** Para sacar a Brais del tablero hace falta una columna que no diga «despedido».
-  **ABUELA (1):** Para que alguien se vaya sin que parezca que lo echan, hay palabras finas. · **ABUELA (2):** El chico del armario escribía discursos finos. Pregúntale por ellos. · **ABUELA (3):** Pregúntale al chico por los discursos de ese señor del traje. · **BRUNO, al colgar:** Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».
+> NOTA: [S] Fuera la variante sin la R13: con Brais ya fuera del armario no se puede aprender (la pista ya no sería verdad).
 ##### El acta (Gervasio, D3)
 <!-- pistas.js · OBJETIVOS acta -->
 - **Meta (Mirar a Bruno):** Para entrar en la Sala hace falta un acta. Gervasio no ha escrito una nunca.
@@ -4389,6 +4455,7 @@ Cada vez que Bruno entra, Celestino dice una línea: si hay una **hazaña de Bru
 - R13 · **ABUELA:** El chico del armario escribía los discursos. Pregúntale. · **BRUNO:** Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».
 - R14 · **ABUELA:** A esa cafetera salúdala otra vez, hijo, que le quedan chismes. · **BRUNO:** Vending: saludar otra vez a Gertrudis. Suelta todos los chismes.
 - R15 · **ABUELA:** Pregúntale al chico del armario por los correos de ese Tadeo. · **BRUNO:** Sistemas: a Brais, «¿Te llegaban correos de Tadeo?».
+  > NOTA: [S] R13 y R15 solo se aprenden con Brais en el armario: con Brais ya libre, el aviso y la abuela no las mandan buscar (cuentan como que faltan).
 - R16 · **ABUELA:** Al señor de las comas, escúchale hasta el final. · **BRUNO:** Administración: escuchar entero a Evaristo. «¿De qué trata?» y «Siga».
 
 ### El titulador de Yoli (minijuego)

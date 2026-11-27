@@ -27,7 +27,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS, ALT, ALT2 } from './walk-data.mjs';
+import { STEPS, ALT, ALT2, TODOS, CON_OPCIONALES } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -143,7 +143,7 @@ async function charla(quien, ops, { cerrar = true } = {}) {
 const terminarTodo = async () => { await rapido(true); await idle(); };
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista, orden = STEPS) {
   await rapido(true);
   for (const n of lista) {
@@ -153,7 +153,7 @@ async function jugar(lista, orden = STEPS) {
     await R.check(s.esp);
   }
 }
-const CANON = STEPS.map(s => s.n);
+const CANON = CON_OPCIONALES.map(s => s.n);          // [simplificación] el recorrido de antes, con los opcionales en su sitio (26-28, 45)
 const hasta = (n, orden = CANON) => orden.slice(0, orden.indexOf(n));
 const desde = (a, b, orden = CANON) => orden.slice(orden.indexOf(a), orden.indexOf(b));
 async function nueva() { await rapido(true); await G(() => __game.newGame()); await idle(); }

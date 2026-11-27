@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, TODOS } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -110,7 +110,7 @@ async function salir() {
 }
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (45: el kanban)
 async function jugar(lista) {
   await rapido(true);
   for (const n of lista) {
@@ -178,7 +178,7 @@ try {
     const sp = o('silla_pilar');
     ok(!!sp && sp.niveles[2][1] === 'Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.'
       && sp.sub[1].niveles[2][1] === 'Eventos: a Pilar, «Creo que sé dónde está tu 112». En el armario 27.', 'objetivo «La silla de Pilar»: a la silla y, con la silla vista, a Pilar');
-    ok(o('columna').sub.length === 1 && o('columna').sub[0].si === '!rep_13', 'columna del kanban: una sola variante (sin la otra palabra)');
+    ok(!(o('columna').sub || []).length && o('columna').opcional, 'columna del kanban: opcional y sin variantes ([simplificación]: sin la otra palabra ni la de sin R13)');
     ok(mov.RV_TADEO[1][1] === 'RV: RV: Rider del ponente: agua con gas, cero papel, sin preguntas!!' && mov.RV_TADEO[1][2] === 'Lo ha reenviado a toda la empresa. Nadie ha preguntado.', 'el «RV:» del Acto II es el rider del ponente');
     const b0 = mov.bandeja({ flag: () => 0 }), b1 = mov.bandeja({ flag: (k) => (k === 'inigo_presentado' ? true : 0) });
     ok(!b0.some(c => c.asunto === 'CONFIRMADO') && b1.findIndex(c => c.asunto === 'CONFIRMADO') === b1.findIndex(c => c.asunto === '¡Empezamos en 5 minutos!') - 1,
@@ -407,7 +407,8 @@ try {
   ok(await logHas('Un folio nuevo, a boli: «Brais. Silla 112».'), 'la mesa: «Un folio nuevo, a boli: «Brais. Silla 112».»');
   await verA('trituradora'); await sleep(250); await shot('eventos-salvado'); await seguir();
   // el kanban con una sola columna buena; y el clímax con el walkie
-  await jugar([44]);
+  await jugar([44]);                                   // [simplificación] el álbum a Eutimio: Brais libre; el kanban, opcional
+  await R.run(['ir', 'pecera']); await idle();
   await clearLog();
   await G(() => { __game.doVerb('usar', 'kanban', 'rotulador_rojo'); });
   await until(() => !!__game.currentDialogOptions(), null, 20000);
@@ -476,7 +477,7 @@ try {
         await R.run(['ir', 'pecera']); await idle(); await clearLog(); await raton('mirar', 'kanban');
         ok(await logHas('Y una nueva, a rotulador: SALIDA EN VALOR. Dentro, el pósit de Brais.') && !(await logHas('DESCOPE')), '  Mirar el kanban: SALIDA EN VALOR');
       }],
-    ['Acto III, álbum validado con la otra palabra y sin «salida en valor»', 't3_validado', 45,
+    ['Acto III, Brais ya libre, con la otra palabra y sin «salida en valor»', 't3_validado', 50,
       NUEVAS + " st.flags.oyo_descopear = true; st.flags.rep_13 = false; delete st.dialogs['ruben.R0.discursos'];",
       async () => {
         await R.run(['ir', 'pecera']); await idle();
@@ -485,11 +486,23 @@ try {
         const o = fuera(await opciones());
         ok(!o.includes('SALIDA EN VALOR') && !o.some(x => /DESCOPE/.test(x)), '  el menú, sin la palabra buena (ni la otra)');
         await G(() => __game.chooseText('Mejor no.')); await idle();
-        const ab = await abuela('pecera'); const ab2 = await abuela('pecera'); const ab3 = await abuela('pecera');
-        ok(ab.obj === 'columna' && ab3.bruno.includes('Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».'), '  la abuela manda a Brais por la frase');
-        await R.run(['ir', 'cpd']); await idle();
-        await R.run(['verbo', 'hablar', 'ruben']); await R.run(['opcion', '¿Escribiste tú los discursos de Íñigo?']); await R.run(['cerrar']); await idle();
-        ok(await flag('rep_13') === true, '  R13, con Brais');
+        // [simplificación] el kanban es opcional y Brais ya salió (alta de Eutimio): la abuela no manda a la columna ni a
+        // Brais (la R13 ya no se puede aprender); el D4 se gana igual sin ella (seis de ocho)
+        const ab = await abuela('pecera'); await abuela('pecera'); const ab3 = await abuela('pecera');
+        ok(ab.obj !== 'columna' && !ab3.bruno.includes('Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».'), `  la abuela no manda a la columna ni a Brais (${ab.obj})`);
+        await jugar([46, 47]);
+        const objs = ['ticket_n1', 'acta_reunion', 'correo_evaristo'];
+        for (let k = 0, f = 0; k < 160; k++) {
+          await idle();
+          const st = await G(() => __game.state());
+          if (!st.duel) break;
+          if (!st.dialog) { await sleep(30); continue; }
+          if (st.duel.phase === 'aviso') await G(() => __game.chooseDialog(0));
+          else if (st.duel.phase === 'reply') await G(i => __game.chooseDialog(i), st.duel.correctIndex >= 0 ? st.duel.correctIndex : st.duel.weakIndex);
+          else if (st.duel.phase === 'finisher') { await R.chooseByText('[Usar objeto]'); await G(id => __game.chooseItem(id), objs[f++]); }
+        }
+        ok(await flag('duelo_inigo_ganado') === true, '  el D4, sin la R13: ganado');
+        await jugar([49]);
       }],
     ['Acto II, con la silla 113 devuelta y la croqueta dada (y opciones de Pilar ya gastadas)', 't3_a2', 39,
       NUEVAS + " st.flags.eventos_silla_devuelta = true; st.flags.eventos_croqueta = true; st.flags.ecosistema_sillas_n = 2; st.dialogs = st.dialogs || {}; st.dialogs['pilar.PE0.0'] = true; st.dialogs['pilar.PE0.4'] = true;",

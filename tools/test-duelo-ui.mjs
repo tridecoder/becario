@@ -255,7 +255,7 @@ try {
     await G(() => __game.skipText(false));
     await sleep(400);
     let v = await V();
-    ok(v.rival.total === 5 && v.bruno.total === 3 && v.pregunta === '¿Quién apaga la rotativa?', `5 puntos del rival y 3 de Bruno; «${v.pregunta}»`);
+    ok(v.rival.total === 5 && v.bruno.total === 4 && v.pregunta === '¿Quién apaga la rotativa?', `5 puntos del rival y 4 de Bruno ([simplificación]: aguanta cuatro fallos); «${v.pregunta}»`);
     for (const id of ['inigo_sinergia', 'bruno']) { const t = await tapado(id); ok(!t.tapa, `${id} a la vista`); }
     ok(await G(() => !!__game.game.actors.inigo_sinergia.hold), 'Íñigo con el móvil en la mano');
     await shot('d4-menu');

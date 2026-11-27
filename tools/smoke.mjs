@@ -223,9 +223,9 @@ try {
   ok(vieja.dentro, `partida vieja: el jugador fuera del suelo vuelve al suelo (${vieja.p})`);
   const presence = await G(async () => {
     await __game.gotoRoom('pajarera'); const a = __game.objects().filter(o => o.kind === 'actor').map(o => o.id);
-    __game.setFlag('acto_3_iniciado', true);
+    __game.setFlag('acto_3_iniciado', true); __game.setFlag('sala_abierta', true);   // [simplificación] en el Acto III, con la Sala abierta
     await __game.gotoRoom('sala_amazonas'); const b = __game.objects().filter(o => o.kind === 'actor').map(o => o.id);
-    __game.setFlag('acto_3_iniciado', false);
+    __game.setFlag('acto_3_iniciado', false); __game.setFlag('sala_abierta', false);
     await __game.gotoRoom('vestibulo');
     return { a, b };
   });

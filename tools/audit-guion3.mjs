@@ -136,6 +136,12 @@ export const RESTOS = [
   // NAVIDAD · tanda 4 ([N14] [N17] y las reglas de la ronda)
   { re: /Sábado, 6:00|¡Te dejaste la taza!|Furgoneta del polígono|Saliste por esa puerta|¡Y sale el consultor|BECARIO 98/, que: 'el epílogo viejo del Vestíbulo a las 6:00 ([N14])' },
   { re: /\bbel[eé]n\b|amigo invisible|villancic/i, que: 'lo vetado en Navidad (belén, amigo invisible, villancicos)' },
+  // SIMPLIFICACIÓN de los actos II-III (docs/informes/simplificacion): el hueco sin la reunión, el alta en Sistemas
+  { re: /Eso se decide en la Sala Amazonas|Y una reunión solo se acaba cuando/, que: 'Aurora manda a la reunión ([simplificación] A)' },
+  { re: /quién me firma que esa página|Firmar dos veces es un contrato/, que: 'Maripaz «firma» la página ([simplificación] A)' },
+  { re: /Mi baja está en un pósit|Anselmo no mueve un pósit|Su baja es un pósit/, que: 'la baja de Brais en el tablero de Anselmo ([simplificación] B)' },
+  { re: /conectado al registro de Eutimio|No subo\. Nunca subo\. Eutimio|mandado primero el papeleo/, que: 'el ticket nº 1 por el ascensor tras el kanban ([simplificación] B)' },
+  { re: /Enséñale las fotos al del tablero|Dar el álbum a Anselmo|sacar a Brais del tablero/, que: 'las pistas viejas del álbum a Anselmo y de la columna ([simplificación] B, D)' },
 ];
 /** Ids técnicos que se quedan (no son texto). */
 const ID = /^!?(posit_descopeado|oyo_descopear|descopeado|silla_torcida|teclaGoyita)$/;

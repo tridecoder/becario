@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, TODOS } from './walk-data.mjs';
 import { PENDIENTE_NAVIDAD } from './audit-guion3.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -94,7 +94,7 @@ async function cadena(etq) {
 }
 
 // ------------------------------------------------------------------ partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista) {
   await rapido(true);
   for (const n of lista) {

@@ -11,7 +11,7 @@
 import { buildRoom } from '../lib/room.js';
 import art, { interstitialComercial, portadaComercial } from './art/ecosistema.art.js';
 import dialogos from './ecosistema.dialogos.js';
-import { gong, SFX, rota } from '../escenas/planta_noble.js';
+import { gong, SFX, rota, YA_SOLTADA } from '../escenas/planta_noble.js';
 import { ascensorObjeto } from '../lib/ascensor.js';
 
 const MARIPAZ = 'maripaz_remitido';
@@ -380,7 +380,10 @@ export default buildRoom({
   actors: [
     // §4.4: en Marketing y Comercial en el Acto I y tras ganar D1 (en el Acto II, hasta D1, está en la Sala Amazonas).
     // Sus murmullos son los de actors.js (E2 §4.4).
-    { id: MARIPAZ, when: (api) => !api.flag('acto_2_iniciado') || !!api.flag('casilla_hueco'),
+    // [simplificación] con el D1 ganado antes de la estampida, sigue en la Sala hasta que la reunión se acaba (y Bruno
+    // sale de allí: `sala_amazonas_maripaz_amortiza`); en el Acto III, aquí siempre
+    { id: MARIPAZ, when: (api) => !api.flag('acto_2_iniciado') || (!!api.flag('casilla_hueco')
+      && (!!api.flag('acto_3_iniciado') || (!!api.flag('reunion_terminada') && !api.flag('sala_amazonas_maripaz_amortiza')))),
       handlers: {
         mirar: async (api) => { await api.say(['Maripaz, Comercial. Lleva el mazo del gong como otros el bolso.', 'La funda del móvil lleva anuncio.']); },
         hablar: async (api) => api.dialog('maripaz'),
@@ -393,7 +396,7 @@ export default buildRoom({
         'dar:cafe': async (api) => { await sayM(api, '¿Café? Te lo patrocino: «Despertar, con Cafés Madrugón». El vaso ya es soporte.'); },
         'dar:tarjeta_becario': async (api) => { await sayM(api, '¿«Pellizco»? Eso no es un nombre, cariño. Es un formato publicitario.'); },
         'dar:ficha_pagina_7': async (api) => {
-          if (api.flag('casilla_hueco')) await sayM(api, 'Ya te he firmado. Firmar dos veces es un contrato de permanencia.');
+          if (api.flag('casilla_hueco')) await sayM(api, YA_SOLTADA);   // [simplificación] ya no «firma»: suelta
           else await sayM(api, 'Una ficha sin hueco. El hueco lo tengo yo. En la Sala Amazonas.');
         },
         // ENMIENDA E3 §4.4.1 · M1 «La lectora del inventario»: lee la pieza de hoy (nunca a Bruno) y la tasa en huecos

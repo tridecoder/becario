@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS, ALT, ALT2 } from './walk-data.mjs';
+import { STEPS, ALT, ALT2, TODOS } from './walk-data.mjs';
 import { auditar } from './audit-guion3.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -103,7 +103,7 @@ async function salir() {
 }
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista, cada) {
   await rapido(true);
   for (const n of lista) {
@@ -244,7 +244,7 @@ const HACIBLE = async () => {
     'Sala Amazonas: Usar la tele, o hablarle.': () => obj('sala_amazonas', 'tele_amazonas'),
     // (con la web caída, Maripaz contesta lo que falta: «Arréglala y te lo pongo por escrito.», y cuenta el objetivo del CMS)
     'Sala Amazonas: a Maripaz, «Siestatón no ha confirmado la página 7».': () => opcion('maripaz_sala', 'MP_SALA', 'Siestatón no ha confirmado la página 7.'),
-    'Administración: nota de gasto a Begoña, con el azúcar. Y una bien hecha.': () => opcion('begona', 'B0', 'Quiero presentar una nota de gasto.') && has('sobre_azucar'),
+    'Administración: la cena, con el azúcar. Y «enséñeme una nota bien hecha».': () => opcion('begona', 'B0', 'Quiero presentar una nota de gasto.') && has('sobre_azucar'),
     'Administración: escuchar a Evaristo, «¿De qué trata?» y «Siga». Y su correo.': () => opcion('evaristo', 'E0', '¿Para qué me ha llamado?') || opcion('evaristo', 'E0', '¿Qué quería decirme?'),
     'Redacción de papel: Usar las copias rechazadas con el fax.': () => has('copias_rechazadas'),
     'Redacción de papel: Dar la fotocopia de la nota a Aurora.': () => has('fotocopia_nota_direccion') && has('mensaje_fp'),
@@ -259,6 +259,7 @@ const HACIBLE = async () => {
     'Sistemas: Mirar la silla del armario 27. O preguntarle a Brais de dónde es.': () => obj('cpd', 'silla_armario'),
     'Eventos: a Pilar, «Creo que sé dónde está tu 112». En el armario 27.': () => opcion('pilar', 'PE0', 'Creo que sé dónde está tu 112.'),
     'Redacción: Dar el álbum a Anselmo.': () => has('album_eventos'),
+    'Sistemas: Dar el álbum a Eutimio.': () => has('album_eventos') && actor('cpd', 'paco_ticket') && f('ruben_encontrado') && !f('ruben_libre'),   // [simplificación]
     'Redacción: Usar el rotulador con el kanban. «SALIDA EN VALOR».': () => has('rotulador_rojo') && f('rep_13') && obj('pecera', 'kanban'),
     'Sistemas: a Brais, «¿Escribiste tú los discursos de Íñigo?».': () => opcion('ruben', 'R0', '¿Escribiste tú los discursos de Íñigo?'),
     'Despachos: a Gervasio, que acabe de escribir. Remate: su nota de la comida.': () => opcion('gervasio_puerta', 'GV_PUERTA', 'Necesito el acta de la última reunión.') && has('fotocopia_nota_direccion'),
@@ -459,7 +460,7 @@ try {
     await partidaVieja('t4_album', 't4_vieja', "for (const k of ['eventos_falta_112','eventos_acto3_entrada','silla_112_vista','pilar_nego_album','eventos_album_dado','eventos_croqueta']) delete st.flags[k];");
     ok(await flag('eventos_album_dado') === true && await flag('eventos_falta_112') === false && await flag('silla_112_vista') === false, 'cargada: álbum salvado, pero sin «falta la 112» ni la silla vista');
     const p = await abuela('eventos');
-    ok(p.obj === 'baja', `la abuela manda a enseñar el álbum (${p.obj}: ${p.abuela.join(' / ')})`);
+    ok(p.obj === 'alta', `la abuela manda a darle el álbum a Eutimio ([simplificación]; ${p.obj}: ${p.abuela.join(' / ')})`);
     await R.run(['ir', 'eventos']); await idle();
     const o = await hablar('pilar_escaleta');
     ok(!o.includes('¿Me prestas el álbum?') && !o.includes('Creo que sé dónde está tu 112.') && o.length <= 6, `Pilar no ofrece ni la negativa ni la 112 (${o.join(' | ')})`);

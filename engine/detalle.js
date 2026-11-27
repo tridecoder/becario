@@ -34,7 +34,7 @@
 // Seguro: Esc (cinemática saltada) y el modo rápido lo resuelven al instante; se cierra siempre al acabar el guion que
 // lo abrió y al cargar partida (no se guarda). Las líneas van al registro (`__game.log`) como cualquier otra.
 // `__game.state().detalle` = { titulo } | null.
-import { rect, hline, vline, frameRect, ditherOverlay } from './draw.js';
+import { rect, hline, vline, frameRect } from './draw.js';
 import { drawText, measure } from './font.js';
 
 const OPEN_MS = 200;
@@ -121,7 +121,7 @@ export function draw(g, game) {
   const hh = Math.max(2, Math.round((h + 6) * k));
   const cy = y + ((h + 6) >> 1) - (hh >> 1) - 3;
   // marco: tinta, filo claro, sombra dura abajo a la derecha (lenguaje de las placas del kit)
-  ditherOverlay(g, x - 1, cy + 2, w + 6, hh + 2, '#000000', 0.6);
+  g.globalAlpha = 0.6; g.fillStyle = '#000000'; g.fillRect(x - 1, cy + 2, w + 6, hh + 2); g.globalAlpha = 1;   // sombra dura, lisa
   rect(g, x - 3, cy, w + 6, hh, '#141220');
   frameRect(g, x - 3, cy, w + 6, hh, D.color);
   hline(g, x - 2, cy + 1, w + 4, '#24203a');

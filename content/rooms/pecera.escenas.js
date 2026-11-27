@@ -22,10 +22,10 @@ import { talk } from './pecera.voces.js';
 import { anselmoALaMesa, anselmoASuMesa, anselmoEnSuSitio, MESA_INFOGRAFIA } from './pecera.dialogos.js';
 import { PECERA_DESPLAZ as D } from '../lib/edificio.js';
 import art from './art/pecera.art.js';
-import { PAL, rect, hline, vline, frameRect, gradV, label, glow } from '../../engine/draw.js';
+import { PAL, rect, hline, frameRect, label } from '../../engine/draw.js';
 import { drawText, measure } from '../../engine/font.js';
 import { micro, miles } from '../lib/kit.js';
-import { titulador, P as PIEZAS, combinacion, ganadorK, asuntoDe, versionesDefecto, urlBruno, BRUNO, usuariosK } from './pecera.titulador.js';
+import { titulador, P as PIEZAS, combinacion, ganadorK, asuntoDe, versionesDefecto, urlBruno, BRUNO } from './pecera.titulador.js';
 import { FIJOS, RAFAGA, HOJA, FILA_CAFETERA, FILA_IBEX } from './pecera.titulares.datos.js';
 
 const Y = 'yoli_tendencias', I = 'inigo_sinergia', L = 'leoncio_quesitos', A = 'anselmo_monolito';
@@ -38,19 +38,17 @@ const ENCHUFE = [622, 112], YOLI_EN = [719, 116], SPOT_YOLI = [[692, 68, 26, 10]
 function portatilTitulator(g, r, t) {
   const LINES = ['EL IBEX NO SE MUEVE.', 'LOS EXPERTOS PIDEN', 'QUE NADIE SE', 'ACERQUE'];   // [P17]
   const { x, y, w, h } = r;
-  rect(g, x, y, w, h, '#000');
-  gradV(g, x, y, w, h - 10, [PAL.metal[6], PAL.metal[5], PAL.metal[4]]);
-  frameRect(g, x, y, w, h - 10, PAL.metal[2]);
-  rect(g, x + 6, y + 5, w - 12, h - 22, '#06140a'); frameRect(g, x + 5, y + 4, w - 10, h - 20, PAL.ink[1]);
+  rect(g, x, y, w, h, '#1c120e');                                                           // planos de color, contorno oscuro
+  rect(g, x + 1, y + 1, w - 2, h - 12, '#c8ccd4'); rect(g, x + w - 4, y + 1, 3, h - 12, '#8c909c');
+  rect(g, x + 5, y + 4, w - 10, h - 20, '#1c120e'); rect(g, x + 6, y + 5, w - 12, h - 22, '#06140a');
   rect(g, x + 6, y + 5, w - 12, 9, '#1c3a10');
   label(g, 'TITULATOR 3000', x + (w >> 1), y + 3, '#B6FF4D', { align: 'center' });
   const n = Math.min(LINES.length, Math.floor(t / 260) + 1);
   LINES.slice(0, n).forEach((l, i) => label(g, l, x + 10, y + 13 + i * 10, '#B6FF4D'));
   if ((Math.floor(t / 300) & 1) === 0) rect(g, x + 10 + 2, y + 15 + n * 10, 5, 1, '#B6FF4D');
-  glow(g, x + (w >> 1), y + 34, 60, 26, '#B6FF4D', 0.08, 3);
-  rect(g, x, y + h - 10, w, 8, PAL.metal[5]); hline(g, x, y + h - 10, w, PAL.metal[7]); hline(g, x, y + h - 3, w, PAL.metal[2]);
-  for (let i = 0; i < 13; i++) rect(g, x + 4 + i * 9, y + h - 8, 7, 2, PAL.metal[3]);
-  rect(g, x + w - 18, y + h - 9, 10, 2, PAL.ink[2]);
+  rect(g, x + 1, y + h - 10, w - 2, 8, '#9a9ca4'); rect(g, x + 1, y + h - 4, w - 2, 2, '#6a6c74');   // el teclado
+  for (let i = 0; i < 13; i++) rect(g, x + 4 + i * 9, y + h - 8, 7, 2, '#6a6c74');
+  rect(g, x + w - 18, y + h - 9, 10, 2, '#24222a');
 }
 
 /** Mueve la cámara a `x` y espera a que llegue. */
@@ -660,7 +658,6 @@ async function banner(api) {
   api.cameraFollow();
 }
 
-
 // ================================================================== ENMIENDA E4 · S4 · paso 34: la prueba A/B
 async function opaAB(api) {
   if (!api.once('pecera_opa_ab')) return;
@@ -794,7 +791,6 @@ export async function mirarHoja(api) {
   await api.detalle({ titulo: 'LO MÁS LEÍDO', w: 300, h: 18 + filas * 10 + 8, x: 10, y: 2, color: '#FF78B8',
     draw: hojaTop(datos, ibex, api.hora()), ...(lines ? { lines } : { ms: 2400 }) });
 }
-void usuariosK; void vline;
 
 export default {
   pecera_opa_ab: opaAB,

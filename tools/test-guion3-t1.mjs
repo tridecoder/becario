@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, CON_OPCIONALES } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -94,7 +94,7 @@ async function hastaMenuDuelo(ms = 30000) {
     const s = await state();
     if (!s.duel) { if (visto) return null; await sleep(60); continue; }
     visto = true;
-    if (s.dialog && (s.duel.phase === 'reply' || s.duel.phase === 'finisher')) return s;
+    if (s.dialog && (s.duel.phase === 'reply' || s.duel.phase === 'finisher' || s.duel.phase === 'aviso')) return s;
     if (s.pickItem) return s;
     await sleep(60);
   }
@@ -107,7 +107,8 @@ const SAVES = {};
 async function jugarHasta(n, desde = 1) {
   await rapido(true);
   if (desde === 1) { await G(() => __game.newGame()); await idle(); }
-  for (const s of STEPS.filter(s => s.n >= desde && s.n <= n)) {
+  // [simplificación] el recorrido con los opcionales en su sitio (la reunión 26-28 y el kanban 45), como se escribió esta prueba
+  for (const s of CON_OPCIONALES.filter(s => s.n >= desde && s.n <= n)) {
     for (const a of s.acc) await R.run(a);
     await idle();
     await R.check(s.esp);
@@ -142,8 +143,9 @@ try {
     const miraRot = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (f === 'shots') continue; if (fs.statSync(p).isDirectory()) miraRot(p); else if (/\.m?js$/.test(f)) fs.readFileSync(p, 'utf8').split('\n').forEach((l, i) => { if (/\bG[o]yita\b|\bG[O]YITA\b/.test(l)) viejaRot.push(`${path.relative(root, p)}:${i + 1}`); }); } };
     for (const d of ['content', 'engine', 'tools']) miraRot(path.join(root, d));
     ok(!viejaRot.length, `[P16] la rotativa, «Benita» en todo el juego (${viejaRot.join(', ') || 'sin el nombre viejo'})`);
-    const art = fs.readFileSync(path.join(root, 'content/rooms/art/vestibulo.art.js'), 'utf8');
-    ok(/text: 'elincontable\.es'/.test(art) && /\['i', xi, 1\], \['n', xn, 2\]/.test(art), 'letras del Vestíbulo: «elincontable.es» con el «in» descolgado');
+    // (el arte de la sala se pinta en lib-vestibulo-limpia.js: «el» + «i» + «n» + «contable.es», el «in» bajado 1 y 2 px)
+    const art = fs.readFileSync(path.join(root, 'content/rooms/art/lib-vestibulo-limpia.js'), 'utf8');
+    ok(/\['el', x, 0\], \['i', xi, 1\], \['n', xn, 2\], \['contable\.es', xc, 0\]/.test(art), 'letras del Vestíbulo: «elincontable.es» con el «in» descolgado');
     const tit = fs.readFileSync(path.join(root, 'content/rooms/pecera.titulador.js'), 'utf8');
     ok(tit.includes("'ELINCONTABLE.ES · HACE 1 MIN'") && tit.includes("'elincontable.es/mercados/'"), 'tarjeta del titulador y dirección de Discover');
     // (el título ya no es una portada del periódico sino el cartel rojo de content/titulo.js: ahí no sale ningún nombre de
@@ -279,7 +281,8 @@ try {
   await R.closeDialog();
   ok(await logHas('Se ve demasiado. Por eso lleva pop-up.') && !(await logHas('Estoy en ello.')), 'Maripaz: «Se ve demasiado. Por eso lleva pop-up.»');
   ok(await logCount('Plano detalle: PÁGINA 7 · PROPUESTA DE COMERCIAL') === 2, 'dos planos detalle seguidos');
-  const sala = await G(() => JSON.stringify(__game.game.content.rooms.sala_amazonas.actors.find(a => a.id === 'maripaz_remitido') || {}));
+  // ([simplificación] los murmullos son ahora una función: con la reunión en marcha suma «Ahora no…»)
+  const sala = await G(() => JSON.stringify(__game.game.content.rooms.sala_amazonas.actors.find(a => a.id === 'maripaz_remitido').murmurs({ flag: (k) => __game.getFlag(k) })));
   ok(sala.includes('Entre esta silla y aquella cabe un roll-up. Lo he medido.') && sala.includes('Esta reunión, con un pop-up al principio, ya sería rentable.'), 'murmullos de Maripaz: roll-up (y el pop-up de la reunión)');
 
   // ====================================================================== [P9] D1 con ratón
@@ -410,12 +413,17 @@ try {
   await rapido(false);
   await raton('hablar', 'maripaz_remitido', null, false);
   ok(await clicOpcion('Siestatón no ha confirmado la página 7.'), 'D1 sin ninguna réplica de su mazo: se entra');
-  s = await hastaMenuDuelo(40000);
+  s = await hastaMenuDuelo(120000);                       // ([simplificación] antes del primer ataque, el aviso: cinco globos más)
   ok(!(await logHas('Aún no tengo con qué contestarle')), 'sin el aviso viejo de «faltan réplicas»');
+  // [simplificación] el aviso nuevo, antes del primer ataque: cuántas faltan y dónde (quedan apuntadas); se contesta igual
+  ok(s && s.duel.phase === 'aviso' && JSON.stringify(s.dialog) === JSON.stringify(['Contestar igual.', 'Luego vuelvo.']) && await logHas('Para este hilo me faltan tres réplicas.'),
+    `[simplificación] el aviso: «Para este hilo me faltan tres réplicas…» y «Contestar igual.» / «Luego vuelvo.» (${JSON.stringify(s && s.dialog)})`);
+  ok(await until(() => __game.state().notices.includes('Pista apuntada en la libreta.'), null, 3000), 'aviso: «Pista apuntada en la libreta.» (las que faltan, a la libreta)');
+  await clicOpcion('Contestar igual.');
+  s = await hastaMenuDuelo(40000);
   ok(s && s.duel.attack === 'R08' && s.duel.correctIndex === -1, 'R08 sin su réplica: el menú trae lo que sabe y la floja');
   const DONDE08 = await G(() => import('/content/pistas.js').then(m => m.DONDE.rep_08[1]));
   ok(s && s.duel.pista === DONDE08, `la pista del ataque: «${DONDE08}»`);
-  ok(await until(() => __game.state().notices.includes('Pista apuntada en la libreta.'), null, 3000), 'aviso: «Pista apuntada en la libreta.»');
   ok((await flag('libreta_pistas') & (1 << 7)) !== 0, 'libreta_pistas: el bit de la R08');
   await sleep(250);
   const vista = await G(() => JSON.parse(JSON.stringify(__game.game.duelVista)));
@@ -462,6 +470,9 @@ try {
   await G(() => { for (const k of ['rep_10', 'rep_12', 'rep_13', 'rep_05', 'rep_16', 'rep_01', 'rep_07', 'rep_15']) __game.setFlag(k, false); __game.clearLog(); });
   await R.run(['ir', 'pajarera']);
   await R.run(['verbo', 'usar', 'puerta_sala']);
+  // [simplificación] la puerta avisa antes de entrar (faltan réplicas): «Contestar igual.» entra
+  ok(JSON.stringify(await G(() => __game.currentDialogOptions())) === JSON.stringify(['Contestar igual.', 'Luego vuelvo.']), 'la puerta avisa: «Contestar igual.» / «Luego vuelvo.»');
+  await R.run(['opcion', 'Contestar igual.']);
   ok(await until(() => !!__game.state().duel, null, 20000), 'el clímax abre el D4 sin réplicas');
   await R.loseDuel();
   // [guion3 t2] en el D4 perdido sin réplicas no se oyen seguidas «Le vuelvo a hablar…» y «Me faltan réplicas…»: solo la segunda
@@ -471,6 +482,8 @@ try {
   await R.run(['ir', 'pajarera']);
   ok((await state()).room === 'pajarera' && await logHas('Vuelvo enseguida. La 247 no se va a mover.'), 'la puerta deja salir a cotillear');
   await G(() => { __game.doVerb('usar', 'puerta_sala'); });          // (sin esperar: volver a entrar reabre el duelo)
+  await until(() => !!__game.currentDialogOptions(), null, 30000);
+  await G(() => __game.chooseText('Contestar igual.'));             // [simplificación] el aviso de la puerta
   ok(await until(() => !!__game.state().duel, null, 30000), 'al volver a la Sala, el D4 se reabre');
   await R.loseDuel();
   await G(() => { __game.doVerb('hablar', 'inigo_sinergia'); });

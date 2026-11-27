@@ -12,7 +12,7 @@ import { SFX, fundidoBlanco } from './planta_noble.js';
 import artAdmin from '../rooms/art/administracion.art.js';
 import artSala, { LECTOR_AT, detalleAtrezo } from '../rooms/art/sala_amazonas.art.js';
 import { getFrame } from '../../engine/sprites.js';
-import { PAL, rect, hline, vline, frameRect, gradV, label } from '../../engine/draw.js';
+import { rect, hline, label } from '../../engine/draw.js';
 import { auricularRojo, cableRizado } from '../actors.js';
 
 const INIGO = 'inigo_sinergia', GERV = 'gervasio_acta', LECTOR = 'lector_medio', RUBEN = 'ruben', BEGONA = 'begona_triplicado';
@@ -59,7 +59,8 @@ export const duelInigo = {
   // rediseño del duelo: lo que está en juego en el clímax (si gana Bruno, la rotativa no la apaga nadie)
   pregunta: '¿Quién apaga la rotativa?',
   veredicto: { verbo: 'APAGA', gana: 'NADIE', pierde: 'VACANTE' },
-  enCopia: ['Optimal', 'la planta', 'toda la empresa'],
+  // [simplificación] un escalón más en copia, para el fallo de más (aguanta cuatro: cinco réplicas bastan siempre)
+  enCopia: ['Optimal', 'Mercados', 'la planta', 'toda la empresa'],
   sostener: 'movil',
   deck: DECK_D4,
   // [P9] Íñigo, con voz propia: van con sus réplicas nuevas R13, R05 y R07; las de R10, R12, R16, R01 y R15 son las
@@ -74,13 +75,13 @@ export const duelInigo = {
     R07: 'Me consta que esto ya lo alineamos en el último comité.',
     R15: 'Lo he consultado con la IA y está de acuerdo conmigo. Al cien por cien.',
   },
-  maxMisses: 3,
+  maxMisses: 4,                        // [simplificación] con 5 de 8 se gana siempre (con 3 fallos, no: ver duelo.js)
   intro: [],                          // la entrada la dice la escena (§7.4): «Perfecto. Te lo pongo por escrito.»
   hurt: ['Ese input no lo tenía en el framework.', 'Interesante. Lo pongo en azul.'],
   taunt: ['Ese input no escala.', 'Rosa. Emociones. Siguiente.'],
   finishers: [
     { atScore: 2, text: 'El Titulator es una inversión de 48.000 € al mes. Perfectamente auditada.', object: 'ticket_n1',
-      wrongObject: { acta_reunion: 'Un acta. Muy analógico. Luego la leemos.' },
+      wrongObject: { acta_reunion: 'Un acta. Muy analógico. Luego la leemos.', correo_evaristo: 'Controlling, en azul. Cuando haya algo firmado, lo leo.' },
       script: async (api, duel) => {
         await api.say('¿Auditada por quién? Para Sistemas, tu IA es un becario. Alta: julio.');
         if (!enSala(api, RUBEN)) {
@@ -321,48 +322,53 @@ export async function climaxEmpujon(api) {
 // ---------------------------------------------------------------- inserto: Teodoro al teléfono rojo, en la Catacumba
 const INSERTO = { x: 6, y: 6, w: 92, h: 60 };
 const INS = { habla: null };                                       // [P11] quién habla en el inserto (anima su boca)
-function insertoTeodoro(game) {
+export function insertoTeodoro(game) {
   const t0 = game.time;
+  // planos de color de la Redacción de papel (content/rooms/art/lib-catacumba-limpia.js): pared ocre, zócalo verde
+  // oscuro, la mesa de nogal; contorno oscuro en lo que se toca
+  const K = { ink: '#1c120e', pared: '#c29a58', paredSh: '#a17c40', zocalo: '#2f5c42', madera: '#8c5631', maderaSh: '#623a1f',
+    papel: '#f3ead0', rojo: '#cc2c20', rojoSh: '#8a1a14', marco: '#e2b444' };
   return (g) => {
     const { x, y, w, h } = INSERTO;
     const k = Math.min(1, (game.time - t0) / 180);                     // el inserto «se abre» de arriba abajo
     const hh = Math.max(2, Math.round(h * k));
     g.save();
-    g.fillStyle = '#000'; g.fillRect(x - 2, y - 2, w + 4, hh + 4);
-    frameRect(g, x - 1, y - 1, w + 2, hh + 2, '#e8c070');
+    rect(g, x - 2, y - 2, w + 4, hh + 4, K.ink);
+    rect(g, x - 1, y - 1, w + 2, hh + 2, K.marco);
     g.beginPath(); g.rect(x, y, w, hh); g.clip();
-    // pared de la Catacumba (tabaco), zócalo verde y la mesa de Teodoro
-    gradV(g, x, y, w, h, ['#5f4829', '#7a5f35', '#957845']);
-    rect(g, x, y + 38, w, 8, PAL.green[2]); hline(g, x, y + 38, w, PAL.green[4]);
-    rect(g, x, y + 46, w, h - 46, PAL.wood[3]); hline(g, x, y + 46, w, PAL.wood[5]);
-    // cartel «ROTATIVA» y el teléfono rojo descolgado
-    rect(g, x + 5, y + 22, 38, 12, PAL.paper[6]); rect(g, x + 5, y + 22, 38, 2, PAL.red[3]);
-    label(g, 'BENITA', x + 24, y + 22, PAL.red[2], { align: 'center' });
-    const bx = x + 14, by = y + 44;
-    rect(g, bx, by, 18, 6, PAL.red[3]); hline(g, bx, by, 18, PAL.red[5]); hline(g, bx, by + 5, 18, PAL.red[1]);
-    rect(g, bx + 1, by - 2, 2, 2, PAL.red[2]); rect(g, bx + 15, by - 2, 2, 2, PAL.red[2]);
-    // [P11] Aurora, de pie a la izquierda de Teodoro (detrás del teléfono), mirándole
+    rect(g, x, y, w, h, K.pared); rect(g, x, y, w, 3, K.paredSh);
+    rect(g, x, y + 36, w, 10, K.zocalo); hline(g, x, y + 36, w, K.ink);
+    rect(g, x, y + 46, w, h - 46, K.madera); rect(g, x, y + h - 4, w, 4, K.maderaSh); hline(g, x, y + 46, w, K.ink);   // la mesa
+    // el cartel de la rotativa: «BENITA», entero, arriba a la derecha (nadie lo tapa)
+    const cx0 = x + w - 40;
+    rect(g, cx0, y + 5, 36, 13, K.ink); rect(g, cx0 + 1, y + 6, 34, 11, K.papel); rect(g, cx0 + 1, y + 6, 34, 2, K.rojo);
+    label(g, 'BENITA', cx0 + 18, y + 6, K.rojoSh, { align: 'center' });
+    // el teléfono rojo, descolgado, sobre la mesa (a la derecha de Teodoro)
+    const bx = x + 70, by = y + 47;
+    rect(g, bx - 1, by - 1, 18, 8, K.ink); rect(g, bx, by, 16, 6, K.rojo); rect(g, bx, by + 4, 16, 2, K.rojoSh);
+    rect(g, bx + 1, by - 3, 3, 2, K.rojoSh); rect(g, bx + 12, by - 3, 3, 2, K.rojoSh);
+    // [P11] Aurora, de pie a la izquierda de Teodoro, mirándole
     const au = game.actors.aurora_galerada;
     if (au) {
       const sp = game.spriteOf(au);
       const habla = INS.habla === 'aurora_galerada';
       const { canvas } = getFrame(sp, habla ? 'talk' : 'idle', 'right', habla ? Math.floor(game.time / 160) % 3 : 0);
-      const ax = x + 40, ay = y + h + 10;
+      const ax = x + 22, ay = y + h + 12;
       g.drawImage(canvas, Math.round(ax - (sp.ox + 1)), Math.round(ay - (sp.oy + 1)));
     }
-    // Teodoro (sprite del juego, a escala 1), hablando
+    // Teodoro (sprite del juego, a escala 1), con el auricular en la oreja y el cable rizado hasta el teléfono
     const a = game.actors.teodoro_cuerpodoce;
     if (a) {
       const sp = game.spriteOf(a);
       const fr = Math.floor(game.time / 160) % 3;
       const { canvas } = getFrame(sp, INS.habla === 'aurora_galerada' ? 'idle' : 'talk', 'down', INS.habla === 'aurora_galerada' ? 0 : fr);
-      const tx = x + 62, ty = y + h + 6;                             // pies (fuera del inserto: plano medio)
+      const tx = x + 50, ty = y + h + 8;                             // pies (fuera del inserto: plano medio)
       g.drawImage(canvas, Math.round(tx - (sp.ox + 1)), Math.round(ty - (sp.oy + 1)));
-      const top = ty - (sp.oy - (sp.headY || 0));
-      auricularRojo(g, tx - 9, Math.round(top + 5));
-      cableRizado(g, tx - 8, Math.round(top + 15), bx + 17, by + 2);
+      const top = ty - (sp.oy - (sp.headY || 0)) + 4;                // la frente (headY deja 4 px de pelo encima)
+      auricularRojo(g, tx - 10, Math.round(top + 2));
+      cableRizado(g, tx - 9, Math.round(top + 13), bx + 2, by + 1);
     }
-    label(g, 'CIERRE', x + 3, y - 1, '#f4e4b0');
+    rect(g, x, y, 32, 9, K.ink); label(g, 'CIERRE', x + 2, y, '#f4e4b0');
     g.restore();
   };
 }

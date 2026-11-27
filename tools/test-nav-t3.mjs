@@ -23,7 +23,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, TODOS } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -161,7 +161,7 @@ async function brunoNoTapa(ids) {
 }
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista) {
   await rapido(true);
   for (const n of lista) {
@@ -225,7 +225,7 @@ try {
   await page.reload();
   await page.waitForFunction(() => !!window.__game && __game.state().mode === 'title');
   await R.startDismisser();
-  ok(STEPS.length === 46, `siguen siendo 46 pasos en el camino principal (${STEPS.length})`);
+  ok(STEPS.length === 42, `[simplificación] 42 pasos en el camino principal (${STEPS.length})`);
 
   // ====================================================================== el Vestíbulo
   step('[N1] [N12] El cartel «FELICES FIESTAS» sobre los tornos (Mirar), sin robar clics');
@@ -496,7 +496,8 @@ try {
   await tira.setContent(`<!doctype html><html><body style="margin:0;background:#000"><canvas id="c"></canvas>
 <script type="module">
   import actors from '${base}content/actors.js';
-  import { paperDoll, getFrame } from '${base}engine/sprites.js';
+  import { getFrame } from '${base}engine/sprites.js';
+  import { munecoLimpio } from '${base}engine/muneco-limpio.js';
   import { drawText } from '${base}engine/font.js';
   const ANTES = { bruno: { coat: null }, celestino: { coat: null }, yoli_tendencias: { coat: null }, gervasio_acta: { coat: null },
     teodoro_cuerpodoce: { manta: null }, aurora_galerada: { mitones: null, scarf: null }, begona_triplicado: { scarf: null },
@@ -509,7 +510,7 @@ try {
   const g = low.getContext('2d'); g.fillStyle = '#2a2a3a'; g.fillRect(0, 0, W, H);
   ids.forEach((id, i) => {
     const d = actors[id];
-    [[paperDoll({ ...d.doll, ...ANTES[id] }), 'antes'], [paperDoll(d.doll), 'ahora']].forEach(([sp, et], r) => {
+    [[munecoLimpio({ ...d.doll, ...ANTES[id] }), 'antes'], [munecoLimpio(d.doll), 'ahora']].forEach(([sp, et], r) => {
       const x0 = i * CW, y0 = r * (CH + 3);
       g.fillStyle = (i + r) % 2 ? '#34344a' : '#3a3a50'; g.fillRect(x0 + 1, y0 + 1, CW - 2, CH - 2);
       [['idle', 'down', 0], ['walk', 'right', 1], ['idle', 'up', 0]].forEach(([an, dir, fr], k) => {

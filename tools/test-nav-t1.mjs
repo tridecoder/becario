@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS, ALT, ALT2 } from './walk-data.mjs';
+import { STEPS, ALT, ALT2, TODOS } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -122,7 +122,7 @@ async function capturaEn(lanzar, cuando, nombre, arg, ms = 60000, extra = 300) {
 const terminarTodo = async () => { await rapido(true); await idle(); };
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista) {
   await rapido(true);
   for (const n of lista) {
@@ -314,7 +314,7 @@ try {
   ok(!(await G(() => __game.log.some(l => /26 ?%|0,26/.test(l.text)))), 'ningún 26 % ni 0,26 en lo dicho');
   await clearLog();
   await G(() => __game.doVerb('usar', 'ordenador_bruno', 'pieza_opa')); await idle();
-  ok(await logHas('Ya está escrita. Ahora le faltan hueco, fuente y firma.'), 'el ordenador de Bruno: «Ya está escrita…» (no corta ahí)');
+  ok(await logHas('Ya está escrita. Ahora, a la Redacción de papel.'), 'el ordenador de Bruno: «Ya está escrita…» (no corta ahí; [S2] manda a la Redacción de papel)');
   // la abuela, antes del «Corta tú»
   const ab1 = await abuelaEntera();
   ok(ab1[0].abuela.join() === 'Hasta la maquinita de los dibujos sabe cuánto te sobra, hijo.' || ab1.some(a => a.abuela.includes('Cuando a tu abuelo le sobraba pantalón, lo cortaba él. Por el bajo.')), `la abuela: «antes del 1» (Herminia midió) y la pista nueva (${ab1.map(a => a.abuela.join(' ')).join(' | ')})`);

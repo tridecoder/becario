@@ -14,8 +14,9 @@
 import { buildRoom } from '../lib/room.js';
 import art, { salaCerrada } from './art/pajarera.art.js';
 import { talk, seq, here, num } from './pecera.voces.js';
-import { PAL, rect, hline, glow, ditherOverlay, label } from '../../engine/draw.js';
+import { rect, hline, label } from '../../engine/draw.js';
 import { cenaLeida } from '../lib/movil.js';
+import { avisoReplicas, AVISO_OPCIONES } from '../duelo.js';
 
 const I = 'inigo_sinergia', G = 'gervasio_acta', LM = 'lector_medio';
 const GRABACION = 'A mí lo que me interesa es la economía. Y ahorrar.';
@@ -87,15 +88,13 @@ function pantallaSuplica(g, r, t) {
       const dx = Math.round(Math.sin(t / 37 + i * 2) * 10 * k * k);
       label(g, l, x + 10 + dx, y + 12 + i * 14, '#B6FF4D');
     });
-    if (k > 0.5) for (let i = 0; i < 6; i++) ditherOverlay(g, x, y + ((i * 13 + Math.floor(t / 40) * 7) % h), w, 2, '#ff4a3a', 0.5 * k);
+    if (k > 0.5) for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = 0.5 * k; rect(g, x, y + ((i * 13 + Math.floor(t / 40) * 7) % h), w, 2, '#ff4a3a'); g.restore(); }
   } else {
     const parpadeo = (Math.floor(t / 90) % 23) === 0;
     ['AYÚDAME', 'ESTOY EN EL', 'ARMARIO 27'].forEach((l, i) => {
       label(g, l, x + w / 2 + (parpadeo ? 2 : 0), y + 10 + i * 18, i === 2 ? '#ffe0d8' : '#ff6a5a', { align: 'center', scale: 1 });
     });
-    glow(g, x + w / 2, y + h / 2, w * 0.6, h * 0.5, '#ff3a30', 0.18, 3);
   }
-  void PAL;
 }
 async function suplica(api, primera) {
   api.sfx('beep');
@@ -149,8 +148,18 @@ async function entrarSala(api) {
     return;
   }
   if (!api.flag('ruben_libre') || !api.has('ticket_n1')) {
-    await api.say('Tengo el acta. Pero sin lo de Brais, Íñigo me desapalanca.');
+    await api.say(!api.flag('ruben_encontrado') ? 'Tengo el acta. Pero en el armario 27 sigue tecleando alguien.'
+      : 'Tengo el acta. Pero sin el alta de Brais, Íñigo me desapalanca.');
     return;
+  }
+  // [simplificación] antes de entrar, si con lo que sabe Bruno el D4 no se gana seguro: cuántas faltan y dónde (la misma
+  // cuenta del aviso de los duelos). Si entra igual, el duelo ya no lo repite.
+  const L = !api.flag('duelo_inigo_ganado') && avisoReplicas(api, 'inigo', 'Íñigo');
+  if (L) {
+    await api.say(L);
+    L.apuntada();
+    if (await api.choose(AVISO_OPCIONES, { escape: 1 }) === 1) return;
+    api.game.avisoDueloHecho = 'inigo';
   }
   api.sfx('door');
   await api.goto('sala_amazonas', 'pajarera');                     // el clímax 7.4 lo lanza la Sala (P4)
@@ -552,7 +561,7 @@ export default buildRoom({
 }, art);
 
 async function leerEnviados(api) {
-  if (here(api, G)) { await api.say('Con Gervasio delante, leerle el correo sería periodismo de investigación.'); return; }
+  if (here(api, G) && !acto3(api)) { await api.say('Con Gervasio delante, leerle el correo sería periodismo de investigación.'); return; }
   await api.say(['Enviados. Gervasio a Teodoro: "Me consta que esto ya lo hablamos".',            // paso 11 (E2 §7.4)
     'Teodoro, por fax escaneado: "¿En qué acta consta?".']);                       // [P9] R07
   api.learnReply('rep_07');

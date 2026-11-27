@@ -22,7 +22,7 @@ import { buildRoom } from '../lib/room.js';
 import art, { popupComercial, paginaComercial, paginaPopup, POPUP_MS, tabletaEnAlto, tabletaAlLado, MARIPAZ_AT } from './art/sala_amazonas.art.js';
 import { sobres } from '../../engine/duel.js';
 import { SFX as SFX_MOVIL } from '../../engine/phone.js';
-import { gong, SFX, rota } from '../escenas/planta_noble.js';
+import { gong, SFX, rota, YA_SOLTADA } from '../escenas/planta_noble.js';
 import { duelInigo, climaxActivo, climaxEntrada, climaxReintento, climaxEmpujon } from '../escenas/climax.js';
 import { tambaleo } from '../actors.js';
 import { MEGAFONIA_TAMBALEO, MEGAFONIA_TAMBALEO_S } from '../lib/celestino.js';
@@ -108,6 +108,7 @@ async function salir(api) {
     // sin callejones: mientras no gane, siempre puede salir a por la réplica o el objeto que le falte
     await api.say('Vuelvo enseguida. La 247 no se va a mover.');
   }
+  if (api.flag('sala_amazonas_maripaz_amortiza')) api.setFlag('sala_amazonas_maripaz_amortiza', false);   // ya en Comercial
   api.sfx('door');
   await api.goto('pajarera', 'sala_amazonas');
 }
@@ -217,7 +218,8 @@ export const duelMaripaz = {
   hurt: ['Uy, eso tiene tarifa.', 'Bien dicho. Eso, al lado de un anuncio de tiritas.'],
   taunt: ['Eso no lo patrocina nadie.', 'Muy bonito. Pero sin anuncio no es contenido.'],
   finishers: [
-    { atScore: 3, text: '¿Y quién me firma que esa página es noticia y no un hueco para anuncios?', object: 'ficha_pagina_7',
+    // [simplificación] Maripaz ya no aprueba la página: solo no quiere un blanco que no puede cobrar
+    { atScore: 3, text: '¿Y si suelto la página y se queda en blanco? Un blanco no lo cobro.', object: 'ficha_pagina_7',
       wrongObject: { '*': 'Eso no lleva sello. Sin sello, para mí es un hueco. Y los huecos los vendo.' },
       script: async (api) => { await api.say(fichaSellada(api)); } },
   ],
@@ -256,11 +258,13 @@ export const duelMaripaz = {
         darRotulador(api);
       }
       if ((api.flag('duel:maripaz:perdido_n') || 0) > 0) await sayM(api, 'Y quitad el ronquido de la espera. Me lo ha chivado el becario.');
-      // sale hacia los Despachos
-      await api.walkActor(MARIPAZ, PUERTA[0], PUERTA[1]);
+      // [simplificación] con la reunión aún en marcha, vuelve a su silla (la sala la tiene pagada; el atasco la necesita
+      // aquí); si ya se acabó, sale hacia los Despachos
+      if (api.flag('reunion_terminada')) await api.walkActor(MARIPAZ, PUERTA[0], PUERTA[1]);
+      else await api.walkActor(MARIPAZ, MARIPAZ_AT[0], MARIPAZ_AT[1]);
     } finally { api.setWalkbox('fondo', false); }
-    api.sfx('door');
-    api.placeActor(MARIPAZ, null);
+    if (api.flag('reunion_terminada')) { api.sfx('door'); api.placeActor(MARIPAZ, null); }
+    else api.placeActor(MARIPAZ, 'sala_amazonas', MARIPAZ_AT[0], MARIPAZ_AT[1], 'down');
     api.pose(MARIPAZ, null);
     api.setFlag('duelo_maripaz_ganado', true);
     api.setFlag('casilla_hueco', true);
@@ -349,6 +353,7 @@ export default buildRoom({
     sala_amazonas_atasco: 'bool · PA · E5 §2.1.6 · Mercados encajados en la puerta · vías (E6: 20 s)',
     sala_amazonas_insiste_n: 'int · [coherencia] · insistencias a Gervasio (Acto II) · 3.ª: la tele',
     sala_amazonas_maripaz_exnovio: 'bool · [P11] · Maripaz ya ha dicho lo del exnovio',
+    sala_amazonas_maripaz_amortiza: 'bool · [simplificación] · D1 antes de la estampida: Maripaz sigue aquí',
   },
 
   objects: [
@@ -382,6 +387,7 @@ export default buildRoom({
           await api.say(['ORDEN DEL DÍA: 1. Previsión. 2. Previsión de la previsión. 3. Siguientes pasos.',
             'El punto 3. Nadie lo toca: dicen que muerde.']);
           api.setFlag('sala_amazonas_orden_visto', true);           // E5 §2.1.2: abre la pregunta a Gervasio
+          api.objetivo.foco('reunion');                            // [simplificación] la reunión es opcional: la intenta
         }
       },
       usar: async (api) => {
@@ -459,7 +465,8 @@ export default buildRoom({
   ],
 
   actors: [
-    { id: GERV, when: (api) => !api.flag('reunion_terminada') || api.flag('sala_abierta'),
+    // [simplificación] en el Acto III, solo con la Sala abierta (sin la reunión terminada estaba aquí y en la puerta)
+    { id: GERV, when: (api) => (api.flag('acto_3_iniciado') ? !!api.flag('sala_abierta') : !api.flag('reunion_terminada')),
       pos: (v) => (v.flag('acto_3_iniciado') ? 'rincon' : 'preside'),
       murmurs: ['Eso, en todo caso, lo hablamos.'],     // E5 M29: fuera la de la salud · [PA] E6 E198: fuera «Diecinueve años…»
       handlers: {
@@ -486,22 +493,32 @@ export default buildRoom({
         empujar: 'Gervasio no se mueve. Esquivar marrones da mucha estabilidad.',
       } },
     ...MERC.map(mercadosActor),
-    // §5.9 · Maripaz en la Sala (Acto II hasta ganar D1), al fondo de la mesa, sentada en el planillo (E2 §4.3)
-    { id: MARIPAZ, when: ['acto_2_iniciado', '!casilla_hueco', '!acto_3_iniciado'],
-      murmurs: ['Entre esta silla y aquella cabe un roll-up. Lo he medido.', 'Esta reunión, con un pop-up al principio, ya sería rentable.'],
+    // §5.9 · Maripaz en la Sala (Acto II hasta ganar D1), al fondo de la mesa, sentada en el planillo (E2 §4.3).
+    // [simplificación] atiende aunque siga la reunión; si gana el D1 antes de la estampida, sigue en su silla hasta que la
+    // reunión se acaba (y Bruno sale de la Sala: `sala_amazonas_maripaz_amortiza`); luego, en Comercial
+    { id: MARIPAZ, when: ['acto_2_iniciado', '!acto_3_iniciado',
+      (api) => !api.flag('casilla_hueco') || !api.flag('reunion_terminada') || !!api.flag('sala_amazonas_maripaz_amortiza')],
+      murmurs: (v) => ['Entre esta silla y aquella cabe un roll-up. Lo he medido.', 'Esta reunión, con un pop-up al principio, ya sería rentable.',
+        ...(v.flag('reunion_terminada') ? [] : ['Ahora no. Le estoy vendiendo el orden del día a Mercados.'])],
       handlers: {
-        mirar: 'Maripaz, Comercial. Sentada en el planillo, con una tableta llena de anuncios.',
+        mirar: async (api) => {
+          if (api.flag('casilla_hueco')) await api.say('Maripaz, Comercial. Con una tableta llena de anuncios.');
+          else await api.say('Maripaz, Comercial. Sentada en el planillo, con una tableta llena de anuncios.');
+        },
         hablar: async (api) => {
-          if (!api.flag('reunion_terminada')) { await sayM(api, 'Ahora no. Le estoy vendiendo el orden del día a Mercados.'); return; }
           // crítica 3 · punto 12: en las revanchas (D1 ya perdido) no hay pop-up obligatorio; solo antes del primer intento
-          if (!((api.flag('duel:maripaz:perdido_n') || 0) > 0)) await popupMaripaz(api);
+          // [simplificación] desde la primera vez (ya no espera a la estampida); con el hueco ya libre, tampoco
+          if (!api.flag('casilla_hueco') && !((api.flag('duel:maripaz:perdido_n') || 0) > 0)) await popupMaripaz(api);
           await api.dialog('maripaz_sala');
         },
         // [PA] E6 §4.3: «Has hecho clic en un anuncio…» se queda en Comercial; aquí, Usar = su Empujar
         usar: async (api) => { api.sfx('hit'); await sayM(api, MARIPAZ_PAGINA7); },
         coger: async (api) => { await sayM(api, '¿Cogerme? Antes, el formulario de contacto, cariño: catorce campos.'); },
         empujar: async (api) => { api.sfx('hit'); await sayM(api, MARIPAZ_PAGINA7); },
-        'dar:ficha_pagina_7': async (api) => { await sayM(api, 'Una ficha sin hueco. El hueco lo tengo yo, aquí debajo.'); },
+        'dar:ficha_pagina_7': async (api) => {
+          if (api.flag('casilla_hueco')) await sayM(api, YA_SOLTADA);
+          else await sayM(api, 'Una ficha sin hueco. El hueco lo tengo yo, aquí debajo.');
+        },
         'dar:cafe': async (api) => { await sayM(api, '¿Café? Ya tengo. Y la taza lleva anuncio. Mira: Cafés Madrugón.'); },
         // [PA] E6 E202 y §4.3: `dar:pieza_opa` y `dar:correo_evaristo` caen en su `dar:*` (las dos se quedan en Comercial)
         'dar:*': async (api) => { await sayM(api, 'Si no lleva logo, no lo cojo. Y si lo lleva, lo cobro.'); },
@@ -594,7 +611,7 @@ export default buildRoom({
           return;
         }
         await sayG(api, 'Estamos en el punto tres. Desde marzo. Se está... se avanza.');
-        if (aqui(api, MARIPAZ)) await sayM(api, 'Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.');
+        if (aqui(api, MARIPAZ) && !api.flag('casilla_hueco')) await sayM(api, 'Y yo, esperando a Siestatón. Mientras, le vendo el punto tres a Mercados.');
         await maripazPideWeb(api);
         if (aqui(api, 'mercados_2')) await sayMe(api, 2, '¿Sigue siendo marzo?');
       },
@@ -671,6 +688,7 @@ export default buildRoom({
                   api.setState('tele_amazonas', 'normal');
                 }
                 api.setFlag('sala_becario_sin_turno', true);
+                api.objetivo.foco('turno');                            // [simplificación] el turno, opcional: lo intenta
                 return 'exit';                                         // no gasta «Me voy.»
               } },
             { id: 'reservada', text: '¿Quién tiene reservada la sala?', once: true,
@@ -714,7 +732,7 @@ export default buildRoom({
                 await api.duel('maripaz');
                 return 'exit';
               } },
-            { text: '¿Qué hace usted con el planillo?', once: true, do: paginaSegunComercial },
+            { text: '¿Qué hace usted con el planillo?', once: true, if: '!casilla_hueco', do: paginaSegunComercial },
             { text: '¿Y si la gente no quiere anuncios?', once: true,
               reply: ['Para eso está la X. Cada mes la hago un poco más pequeña.', 'Nadie se ha quejado. No la encuentran.'] },
             { text: 'Luego vuelvo.', exit: true, reply: 'Aquí estaré. Si me cierras, vuelvo a aparecer.' },
@@ -919,6 +937,12 @@ async function resolverAtasco(api) {
       if (!aqui(api, MARIPAZ)) return;
       api.face(MARIPAZ);
       await api.say('¿Usted no huye?');
+      // [simplificación] con el D1 ya ganado, sin planillo: lo de la página 7 se omite; y sigue aquí hasta que Bruno sale
+      if (api.flag('casilla_hueco')) {
+        api.setFlag('sala_amazonas_maripaz_amortiza', true);
+        await sayM(api, '¿Huir? Esta sala la tengo pagada hasta las nueve, cariño. La amortizo.');
+        return;
+      }
       await sayM(api, ['¿Huir? Esta sala la tengo pagada hasta las nueve, cariño. La amortizo.',
         'Y estoy sentada en el planillo. La página 7 no se mueve sin mí.']);
     });

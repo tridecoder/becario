@@ -1,22 +1,15 @@
-# ART_GUIDE — procedural pixel art for «Becario al borde de un ataque de cierre»
+# ART_GUIDE — el arte de «Becario al borde de un ataque de cierre»
 
-There are **no image files** in this project. Every pixel is drawn by code onto low-resolution canvases with the
-helpers in `engine/draw.js`, then the whole 320×200 frame is upscaled with nearest-neighbour. The target look is an
-early-90s VGA point-and-click: a limited, coherent palette; ordered dithering for gradients and shadows; soft banded
-light; dense, believable clutter; and readable silhouettes. The building is the newspaper **elContable.es** («el
-Contable»), on a Friday evening (clocks stopped at 20:59, closing at 21:00; the game runs Friday 18:30 → 21:00). Room descriptions: bible `docs/GUION_BIBLIA.md` §3.
-Section 9 is the checklist for background artists (**Guía para artistas de fondo**).
+No hay **ningún fichero de imagen**: cada píxel lo pinta el código sobre lienzos de baja resolución (320×200, escalados
+sin suavizado). El estilo del juego es propio, inspirado en las aventuras de 16 colores de finales de los 80 (sin copiar
+ninguno): **planos de color lisos**, una sola sombra por pieza, contorno oscuro en lo que se toca, pocos objetos y grandes,
+y personajes de silueta y color dominante propios. El edificio es el periódico **elIncontable.es**, un viernes de
+diciembre (el juego va de las 18:30 a las 21:00). Descripción de cada sala: la biblia, `docs/GUION_BIBLIA.md` §3.
 
-> **REDISEÑO VISUAL EN CURSO.** El contrato vinculante para repintar las 10 salas (paquetes P1-P4, archivos de cada uno,
-> núcleo de ascensor y escalera, zonas de la Pecera, nombres visibles —«Dirección», nunca «Pajarera»—, puesta en escena
-> de los PNJ, reglas de texto y de estados, lista de comprobación) está en **`docs/GUIA_REDISENO.md`**. El kit común de
-> señalética y arquitectura es `content/lib/kit.js` (§10 de esta guía) y lo nuevo del motor (pose sentada, penumbra,
-> plano detalle, walkboxes con forma, «ver hotspots») está en §10.2. Vista previa: `node tools/sala.mjs <sala>`.
-
-```js
-// from content/rooms/art/<id>.art.js
-import { PAL, rect, gradV, wall, floorTiles, cityWindow, desk, glow, vignette } from '../../../engine/draw.js';
-```
+> El contrato del rediseño (paquetes, núcleo de ascensor y escalera, zonas de la Redacción, nombres visibles
+> —«Despachos», nunca «Pajarera»—, puesta en escena de los PNJ, reglas de texto y de estados) sigue en
+> **`docs/GUIA_REDISENO.md`**; el kit común está en §6 de esta guía. Vista previa: `node tools/sala.mjs <sala>` y
+> `node tools/capturas-arte.mjs --solo=<sala>`.
 
 ## 0. Your file and the rules
 Each room is two files glued by ids (details: `docs/CONTENT_SCHEMA.md` §2):
@@ -33,7 +26,7 @@ Each room is two files glued by ids (details: `docs/CONTENT_SCHEMA.md` §2):
   logic file exactly (`buildRoom` warns, `node tools/check.mjs` fails). If the art needs a new hotspot, agree it with
   the room's writer (and mention it in your report).
 - Characters (`content/actors.js`) and inventory icons (`content/items.js`) are already finished and shared. You draw
-  rooms, props and the per-state looks of room objects.
+  rooms, props and the per-state looks of room objects (in the style of §2).
 - **Redesign:** during the redesign each package owns its rooms' logic AND art files (table in `docs/GUIA_REDISENO.md`
   §1); `content/lib/kit.js` and `content/lib/edificio.js` are shared (import them, don't edit them).
 
@@ -57,8 +50,8 @@ const layout = {
   teodoro_cuerpodoce: { at: [112, 104, 'down'], walkTo: [132, 114], face: 'left' },
   gervasio_acta: { at: [84, 106, 'right'], positions: { preside: { at: [84, 106, 'right'] }, rincon: { at: [296, 110, 'left'] } } },
 };
-export default {
-  room: '<id>', width: 320,                 // pecera: 800 (scrolls)
+const ART = {
+  room: '<id>', width: 320,                 // pecera: 1270 (scrolls)
   scale: { yFar: 100, far: 0.86, yNear: 142, near: 1.0 },
   walkboxes: [{ id: 'suelo', poly: [...] }],
   entries: { office: [28, 118, 'right'] },  // one per room you can come FROM, named after it
@@ -66,13 +59,12 @@ export default {
   draw(g, view, t) {}, animate(g, view, t) {}, foreground(g, view, t) {}, overlay(g, view, t) {},
   dynamic: false,                           // true if draw/foreground read flags
 };
+export default xxxLimpia(ART, { W, FL, … });   // the PAINTING lives in lib-<sala>-limpia.js (§3)
 ```
 - Hotspots that are just part of the painted background need only `rect`/`poly` + `walkTo` + `face`.
 - A drawing that changes with the story goes in `sprites` (by object state) or reads `view.flag(...)` in a `draw`.
   Flags you may read are the ones in `content/flags.js` (e.g. `cms_vivo` → the metrics screen goes dark). If the
   static `draw` reads flags, set `dynamic: true`.
-- The stubs call `drawPlaceholderRoom` / `drawLayoutPlaceholders` (from `content/lib/room.js`): replace the whole
-  `draw` with your painting. The dashed boxes are only a guide to where the writer expects each hotspot.
 - NPC positions: the people are drawn by the engine; you only give `at` (feet, direction) and, if the writer uses
   named positions (`pos`), the `positions` map. Gertrudis (coffee machine) and the cardboard Lector Medio are actors too:
   place them with `at` like a person (their feet = the base of the machine / the cut-out).
@@ -87,194 +79,113 @@ export default {
 ## 1. Canvas & coordinates
 - Screen 320×200. The room viewport is **320×144** (y 0–143). Rooms can be wider (`width`), the camera scrolls.
 - All helpers take **room coordinates**, integers, top-left origin. They use `fillRect` only — no anti-aliasing.
-- `draw(g)` of a room is painted **once** into a cached layer → you can afford per-pixel loops there
-  (a full 640×144 dithered gradient costs a few ms). Things drawn every frame (`animate`, object `draw` without
-  `cache: true`) should stay small.
+- `draw(g)` of a room is painted **once** into a cached layer. Things drawn every frame (`animate`, object `draw`
+  without `cache: true`) should stay small.
 
-## 2. Palette (`PAL`)
-Each entry is a ramp **dark → light**. Pick 3–5 ramps per room and stick to them; use `ink` for the darkest
-accents and `shadow` for dithered shadows.
-
-| ramp | use | | ramp | use |
-|---|---|---|---|---|
-| `ink[0..3]` | near-black, outlines, deep shadow | | `night[0..7]` | night sky, cool shadows, blue light |
-| `dusk[0..7]` | sunset sky, warm purple→orange | | `wood[0..7]` | furniture, floors, panelling |
-| `green[0..7]` | institutional walls | | `teal[0..7]` | glass, tiles, cold accents |
-| `paper[0..7]` | paper, beige plastic, plaster | | `metal[0..7]` | steel, greys, cabinets |
-| `red[0..6]` | brick, red plastic, carpets | | `leaf[0..7]` | plants |
-| `skin[0..6]` | reference skin tones | | `gold[0..6]` | brass, lamps, lit windows |
-| `crt[0..6]` | green monitor text | | `blue[0..7]` | blue objects, day sky |
-| `purple[0..6]` | wallpaper, night buildings | | `black`, `white`, `light`, `shadow` | singles |
-
-Colour utilities: `mix(a, b, t)`, `shade(hex, amt)` (amt < 0 darkens towards cool purple, > 0 lightens towards warm
-light — the house lighting model), `ramp3(hex)` → `[dark, base, light]`, `hexToRgb`, `rgbToHex`.
-
-## 3. Lighting & perspective conventions
-- **Light comes from the upper left** (window/ceiling). Light edges: top and left; dark edges: bottom and right.
-  `bevel()` and the paper doll follow this.
-- **Floor line** (wall meets floor) around **y = 92–100**. Ceiling strip y 0–16. Wainscot/panelling ~y 68–96.
-- Floors use a **vanishing point** at the room centre, above the wall (`vpy` 10–30): `floorTiles`, `floorPlanks`.
-  For side walls (office rooms) draw trapezoids with `poly()` from the screen edge to the back-wall corners.
-- Walkboxes start 3–6 px below the floor line so feet never overlap the wall. Typical `scale`:
-  `{ yFar: 100, far: 0.85, yNear: 142, near: 1.0 }` (a doll is ~55 px tall at 1.0).
-- **Darkness over a room with people in it** (Act III penumbra, a blackout): use the art key `penumbra(view, t)`, never
-  an `overlay` that paints over the actors (they would turn into «holograms», audit #1). The engine darkens the room
-  except the spots and keeps the actors at 22 % of the darkness (layout `luz: 1` = not at all). §10.2.
-- Shadows: `shadowEllipse` under every free-standing prop and character (the engine does characters).
-  Darken where walls meet floors (`ditherOverlay(..., PAL.ink[0], 0.4)` on a 3–4 px strip) and the room edges
-  (`vignette`). Light: `glow` for lamps/windows (banded translucent, smooth), `lightCone` for spotlights;
-  use dithered `lightPool` only for small, crunchy highlights.
-- Text in the art (signs, mastheads) uses the game font through `label()` / `signPlate()`; keep it short and
-  original (no real brands or logos).
-
-## 4. Helper catalogue (`engine/draw.js`)
-
-### Primitives
-| helper | description |
+## 2. El estilo
+### 2.1 Reglas
+| | regla |
 |---|---|
-| `px(g, x, y, c)` | one pixel |
-| `rect(g, x, y, w, h, c)` / `hline(g, x, y, w, c)` / `vline(g, x, y, h, c)` | filled rect / lines |
-| `frameRect(g, x, y, w, h, c)` | 1 px outline |
-| `line(g, x0, y0, x1, y1, c, thick = 1)` | Bresenham line |
-| `poly(g, pts, fill)` | scanline polygon; `fill` = colour or `(x, y) => colour \| null` |
-| `ellipse(g, cx, cy, rx, ry, fill)` | filled ellipse; `fill` may be `(x, y, d) => colour` (d = 0 centre … 1 edge) |
-| `paint(g, x, y, w, h, fn)` | per-pixel fill with `fn(x, y) → colour \| null` (null = leave) |
-| `bevel(g, x, y, w, h, base, light?, dark?)` | box with lit top/left and dark bottom/right edges |
-| `label(g, text, x, y, colour, opts)` | text with the game font, no outline (`opts.outline`, `bold`, `align`, `scale`) |
-| `measureText(text)` | width in px |
+| **fondo** | planos de color LISO: un tono por superficie y UNA franja de sombra (bajo el techo, al pie de la pared). Nada de `ditherPick`, `gradV`, `noise`, `glow`, `lightCone`, `vignette`, `fadeRows` ni `shadowEllipse` con trama. |
+| **paleta** | corta y saturada por sala: 2-3 colores de arquitectura + 3-4 acentos. Ninguna pared o suelo VERDE vivo: el verde es de Bruno (debe recortarse sobre todo). |
+| **patrón** | como mucho UNO grande por sala (juntas de tabla, baldosa grande, azulejo de 8 px). |
+| **objetos** | pocos y GRANDES. Se quita el atrezo **mudo**; **nunca** un objeto con hotspot ni algo que un diálogo o un «Mirar» describe (búscalo en `content/rooms/<sala>.js` y en `docs/GUION.md`). La Navidad (espumillón, bola, roscón en su caja) se queda donde la mencione el guion. |
+| **contorno** | 1 px oscuro (`L.ink`) en todo lo que se toca (`caja()`, `polyC()`); la arquitectura no lo lleva. Sustituye al `kit.cantoVivo`. |
+| **sombra** | un solo tono (`caja(…, sombra)`: abajo y a la derecha); sombra de contacto = `sombra()` (elipse lisa translúcida). |
+| **rótulos** | solo los que el juego necesita: placas de destino (`placaSala`), rótulos de zona (`rotuloZona`) y los carteles que un «Mirar» lee (`kit.texto` / `kit.micro`). Fuera felpudos con «BIENVENIDO», carteles redundantes, etc. |
+| **personajes** | silueta y color dominante propios (tabla §5); contorno oscuro (lo pone `getFrame`); sombra plana (la pone el motor). |
 
-### Dithering & gradients
-| helper | description |
+## 3. Cómo se estructura una sala (en código)
+Cada sala son dos ficheros de arte: la GEOMETRÍA y el DIBUJO.
+1. `content/rooms/art/<sala>.art.js`: geometría pura (`const ART = { room, width, scale, walkboxes, entries, layout,
+   penumbra… }` con hotspots, `walkTo`, `zy`, `layer`, `positions` y constantes que comparten dibujo y layout) y, al
+   final, `export default xxxLimpia(ART, { W, FL, … })`. También exporta las piezas que usan las escenas (planos
+   detalle, objetos en la mano).
+2. `content/rooms/art/lib-<sala>-limpia.js` exporta `xxxLimpia(art, G)`: recibe la geometría y devuelve
+   `{ ...art, layout, draw, foreground, animate, overlay }`.
+3. **El layout NO se redefine**: se copia `art.layout` y solo se añade el dibujo de las entradas que pintan
+   (`{ ...Lo[id], draw }` o `sprites` por estado, con los MISMOS estados que la lógica). En salas con dibujo corrido
+   (pecera: `D`, `D2`), envuelve el dibujo con el mismo desplazamiento (`corrido`).
+4. Piezas comunes en `content/rooms/art/lib-limpio.js`: `L` (tinta y materiales), `caja`, `polyC`, `plano`, `sombra`,
+   `techo`, `pared`, `suelo` (con juntas en perspectiva), `ventana`, `puertaAbierta`, `nucleo` (escaleras y ascensor de
+   `edificio.js`, sin trama), `mesa`, `silla`, `ordenador`, `planta`, `cartel`, `posit`, `rosconCaja`, `espumillon`,
+   `bola`, `placa`/`placaSala`/`rotuloZona`/`umbral` (los del kit, sin trama; registran su caja para la auditoría).
+5. Comprueba: `node tools/sala.mjs <sala>` (todos los actos, depuración, «ver hotspots» y el informe de PNJ →
+   `tools/shots/sala/<sala>/`), `node tools/capturas-arte.mjs --solo=<sala>` (la sala entera en sus estados →
+   `tools/shots/final-<sala>.png`), `node tools/test-arte.mjs` y `node tools/walkthrough.mjs`. Mira las capturas con
+   ojo crítico: ¿se entiende en un segundo?, ¿lo usable se ve?, ¿ha quedado vacío en vez de limpio?, ¿el personaje
+   destaca sobre el fondo?
+
+## 4. Paleta
+Tinta `#1c120e` · papel `#f3ead0` / `#cdbf9a` · madera `#8c5631` / `#623a1f` / `#a86c3e` · metal `#9a9ca4` / `#6a6c74` ·
+rojo `#cc2c20` / `#8a1a14` · latón `#e2b444` / `#a37e1e` · pantalla `#1e3a5c` / `#8ec4ff` · hoja `#3a8a46` / `#24602e`.
+Cada sala elige su arquitectura: Redacción de papel ocre `#c29a58` + zócalo verde oscuro + tablas; Vestíbulo mármol
+crema `#d4cab4` + pizarra + nogal + moqueta roja; Vending amarillo pálido `#e6d88c` + azulejo blanco + linóleo; Redacción
+un color de pared por departamento (Web `#2f7a74`, Economía `#3e6478`, Infografía `#8a7050`, Desarrollo `#4a4070`,
+Diseño `#d8d8d0`, bisagra de papel `#6e4c2e`, vestíbulo de planta `#5a6072`).
+Mesón: cal crema `#ecdfc0` + zócalo de azulejo blanco con cenefa azul + barro cocido `#a85a3a`; Despachos: nogal
+`#6a4630` con junquillo de latón + parqué miel `#b07a48`; Administración: salvia pálida `#cdd3b6` + zócalo pizarra +
+terrazo crema en baldosa grande, moqueta granate en Controlling; Eventos: ciruela claro `#6a4a86` + moqueta azul `#2e3a6a` (un salón de actos, no una cueva).
+
+## 5. Personajes (`content/actors.js`, generador `engine/muneco-limpio.js`)
+| personaje | silueta | color dominante |
+|---|---|---|
+| Bruno | flaco, remolino enorme, mochila, acreditación | **parka** cerrada **verde vivo** `#2ec44a` (el del cartel del título): cuello alzado, cremallera, mangas separadas del cuerpo (`parka: true`); en el epílogo, la bufanda del Ibex **roja** con rayas verdes |
+| Celestino | bajo y redondo, gorra de plato, bigote, charreteras | uniforme **azul marino** con dorados; bufanda del Ibex **roja** con rayas verdes |
+| Yoli | menuda, coleta disparada con mechón rosa, gafas de pasta | abrigo **rosa fucsia** |
+| Teodoro | bajo y ancho, calvo, visera verde | manta **roja** de cuadros grandes |
+| Aurora | bajita, moño alto con el boli rojo, gafas de leer, mitones | chaqueta **morada** |
+| Gervasio | el más ancho, barriga, cortinilla, nariz grande | abrigo **mostaza** |
+| Begoña | cardado en bola pelirrojo, gafas rojas, manguitos, sellos | abrigo **azul aciano lavanda** `#9a86ec` (lejos del celeste de Brais) |
+| Pilar | atlética, cascos con micro, mazo de acreditaciones | **negro** técnico con cordones amarillos |
+| Maripaz | melena rubia cardada el doble de ancha, mazo | traje **naranja** (sin abrigo) |
+| Eutimio | grande, barbaza hasta el pecho, gafas con celo | camiseta **blanca** de manga corta |
+| Íñigo | el más alto y estrecho, tupé, zapatillas blancas | traje **azul eléctrico** |
+| Brais | flaco y caído, greñas, ojeras, cascos al cuello; piel pálida (sin verde) | sudadera **celeste** |
+| Ramírez | ancho, calvo con bigote y gafas | americana **rosa salmón** `#f0968a` (las páginas de Bolsa; la chaqueta **beige** de la trama es la de su silla, la que se pone Bruno o el Lector Medio) |
+| Leoncio | mediano, delantal de dibujante con manchas | delantal **turquesa** |
+| Anselmo | cuadrado: chaleco acolchado muy ancho, cinta al cinto | chaleco **gris** sobre camisa **teja** |
+| Evaristo | delgado, canas con raya, lupa al cuello, lápiz | chaqueta de punto **vainilla** |
+| Valentín (cameo mudo) | el segundo más alto, gafas redondas, cascos blancos | americana **granate** |
+| Fermín / Rogelio / Jacinto | barba corta / bajo y estrecho / alto con barriga, canas cortas, gafas y corbata roja | abrigo **marrón** / gabardina **caqui** / abrigo **azul petróleo** |
+| DEV 1-3 (fondo de pecera) | tres espaldas iguales, capucha caída y cascos | sudadera **carbón** (casi negra) con capucha |
+Gertrudis y el Lector Medio, a mano en planos (cromo liso; cartón con canto blanco y gorro de Papá Noel). Retratos del
+móvil de Evaristo y la abuela, en planos (`retrato*Limpio`); el resto de retratos y las cabezas del marcador del duelo
+salen del sprite (`sprite.cabeza`: dónde está la cara en el lienzo). Tadeo, Custodia (manos en su ventanilla), el coro y
+Herminia (un objeto) no tienen muñeco.
+
+Cada `doll` de `content/actors.js` es el diseño de su muñeco; `actors.js` genera el sprite (`def.sprite`) y el de cada
+variante (`{ ...doll, ...variante.doll }`). Contrato del sprite: `w, h, ox, oy, headY, hipY, legLen, handY, handX`,
+`anims` idle/walk/talk/reach, `dirs` down/up/right y `cabeza` (`duelo`: la cara 12×10 del marcador; `movil`: 24×18 para
+el retrato del móvil). Altura a escala 1: unos 60-70 px con la cabeza grande; deja libres los ~45 px de arriba
+(bocadillos y la ventana del duelo). Hoja de contactos: `node tools/actors.mjs`; el reparto en filas:
+`node tools/capturas-arte.mjs --solo=reparto`. Cada personaje con nombre debe tener un color dominante distinto
+(`tools/test-arte.mjs` lo mide: ΔE ≥ 20 entre cualquier par).
+
+## 6. Planos detalle, insertos, iconos y pantallas
+Mismo estilo que las salas: planos lisos con contorno oscuro y una sombra, sin `gradV`/`ditherOverlay`/`glow`.
+- Planos detalle (`api.detalle({ draw })`, `engine/detalle.js`): el dibujo recibe el marco en coordenadas de pantalla.
+  Los de cada sala se exportan desde su `*.art.js` (Mesón: foto, menú, haba; Sistemas: regletero, Brais, la Redacción
+  a oscuras; Comercial: portada, anuncio, página 7…). Hoja de todos: `node tools/capturas-arte.mjs --solo=insertos`.
+- Iconos del inventario (`content/items.js`, 28×18): colores planos; el contorno lo añade el motor.
+- Retratos del móvil: los de quien no está en ninguna sala, en `content/lib/retratos.js`; el resto se recortan del
+  sprite (`cabeza.movil`).
+- Fuera de esta guía (no se tocan): la pantalla de título (`content/titulo.js`) y los créditos finales.
+
+## 7. Kit común (`content/lib/kit.js`) y piezas (`content/rooms/art/lib-limpio.js`)
+| | qué |
 |---|---|
-| `bayer(x, y)` | 4×4 ordered-dither threshold (0..1) at an absolute pixel |
-| `ditherPick(x, y, ramp, t)` | colour from `ramp` at position t∈[0,1] with dithering between steps — the core of every gradient |
-| `dither(g, x, y, w, h, c1, c2, t)` | two-colour pattern; t = share of c2 |
-| `ditherOverlay(g, x, y, w, h, c, t)` | sprinkle `c` over existing pixels at density t (dithered shadows) |
-| `gradV(g, x, y, w, h, ramp, reverse?)` / `gradH(...)` | dithered vertical / horizontal gradient across a ramp |
-| `noise(g, x, y, w, h, c, density, seed)` | deterministic speckle (plaster, carpet, grain) |
-| `glaze(g, x, y, w, h, c, alpha)` | translucent rectangle (smooth tint) |
-| `glow(g, cx, cy, rx, ry, c, alpha, bands = 5)` | banded translucent light blob (lamps, windows, halos) |
-| `lightPool(g, cx, cy, rx, ry, c, strength)` | dithered light ellipse |
-| `lightCone(g, x, y, topW, bottomW, h, c, strength)` | banded light cone (lamps) |
-| `shadowEllipse(g, cx, cy, rx, ry, strength)` | dithered contact shadow |
-| `fadeRows(g, x, y, w, h, c, alphaTop, alphaBottom, bands)` | smooth banded vertical darkening |
-| `vignette(g, w, h, strength, c, x0, y0)` | banded darkening of the borders |
-| `rng(seed)` / `hash2(x, y, seed)` | deterministic randomness (same picture every time) |
+| `kit.PLANTA`, `kit.DEPTO`, `kit.INK`, `kit.PAPEL` | código de color: banda de placa por planta y acento por departamento |
+| `kit.micro`, `kit.microW`, `kit.microLineas` | microfuente 3×5 (4 px por carácter, tildes y Ñ; sin «¿¡») |
+| `kit.texto(g, txt, x, y, w, h, { color, align, fuente })` | texto ENTERO sobre su soporte (fuente del juego si cabe, si no 3×5); si no cabe, lo apunta `kit.registro` y la auditoría falla |
+| `kit.placaW`, `kit.placaSalaW`, `kit.flechaPx`, `kit.miles` | medidas de las placas, flechas, cifras con punto de miles |
+| `kit.registro` | caja de cada placa/rótulo/texto: la auditoría comprueba que estén enteros y dentro de la sala |
+| `lib-limpio.js` | `L` (tinta y materiales), `caja`, `polyC`, `plano`, `sombra`, `techo`, `pared`, `suelo`, `ventana`, `puertaAbierta`, `nucleo` (escaleras y ascensor), `mesa`, `planta`, `cartel`, `rosconCaja`, `espumillon`, `bola`, `placa`/`placaSala`/`rotuloZona`/`umbral` |
 
-### Architecture
-| helper | description |
-|---|---|
-| `wall(g, x, y, w, h, ramp, { topDark, grain, seed })` | painted plaster wall (gradient + grain) |
-| `wainscot(g, x, y, w, h, ramp = PAL.wood, { panel })` | wooden panelling with rail |
-| `baseboard(g, x, y, w, h = 4, ramp)` | skirting board |
-| `ceiling(g, x, y, w, h, { ramp, spacing, offset, lampW, on })` | ceiling strip with fluorescent fixtures |
-| `fluorescent(g, x, y, w, on)` | one tube fixture |
-| `floorTiles(g, { x, y, w, h, vpx, vpy, tile, rowPx, colors:[a,b], colors3, grout, far, fade })` | perspective checker/linoleum |
-| `floorPlanks(g, { x, y, w, h, vpx, vpy, plank, ramp, seed, far, fade })` | perspective wooden floor |
-| `rug(g, [tl, tr, br, bl], ramp, { border })` | carpet as a perspective quad |
-| `cityWindow(g, x, y, w, h, { sky: 'dusk'\|'night'\|'day', seed, city, blinds, blindsDown, mullions, frame })` | window with skyline, lit windows, reflections, frame and sill |
-| `door(g, x, y, w, h, { ramp, frame, glass, glassRamp, sign, signColor, knob: 'left'\|'right', open, inside })` | panelled door, optional frosted glass with text, or open (dark) |
-| `signPlate(g, x, y, text, { ramp, color })` | small bevelled sign; returns width |
+Ejemplo completo (núcleo, zonas, placas, mesa con walkbox en U, PNJ sentado y tras la mesa, penumbra):
+`tools/demo-rediseno.js`; plantilla: `content/rooms/art/_plantilla.art.js`.
 
-### Furniture & props
-| helper | description |
-|---|---|
-| `desk(g, x, y, w, h, { ramp, depth, drawers, drawersBoth, kneeHole })` | desk seen front-above; returns `{ topY }` |
-| `monitor(g, x, y, { on, screen: 'text'\|'blue', t, w, h, keyboard, kbdX, cursor })` | beige CRT + keyboard (pass `t` for the blinking cursor) |
-| `deskLamp(g, x, y, { color, on })` | returns `{ lx, ly }` (bulb position for `lightCone`) |
-| `telephone(g, x, y, { color, ringing })` | |
-| `mug(g, x, y, { color, full, logo })` | |
-| `papers(g, x, y, w, { n, seed })` | scattered sheets |
-| `newspaperStack(g, x, y, w, n)` / `newspaperPage(g, x, y, w, h, { seed, accent })` | stacks / a tiny front page |
-| `framed(g, x, y, w, h, inner(g, x, y, w, h), { ramp })` | picture frame with drop shadow |
-| `bookshelf(g, x, y, w, h, { ramp, seed, shelves })` | random books |
-| `filingCabinet(g, x, y, w, h, { ramp, drawers, open })` | `open` = drawer index pulled out |
-| `corkboard(g, x, y, w, h, { seed, notes })` | pinned notes |
-| `wallClock(g, cx, cy, r, timeHours)` | |
-| `plant(g, x, y, { size, seed, leaves, potW, leaf, pot })` | potted plant (x, y = bottom centre of pot) |
-| `officeChair(g, x, y, { color, back })` | |
-| `trashBin(g, x, y, { w, h, full })` | wire bin |
-| `extinguisher(g, x, y)` / `waterCooler(g, x, y)` | |
-
-Write new reusable props in your own art file; if several rooms need them, propose (in your report) moving them
-into `engine/draw.js`. Gertrudis' chrome and the cut-out Lector Medio in `content/actors.js` are examples of
-`defineSprite` / paper-doll drawing with these helpers.
-
-## 5. Recipe: a room in 10 steps
-1. Ceiling strip (`gradV` dark ramp + `fluorescent`s) y 0–16.
-2. Back wall (`wall`) with a lighter top; optional `wainscot` + `baseboard` along the floor line.
-3. Floor (`floorTiles` / `floorPlanks` / `rug`) from the floor line to 144; vanishing point centred.
-4. Side walls (offices) as `poly` trapezoids with `ditherPick` gradients.
-5. Big shapes: windows, doors, shelves, cabinets. Then medium props: frames, boards, plants.
-6. Small clutter: papers, mugs, cables, stickers (3–6 px details sell the scene).
-7. Contact shadows under everything that touches the floor; dark strip at the wall/floor seam.
-8. Light: `glow` under lamps/windows, then `vignette(g, width, 144, 0.4–0.7)`.
-9. Interactive or state-dependent things go into **layout entries** with `sprites` per state or `draw` (`cache: true` if static).
-10. Occluders in front of actors (pillars, desk fronts, plants) → `foreground` (always on top) or objects with
-    `layer: 'sorted'` and a `zy` baseline (sorted with the actors' feet).
-
-## 6. Characters
-The cast is finished (`content/actors.js`, shared): paper dolls with signature silhouettes and colours, plus custom
-sprites for Gertrudis and the cardboard Lector Medio. Review them with `node tools/actors.mjs` (→ `tools/shots/actores.png`).
-Typical sizes at scale 1: ~55 px tall; plan furniture so a person at the back (scale ≈0.86) and at the front (≈1.0)
-looks plausible next to desks and doors. Leave the top ~45 px of the view readable: speech balloons and the duel's
-mail window («Responder a todos», y 2–47) are drawn there.
-
-## 7. Item icons
-Icons are in `content/items.js` (shared, finished): `icon(g, 0, 0)` draws inside **28×18**; a dark outline is added
-automatically.
-
-## 8. Previewing & screenshots
-- Browser: `node tools/serve.mjs 8080`, then `http://localhost:8080/?room=<id>` (add `&debug=1` for walkboxes, hotspots
-  with ids, coordinates under the mouse; `&entry=<entry>` to choose where Bruno appears). In the debug console:
-  `flag cms_vivo true` to see a state, `goto <room> [entry]`.
-- Headless: `node tools/shot.mjs <roomId> [entry] [--debug] [--x=<roomX>] [--scale=3]` → `tools/shots/room-<roomId>.png`
-  (`--x` moves Bruno/camera along wide rooms such as `pecera`). It prints content errors and logic/art id mismatches
-  (exit 1 if any).
-- `node tools/check.mjs` must say `CHECK: OK`; `node tools/smoke.mjs` screenshots every room (`tools/shots/sala-<id>.png`).
-- **`node tools/sala.mjs <sala>`** (redesign): the room in every act state (clean, debug with walkboxes / hotspots /
-  talk-spot diamonds / the y = 45 balloon line, and «ver hotspots»), panorama of wide rooms, a contact sheet and the
-  NPC visibility report → `tools/shots/sala/<sala>/`. `node tools/test-all.mjs --sala=<sala>` runs every test that
-  concerns your room in parallel.
-
-## 9. Guía para artistas de fondo (checklist)
-1. Lee la descripción del fondo de tu sala en la biblia §3 (y las columnas Mirar: dicen qué debe verse) y la tabla
-   «Estados por acto» de §3.0 (quién está y qué cambia).
-2. Edita **solo** `content/rooms/art/<sala>.art.js`. No cambies ids ni añadas/quites claves de `layout` sin el autor de
-   la lógica; nada de archivos compartidos (§0).
-3. Sustituye `draw` por tu fondo (receta §5). Paleta coherente (3–5 rampas), luz desde arriba a la izquierda, línea de
-   suelo y≈92–100, viñeta. Textos en carteles con la fuente del juego (cortos, sin marcas reales: el periódico es
-   elContable.es y las empresas son las inventadas de la biblia §0).
-4. Ajusta cada entrada de `layout` a tu dibujo: `rect`/`poly` generoso (≥ 8×8), `walkTo` dentro del suelo y `face`.
-   Los objetos que cambian (fax sin/con papel, silla con/sin chaqueta, pantalla encendida/apagada, puerta OCUPADO…)
-   van con `sprites` por estado o con `draw` que lee `view.flag(...)` — pregunta al autor los nombres de los estados.
-5. PNJ: `at` (pies) donde la biblia los sitúa; `walkTo` para hablarles; `positions` si el autor usa varias.
-6. `walkboxes` que no metan los pies en muebles; `entries` con una por cada sala vecina (§3.0, nombradas como esa sala);
-   `scale` para que un personaje al fondo mida ≈0,85 y delante ≈1,0. `pecera` mide 800 de ancho (640 + la zona de Diseño y Producto con el ascensor).
-7. Oclusores (columnas, mostradores, plantas) en `foreground` o como entradas con `layer: 'sorted'` y `zy`.
-8. Comprueba: `node tools/shot.mjs <sala> --debug` (y sin `--debug`), `node tools/check.mjs` sin errores, sin errores de
-   consola; la sala se lee a 1× (prueba del guiño); nada importante bajo los 45 px superiores.
-9. Si necesitas un helper en `engine/draw.js` o un cambio en el motor: escríbelo en tu archivo o descríbelo en tu informe.
-
-## 10. Rediseño: kit común y motor (resumen; el contrato completo está en `docs/GUIA_REDISENO.md`)
-
-### 10.1 Kit (`content/lib/kit.js`, compartido) — `import * as kit from '../../lib/kit.js';`
-| helper | qué pinta |
-|---|---|
-| `kit.PLANTA`, `kit.DEPTO` | código de color: banda de placa por planta (P−1 azul, P0 verde, P1 verde agua, P2 lila) y acento por departamento (`c`, rampa `suelo`) |
-| `kit.micro(g, txt, x, y, c, { align, sombra })`, `kit.microW`, `kit.microLineas` | microfuente 3×5 canónica (4 px por carácter, tildes y Ñ; sin «¿¡»). Sustituye a las tres copias de `lib-oficina.js`, `lib-vestibulo-micro.js`, `lib-catacumba-util.js` (que siguen funcionando) |
-| `kit.texto(g, txt, x, y, w, h, { color, align, fuente })`, `kit.cabe(txt, w, h)` | texto ENTERO sobre su soporte: fuente del juego si cabe, si no 3×5 partido por palabras; si no cabe ni así lo apunta en `kit.registro.problemas` (la auditoría falla) |
-| `kit.placa(g, x, y, txt, { planta, flecha: '<' '>' '^' 'v', sub, depto })`, `kit.placaSala(g, x, y, roomId, { flecha })` | LA placa de destino del edificio (13 px; 19 con `sub`); `placaSala` usa el nombre llano de `content/lib/edificio.js` (`pajarera` → «DESPACHOS»); una placa por acceso, todas a la misma altura, nunca apiladas (vestíbulo de planta de la Redacción, `docs/GUIA_REDISENO.md` §6) |
-| `kit.rotuloDepto(g, x, y, depto, { texto, colgado })`, `kit.rotuloZona(g, cx, y, depto)` | rótulo de departamento colgado del techo (filete de color arriba), centrado en su zona |
-| `kit.umbral(g, x, y, w, h, color)`, `kit.marcoPuerta(g, x, y, w, h)`, `kit.huecoAbierto(...)`, `kit.peldanos(g, x, yBase, w, 'baja' \| 'sube')` | felpudo del color del destino, marco metálico común (la hoja la pintas tú), puerta abierta, tres peldaños de medio nivel (Vending ↔ Catacumba) |
-| `kit.ascensor(g, x, y, w, h, planta)`, `kit.escalera(g, x, y, w, h, 'sube' \| 'baja')`, **`kit.nucleo(g, room, FL)`** | el núcleo completo e idéntico en las 4 plantas (devuelve la geometría `nucleoGeom` para `layout` y `entries`) |
-| `kit.zonaSuelo(g, x0, x1, FL, depto, { vpx, vpy, borde })`, `kit.sueloZona(g, quad, ramp)`, `kit.filete(g, x0, x1, y, depto)`, `kit.pilastra(g, x, yTop, FL)`, `kit.mampara(...)` | las cuatro capas que delimitan una zona: suelo con canto de goma, filete de pared, pilastra en el cambio, mampara baja |
-| `kit.cantoVivo(g, x, y, w, h)` | el lenguaje de lo interactivo: 1 px de luz cálida arriba-izquierda + 2 px de sombra de contacto (lo decorado no lo lleva) |
-| `kit.registro` | caja de cada placa/rótulo/texto pintado: la auditoría comprueba que estén enteros y dentro de la sala |
-
-Ejemplo completo (núcleo, zonas, placas, mesa con walkbox en U, PNJ sentado y tras la mesa, penumbra): `tools/demo-rediseno.js`.
-
-### 10.2 Motor
+## 8. Motor (lo que el arte puede pedir)
 | qué | en el arte | notas |
 |---|---|---|
 | pose sentada | NPC `at: [x, y, dir], pose: 'sentado' \| 'tras_mesa'` (también en `positions`) | `y` = pies en el suelo; `tras_mesa` = de la cadera arriba, el mueble delante tapa el resto (objeto `layer: 'sorted'` con `zy` mayor, o `foreground`) |
@@ -284,3 +195,22 @@ Ejemplo completo (núcleo, zonas, placas, mesa con walkbox en U, PNJ sentado y t
 | ver hotspots | — (automático) | lo interactivo debe verse sin él; con él, se resalta con el canto vivo y el nombre; los rótulos no se pisan (se apartan y llevan línea guía) |
 | tamaño mínimo | — (automático: 12×10 ratón, 16×12 táctil) | aun así, dibuja lo interactivo ≥ 12×10 (regla R1 de la auditoría) |
 | `rediseno: true` | en el `export default` del arte | activa las reglas estrictas de la auditoría para tu sala |
+
+## 9. Vista previa, capturas y pruebas
+- Navegador: `node tools/serve.mjs 8080` → `http://localhost:8080/?room=<id>` (`&debug=1`: walkboxes, hotspots e ids).
+- `node tools/sala.mjs <sala>`: la sala en todos los actos (limpia, depuración y «ver hotspots») y el informe de PNJ.
+- `node tools/capturas-arte.mjs [--solo=…]`: `tools/shots/final-*.png` (salas, reparto, duelo, móvil, clímax, epílogo,
+  insertos y la hoja `final-resumen.png`).
+- `node tools/test-arte.mjs`: todas las salas en todos sus estados sin errores, todo el reparto en todas sus
+  animaciones y variantes, ni rastro de tramado en los fondos y colores dominantes distintos.
+- `node tools/check.mjs` y `node tools/test-all.mjs --sala=<sala>` (todo lo que toca a tu sala).
+
+## 10. Lista de comprobación para artistas de fondo
+1. Lee la descripción de tu sala en la biblia §3 (y lo que dicen los «Mirar») y la tabla de estados por acto.
+2. Geometría en `<sala>.art.js`; dibujo en `lib-<sala>-limpia.js`. No cambies ids ni claves de `layout` sin el autor
+   de la lógica.
+3. Pinta en planos (§2): 2-3 colores de arquitectura + 3-4 acentos; nada de verde vivo en paredes y suelos; un patrón
+   grande como mucho; contorno oscuro solo en lo que se toca; carteles cortos, enteros y legibles.
+4. Lo interactivo ≥ 12×10 px y a la vista sin «ver hotspots»; lo que cambia con la historia, con `sprites` por estado.
+5. PNJ: `at` (pies), `walkTo` a un lado (≥ 24 px) y fondo que los recorte (cabeza y torso ≥ 80 % a la vista).
+6. Comprueba (§9) y mira las capturas a 1×: ¿se lee en un segundo?

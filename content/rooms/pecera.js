@@ -11,7 +11,8 @@
 //    → `paquete` (dos_ias_vista) → `anexionada` (infografia_integrada); en la 7.2 la escena pone `cinta_1` a mano; durante
 //    la anexión, estado explícito 'desenvuelta' / 'anexionada'. Pegatina «IA» junto a la de «INFOGRAFÍA» (no en paquete).
 //  - frontera_carrocero: solo recta; con `infografia_integrada`, marca de pegamento (E1.3.4).
-//  - pantalla_anselmo: DENEGADO · REVOCADO con `ruben_libre` (cambia sola en la salida en valor, E2 §2.6.4) · OK con integrada.
+//  - pantalla_anselmo: DENEGADO · REVOCADO con `posit_descopeado` (cambia sola en la salida en valor, E2 §2.6.4; [simplificación]
+//    antes con `ruben_libre`, que ahora pone Eutimio) · OK con integrada.
 //  - mesa_guardia (E2 §2.6.5): la mesa vacía donde estaba Nemesio, con la silla vacía y sus pósits de guardia.
 //  - [N3] arbol_navidad: luces encendidas (CMS colgado), apagadas con `cms_vivo` o con la pantalla 'negra'; estados de
 //    escena 'parpadea' y 'apagado' (la pista del CMS). [N11] cuadrante_guardias: por flags (acto_2_iniciado, ruben_libre,
@@ -25,7 +26,7 @@ import { talk, seq, PREFIX } from './pecera.voces.js';
 import { ascensorObjeto } from '../lib/ascensor.js';
 import { usarDirectorio, DIRECTORIO_COLOR, SIN_DESTINO } from '../lib/directorio.js';   // crítica 3 §9.8 · E6 E344: la línea del punto rojo, importada
 import { dialogoCustodia, objetosSecretaria, flagsSecretaria } from './pecera.secretaria.js';
-import { darTaper } from './cpd.js';                      // [integrador] el táper también vale con Rubén en la Redacción
+import { darTaper, RUBEN_DISCURSOS, RUBEN_TADEO } from './cpd.js';   // [integrador] el táper también vale con Rubén en la Redacción
 import { titulador } from './pecera.titulador.js';          // ENMIENDA E4 §3bis: el titulador de Yoli
 import { mirarHoja, limpiarOscuras } from './pecera.escenas.js';   // E4 S3: la hoja «lo más leído» · E5 §2.2: carga a oscuras
 
@@ -99,7 +100,8 @@ async function murmullo(api) {
 // ------------------------------------------------------------------ E5 §2.5.4: rotulador con el tablero (o el pósit)
 async function rotuladorEnTablero(api) {
   if (api.flag('posit_descopeado')) { await api.sayAs(A, 'Una columna nueva por noche. La siguiente, en la próxima versión.'); return; }
-  if (!api.flag('album_validado')) { await api.sayAs(A, 'Ni se te ocurra. De mi tablero se sale hecho o muerto.'); return; }
+  // [simplificación] escena opcional: con Brais ya fuera (el alta la cierra Eutimio); no hace falta enseñarle el álbum
+  if (!api.flag('ruben_libre')) { await api.sayAs(A, 'Ni se te ocurra. De mi tablero se sale hecho o muerto.'); return; }
   await api.walkTo('kanban');
   await columnas(api);
 }
@@ -133,6 +135,20 @@ async function portatilPieza(api) {
     await talk(api, [['H', 'pieza_opa · ya medida · sobran: 8 líneas · sin cambios'], [L, 'Medida dos veces, mismo resultado. Eso, en mi época, era un milagro.']]);
   }
 }
+
+// [simplificación] Brais en la ventana: R13 y R15, si no las aprendió en el armario (sin líneas nuevas)
+const RUBEN_VENTANA = {
+  actor: R, start: 'V0',
+  nodes: {
+    V0: {
+      options: [
+        { ...RUBEN_DISCURSOS, if: '!rep_13' },
+        { ...RUBEN_TADEO, if: '!rep_15' },
+        { id: 'adios', text: 'Ahora vuelvo.', exit: true, reply: 'Estoy esperando a que salga el sol. Me han dicho que existe.' },
+      ],
+    },
+  },
+};
 
 export default buildRoom({
   id: 'pecera',
@@ -393,7 +409,7 @@ export default buildRoom({
         await api.scene('pecera_opa_ab');                                                     // E4 S4 (una vez)
       },
       'usar:cafe': async (api) => api.say(['Tentador. Pero el teclado de al lado ya lo probó en 2017.', 'Sigue escribiendo en negrita.']),
-      'usar:pieza_opa': 'Ya está escrita. Ahora le faltan hueco, fuente y firma.',
+      'usar:pieza_opa': 'Ya está escrita. Ahora, a la Redacción de papel.',
       hablar: 'Le susurro "papel". Se le acelera el ventilador. Le ha dado miedo.',
       coger: 'Es de El Incontable. Lo pone una pegatina. Con mi nombre mal escrito.',
       cerrar: 'Lo cierro. Cuatro mil ciento doce piezas me miran desde el escritorio.',
@@ -424,7 +440,7 @@ export default buildRoom({
         api.give('sobre_azucar');
         api.setFlag('chaqueta_cogida', true);
         api.repaint();
-        await api.say('Del bolsillo cae un sobre de azúcar. Me lo quedo. Es casi un ticket de gasto.');
+        await api.say(['La descuelgo.', 'Del bolsillo cae un sobre de azúcar. Me lo quedo. Es casi un ticket de gasto.']);
       },
       usar: 'No me la pongo aún. Primero la descuelgo.',
       tirar: 'Tiro un poco. Cruje. Hace siete años que nadie la mueve.',
@@ -455,7 +471,7 @@ export default buildRoom({
       mirar: async (api) => {
         const n = api.inc('pecera_pantalla_anselmo_n');
         if (api.flag('infografia_integrada')) await api.say('"ACCESO CONCEDIDO: HERMINIA (DESARROLLO)". Lo de Infografía, tachado.');
-        else if (api.flag('ruben_libre')) await api.say('"ACCESO REVOCADO: TITULATOR 3000". La fecha está corregida a mano.');
+        else if (api.flag('posit_descopeado')) await api.say('"ACCESO REVOCADO: TITULATOR 3000". La fecha está corregida a mano.');   // [simplificación] (kanban)
         else if (api.flag('acto_2_iniciado') && n >= 2) {
           await api.say(n % 2 === 0 ? 'Un gráfico de Desarrollo en la sección de Infografía: un quesito que suma 130 %.' : '"Lectores por continente". Gana la Antártida, con un 40 %.');
         } else await api.say(['"ACCESO DENEGADO: HERMINIA (INFOGRAFÍA)".', 'Debajo: "ACCESO CONCEDIDO: TITULATOR 3000 (USUARIO INTERNO)".']);
@@ -517,7 +533,7 @@ export default buildRoom({
       tirar: 'Si tiro, se caen los pósits. Y Anselmo me pone en BLOQUEADO.',
       usar: async (api) => {
         // [P15] tanda 4: el rotulador llega siempre con el D1 (antes del Acto III): fuera la línea de Anselmo sin él
-        if (api.flag('album_validado') && !api.flag('posit_descopeado')) { await columnas(api); return; }
+        if (api.flag('ruben_libre') && !api.flag('posit_descopeado')) { await columnas(api); return; }   // [simplificación]
         await api.say('Me escribo un pósit: "Firmar en papel". Lo pego en POR HACER.');
       },
       'usar:rotulador_rojo': rotuladorEnTablero,
@@ -583,6 +599,8 @@ export default buildRoom({
         if (api.flag('herminia_de_alta') && !api.flag('cpd_ruben_oyo_alta') && api.once('pecera_ruben_herminia')) {
           await talk(api, [[R, '¿A ella le dieron el alta en cuarenta segundos?'], ['B', 'Es una herramienta.'], [R, 'Yo también. Pero sin pegatina.']]);
         }
+        // [simplificación] si aún le falta R13 o R15, las dos opciones del armario (cpd.js) y la despedida
+        if (!api.flag('rep_13') || !api.flag('rep_15')) { await api.dialog('ruben_ventana'); return; }
         await api.sayAs(R, 'Estoy esperando a que salga el sol. Me han dicho que existe.');
       },
       'dar:cafe': async (api) => api.sayAs(R, 'Gracias. Lo primero caliente que no es un servidor.'),
@@ -648,7 +666,7 @@ export default buildRoom({
       murmurs: null },
   ],
 
-  dialogs: { ...dialogos, custodia: dialogoCustodia },
+  dialogs: { ...dialogos, custodia: dialogoCustodia, ruben_ventana: RUBEN_VENTANA },
   scenes: escenas,
   // §5.14: el motor decide cuándo (60-120 s, máx. 3 por visita, nunca encima de otro texto); aquí, solo las líneas.
   ambientRules: { max: 3, every: [60000, 120000] },

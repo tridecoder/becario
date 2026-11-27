@@ -11,8 +11,8 @@
 import {
   PAL, rect, hline, vline, frameRect, px, line, poly, ellipse, paint, bevel, ditherOverlay, gradV, gradH,
   glow, lightCone, shadowEllipse, ditherPick, hash2, rng, fadeRows, vignette, cityWindow, wallClock, mix, shade, label,
-} from '../../../../engine/draw.js';
-import { tiny, tinyW, POSTIT, JACKETS, chairBack, blinds, rainOnGlass, rainyGlassStatic, cable } from '../../../../content/rooms/art/lib-oficina.js';
+} from '../lib/arte-viejo/draw.js';
+import { tiny, tinyW, POSTIT, JACKETS, chairBack, blinds, rainOnGlass, rainyGlassStatic, cable } from '../lib/arte-viejo/lib-oficina.js';
 import { placa, umbral, marcoPuerta, huecoAbierto, DEPTO, cantoVivo } from '../lib/kit.js';
 
 const W = 320, FL = 96;

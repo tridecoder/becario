@@ -89,6 +89,8 @@ async function playDuel(seq0) {
     if (!st.dialog && !st.pickItem) { await page.waitForTimeout(30); continue; }
     // E7 `aTiempo` (D3, sin modo rápido): el rival escribe a trozos; se espera a que acabe (contestar antes le corta)
     if (st.duel.phase === 'reply' && st.duel.escribiendo && esperas++ < 500) { guard--; await page.waitForTimeout(60); continue; }
+    // [simplificación] el aviso de réplicas antes del primer ataque: «Contestar igual.» (el recorrido no lo pide nunca)
+    if (st.duel.phase === 'aviso') { await G(() => __game.chooseDialog(0)); continue; }
     const want = seq[i];
     if (want === undefined) fail(`el duelo sigue tras las ${seq.length} jugadas previstas (fase ${st.duel.phase})`);
     if (st.duel.phase === 'reply') {
@@ -129,11 +131,11 @@ async function playDuel(seq0) {
 }
 /** Pierde el duelo abierto eligiendo siempre la floja (plan §7.5); en un remate, se retira del hilo. */
 async function loseDuel() {
-  for (let k = 0; k < 12; k++) {
+  for (let k = 0; k < 16; k++) {
     await G(() => __game.waitIdle());
     const st = await state();
     if (!st.duel) break;
-    if (st.duel.phase === 'reply' && st.dialog) await G(i => __game.chooseDialog(i), st.duel.weakIndex);
+    if ((st.duel.phase === 'reply' || st.duel.phase === 'aviso') && st.dialog) await G(i => __game.chooseDialog(i), st.duel.weakIndex);   // (aviso: «Contestar igual.»)
     else if (st.duel.phase === 'finisher' && st.dialog) await chooseByText('[Retirarse del hilo]');
     else await page.waitForTimeout(30);
   }
@@ -150,6 +152,9 @@ async function run(a) {
     const target = k === 'verbo' ? y : y;
     const item = k === 'verbo' ? null : x;
     if (item && !(await state()).inventory.includes(item)) fail(`${item} no está en el inventario`);
+    // el objetivo, en la sala (o en el inventario, o Bruno): si no, falla el paso sin pedirle al motor un objetivo que no está
+    const esta = await G(([t]) => t === 'bruno' || __game.state().inventory.includes(t) || __game.objects().some(o => o.id === t), [target]);
+    if (!esta) fail(`«${verb} ${item ? item + ' → ' : ''}${target}»: el objetivo no existe o no está en esta sala (${(await state()).room})`);
     const okv = await G(([v, t, i]) => __game.doVerb(v, t, i), [verb, target, item]);
     if (okv === false) fail(`«${verb} ${item ? item + ' → ' : ''}${target}»: el objetivo no existe o no está en esta sala (${(await state()).room})`);
     return;

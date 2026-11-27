@@ -54,3 +54,6 @@ export async function fundidoBlanco(api, ms = 900) {
 
 /** Contador de rotación local: suma 1 y devuelve el índice (0, 1, 2...) que toca. */
 export function rota(api, flag) { return api.inc(flag) - 1; }
+
+/** [simplificación] Maripaz ya no «firma» la página: la suelta. Dar la ficha con el hueco ya libre (Sala y Comercial). */
+export const YA_SOLTADA = 'Ya te la he soltado. Soltarla dos veces es un contrato de permanencia.';

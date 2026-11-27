@@ -233,6 +233,7 @@ async function fotoEnOrganigrama(api) {
   if (!api.flag('tarjeta_con_chicle')) {
     api.sfx('drop');
     await api.say('La pongo en la casilla. Se cae. Ni mi foto quiere estar en el organigrama.');
+    await api.say('Necesito algo que pegue.');
     return;
   }
   api.sfx('paper');

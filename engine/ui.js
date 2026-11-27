@@ -1,6 +1,6 @@
 // Verb panel, sentence line, inventory, dialog options, cursor.
-import { drawText, measure, wrap, LINE_H } from './font.js';
-import { rect, hline, vline, ditherOverlay, gradV, bayer } from './draw.js';
+import { drawText, measure, wrap } from './font.js';
+import { rect, hline, vline } from './draw.js';
 
 export const PANEL_Y = 144;
 export const LAYOUT = {
@@ -124,14 +124,15 @@ function panelBg(g) {
   if (!bgCache && typeof document !== 'undefined') {
     bgCache = document.createElement('canvas'); bgCache.width = 320; bgCache.height = 56;
     const c = bgCache.getContext('2d'); c.translate(0, -PANEL_Y);
-    gradV(c, 0, PANEL_Y, 320, 56, COL.bg);
-    hline(c, 0, PANEL_Y, 320, COL.border);
-    ditherOverlay(c, 0, PANEL_Y + 1, 320, 2, COL.border, 0.5);
+    panelPlano(c);
   }
   if (bgCache) { g.drawImage(bgCache, 0, PANEL_Y); return; }
-  gradV(g, 0, PANEL_Y, 320, 56, COL.bg);
-  hline(g, 0, PANEL_Y, 320, COL.border);
-  ditherOverlay(g, 0, PANEL_Y + 1, 320, 2, COL.border, 0.5);
+  panelPlano(g);
+}
+/** El fondo del panel de verbos: un plano liso con su filete arriba (sin degradado ni trama). */
+function panelPlano(g) {
+  rect(g, 0, PANEL_Y, 320, 56, COL.bg[1] || COL.bg[0]);
+  hline(g, 0, PANEL_Y, 320, COL.border); hline(g, 0, PANEL_Y + 1, 320, COL.bg[0]);
 }
 let panelCache = null;
 
@@ -366,5 +367,4 @@ export function drawCursor(game, g) {
   g.fillStyle = c;
   for (let i = 2; i <= 5; i++) { g.fillRect(x + i, y, 1, 1); g.fillRect(x - i, y, 1, 1); g.fillRect(x, y + i, 1, 1); g.fillRect(x, y - i, 1, 1); }
   g.fillRect(x, y, 1, 1);
-  void bayer;
 }

@@ -10,6 +10,7 @@ import { drawTitulo, MENU_Y, PIE_Y } from './titulo.js';
 import music from './music.js';
 import flags, { ADENDA_FLAGS } from './flags.js';
 import { RV_TADEO, correoPendienteEvaristo } from './lib/movil.js';
+import { cuentaReplicas } from './duelo.js';
 import { OBJETIVOS, SALUDOS, OTRA_VEZ, ABUELA_VIRAL, DESPEDIDA, horaMovil, actoActual, DONDE, FALTAN_REPLICAS } from './pistas.js';
 
 // ------------------------------------------------------------------ §8.2 respuestas por defecto (rotan en orden)
@@ -43,18 +44,13 @@ defaults['*'] = rotating('mirar');
 // ------------------------------------------------------------------ plan §8.5: la abuela, tres niveles por objetivo
 // Textos: content/pistas.js. Elección del objetivo y del nivel: engine/objetivos.js (api.objetivo.pista()). Nivel 3: la
 // abuela dice su línea y, AL COLGAR, Bruno traduce la acción en voz alta. Nunca dos llamadas idénticas seguidas.
-/** crítica 3 · N1: réplicas del mazo del duelo `id` que Bruno aún no sabe, en el orden del mazo (flags `rep_XX`). */
-function replicasQueFaltan(api, id) {
-  const D = api.game.content.duels, opp = id && D.opponents && D.opponents[id];
-  if (!opp) return [];
-  const flagDe = new Map((D.pairs || []).map(p => [p.id, p.flag]));
-  const deck = (opp.deck || []).map(pid => flagDe.get(pid)).filter(Boolean);
-  // [bloqueos] solo faltan si no llegan para ganar: el duelo pide tantas réplicas como el último remate (engine/duel.js
-  // `target`); con esas, las demás del mazo sobran (D3 y D4 tienen más cartas de las que hacen falta)
-  const fins = (opp.finishers || []).map(f => f.atScore || 0);
-  const target = fins.length ? Math.max(...fins) : (opp.winScore || 3);
-  if (deck.filter(f => api.flag(f)).length >= target) return [];
-  return deck.filter(f => !api.flag(f));
+/** crítica 3 · N1: réplicas del mazo del duelo `id` que Bruno aún no sabe, en el orden del mazo (flags `rep_XX`).
+ *  [bloqueos] solo faltan si no llegan para ganar. [simplificación] La misma cuenta que el aviso de antes del duelo
+ *  (content/duelo.js, cuentaReplicas): faltan si el duelo no se gana SEGURO (también por los fallos permitidos: con
+ *  cinco réplicas justas y tres fallos, el D4 se podía perder siempre). Solo las que aún se pueden aprender. */
+export function replicasQueFaltan(api, id) {
+  const c = cuentaReplicas(api, id);
+  return c.faltan ? c.donde : [];
 }
 async function pistas(api) {
   const n = api.inc('abuela_llamadas');
@@ -291,6 +287,10 @@ function migrarPartida(st) {
   }
   // · el kanban: una sola columna (SALIDA EN VALOR); la que se escribió con la otra palabra pasa a ser esta
   if (fl.columna_kanban === 'descopeado') fl.columna_kanban = 'salida';
+  // [simplificación] el alta de Brais la cierra Eutimio con una foto del álbum (antes: álbum a Anselmo y columna del
+  // kanban). Anselmo ya no se queda el álbum: una partida que se lo dio y no ha sacado a Brais lo tiene otra vez en la
+  // mano (lo visto por Anselmo, visto queda). Con Brais ya fuera (por el kanban), nada cambia: el ticket ya lo tiene.
+  if (fl.album_validado && !fl.ruben_libre && !fl.posit_descopeado && !inv.includes('album_eventos')) inv.push('album_eventos');
   // · el árbol de Pilar: las opciones de una vez que se guardaban por posición pasan a guardarse por id
   if (st.dialogs) {
     const PE = { 0: 'empezados', 1: 'photocall', 3: 'acreditarse', 4: 'catering', 6: 'cinta' };   // (el orden de antes)

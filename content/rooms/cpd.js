@@ -93,8 +93,9 @@ async function revelacionRuben(api) {
       'Te lo mandé yo. Pensé: si sale en papel, alguien bajará a ver quién lo filtró.',
       'Nadie baja nunca. Has bajado tú.']);
     await api.say(['...Eres mi fuente.', 'Sal de ahí. Vámonos.']);
-    await api.sayAs(R, ['Mi baja está en un pósit del tablero de Anselmo, en POR HACER.',
-      'Y Anselmo no mueve un pósit sin pruebas de que existo.',
+    // [simplificación] el alta la cierra Sistemas (antes: un pósit del tablero de Anselmo)
+    await api.sayAs(R, ['Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.',
+      'Y Eutimio no da de alta a nadie sin foto.',
       'Nadie me ha hecho nunca una foto. Solo salgo de fondo, en las de Eventos.',     // [P14]
       // [P12] [P14] el «ve a por la foto» pasa a «ve a salvarla»: Íñigo imprime sus órdenes del rider en los Despachos
       'Esta tarde Íñigo ha impreso aquí: «Álbum de Eventos: trituradora, 21:00».']);
@@ -104,6 +105,49 @@ async function revelacionRuben(api) {
   api.once('hito_celestino:ruben_encontrado');        // E2 fase B (8): Celestino ya no retransmite el hallazgo de Rubén
   api.setState('armario_27', 'abierto');
 }
+
+// ------------------------------------------------------------------ [simplificación] el alta de Brais (Dar el álbum a Eutimio)
+// El ticket nº 1, «Alta becario Brais», está pendiente desde julio: le falta una foto. El álbum de Pilar la tiene; Eutimio
+// se gira (la segunda vez en el juego), cierra el ticket y devuelve el álbum. Brais sale del armario y sube a la ventana
+// de la Redacción (pecera.js). Casi todo con líneas que ya existían: las de Eutimio al abrir su árbol con Brais libre y
+// las de Bruno con el ticket (antes, en el ascensor de la Redacción, tras el kanban).
+async function altaBrais(api) {
+  await api.cutscene(async () => {
+    await api.walkTo(P);
+    await api.anim('bruno', 'reach', 450);
+    api.sfx('paper');
+    api.faceActor(P, 'left');                                                    // Eutimio se gira (la segunda vez)
+    await api.wait(400);
+    await api.sayAs(P, 'Una foto. Es lo único que le faltaba al nº 1.');
+    api.sfx('typewriter');
+    await api.wait(700);
+    api.sfx('beep');
+    api.once('cpd_paco_ticket_1');                                               // (su árbol ya no lo repite)
+    await api.sayAs(P, 'Ticket nº 1. Estado: cerrado. No he tenido que subir.');
+    await api.wait(900);
+    await api.sayAs(P, ['...Ya está. No es para tanto.', 'Es lo mejor que me ha pasado en la vida.']);
+    api.give('ticket_n1');
+    api.sfx('pickup');
+    await api.say(['«Ticket nº 1: Alta becario Brais. CERRADO.»', 'Baja como Titulator. Alta como becario.']);
+    await api.sayAs(P, 'El álbum, de vuelta. La foto se queda en el ticket.');
+    api.faceActor(P, 'down');                                                    // y vuelve a lo suyo
+    // Brais sale del armario y se va al ascensor (sube a la ventana de la Redacción)
+    api.setFlag('ruben_libre', true);
+    api.setState('armario_27', 'vacio');
+    const a = art.layout.ascensor_cpd && art.layout.ascensor_cpd.walkTo;
+    if (a && rubenAqui2(api)) {
+      if (api.flag('taper_dado')) api.sostener(R, 'taper_huerfano');            // con el táper en la mano, si se lo dieron
+      await api.walkActor(R, a[0], a[1]); api.sfx('beep');
+    }
+  });
+  if (!api.has('ticket_n1')) api.give('ticket_n1');                              // (si se salta la escena)
+  api.setFlag('ruben_libre', true);
+  api.once('cpd_paco_ticket_1');
+  if (api.getState('armario_27') !== 'vacio') api.setState('armario_27', 'vacio');
+  api.refreshActors();
+}
+/** Brais sigue a la vista en Sistemas (también con `ruben_libre` ya puesto, mientras sale). */
+const rubenAqui2 = (api) => { const a = api.game.actors[R]; return !!(a && a.room === 'cpd' && a.visible !== false); };
 
 /** §4.4 · el táper huérfano del Vending paga el «¿Me traes un táper?» de Rubén (también en la Redacción: pecera.js). */
 export async function darTaper(api) {
@@ -328,26 +372,31 @@ const pacoDialog = {
   },
 };
 
+// [simplificación] las dos réplicas de Brais (R13, R15): también en la ventana de la Redacción (pecera.js), con
+// Brais ya libre, para que el kanban opcional (`columna`, pide `rep_13`) siga siendo jugable
+export const RUBEN_DISCURSOS = { id: 'discursos', text: '¿Escribiste tú los discursos de Íñigo?', once: true,
+  do: async (api) => {
+    await api.titular('TODOS. «NO ES UN DESPIDO: ES UNA SALIDA EN VALOR».', { who: R });
+    await api.sayAs(R, ['...Esa es mía.', 'Le escribí también la respuesta. Por si un día alguien se la decía.']);
+    await api.say('¿Y cuál era?');
+    await api.sayAs(R, '«¿A cuántos días por año?».');                         // [P9] R13
+    api.learnReply('rep_13');
+  } };
+export const RUBEN_TADEO = { id: 'tadeo', text: '¿Te llegaban correos de Tadeo?', once: true,
+  reply: ['Trescientos al día: «Lo he consultado con la IA y está de acuerdo».', 'La IA era yo. Le decía que sí. Por no discutir.'],
+  do: async (api) => {
+    await api.say('Entonces, si alguien me dice que lo ha consultado con la IA...');
+    await api.say('«Lo sé. Me lo ha contado ella. Se llama Brais.»');           // E2 §7.2
+    api.learnReply('rep_15');
+  } };
+
 const rubenDialog = {
   actor: R, start: 'R0',
   nodes: {
     R0: {
       options: [
-        { id: 'discursos', text: '¿Escribiste tú los discursos de Íñigo?', once: true,
-          do: async (api) => {
-            await api.titular('TODOS. «NO ES UN DESPIDO: ES UNA SALIDA EN VALOR».', { who: R });
-            await api.sayAs(R, ['...Esa es mía.', 'Le escribí también la respuesta. Por si un día alguien se la decía.']);
-            await api.say('¿Y cuál era?');
-            await api.sayAs(R, '«¿A cuántos días por año?».');                         // [P9] R13
-            api.learnReply('rep_13');
-          } },
-        { id: 'tadeo', text: '¿Te llegaban correos de Tadeo?', once: true,
-          reply: ['Trescientos al día: «Lo he consultado con la IA y está de acuerdo».', 'La IA era yo. Le decía que sí. Por no discutir.'],
-          do: async (api) => {
-            await api.say('Entonces, si alguien me dice que lo ha consultado con la IA...');
-            await api.say('«Lo sé. Me lo ha contado ella. Se llama Brais.»');           // E2 §7.2
-            api.learnReply('rep_15');
-          } },
+        RUBEN_DISCURSOS,
+        RUBEN_TADEO,
         // [P6] el contagio de titulares: la opción ya es el titular (Bruno lo dice en titular)
         { id: 'titular', text: 'UN BECARIO VIVE EN UN ARMARIO Y FACTURA COMO UN BANCO', once: true, silent: true,
           do: async (api) => {
@@ -367,6 +416,7 @@ const rubenDialog = {
           do: async (api) => {
             await api.sayAs(R, 'Me la trajo Íñigo. Dijo que en la última fila no se sentaba nadie.');
             api.setFlag('silla_112_vista', true);
+            if (api.flag('eventos_falta_112')) await api.say('La 112 que le falta a Pilar. Tengo que decírselo.');
           } },
         { id: 'taper', text: '¿Y el táper?', if: '!taper_dado',
           do: async (api) => {
@@ -492,6 +542,7 @@ export default buildRoom({
       mirar: async (api) => {
         await api.say(['Una silla plegable con una cruz de cinta pegada a las patas.', 'Debajo del asiento: «EVENTOS · 112 · NO SACAR DE SU CRUZ».']);
         api.setFlag('silla_112_vista', true);
+        if (api.flag('eventos_falta_112')) await api.say('La 112 que le falta a Pilar. Tengo que decírselo.');
       },
       coger: rub('Es mi silla. Bueno. Es la única cosa que tengo con número.'),
     } },
@@ -558,7 +609,7 @@ export default buildRoom({
       mirar: async (api) => {
         // [P14] la primera línea: dos numeraciones (el registro, desde julio; el contador, la suya)
         await api.say(['Este registro lo empezó Eutimio en julio. El contador lleva la otra numeración.', api.flag('ruben_libre') ? 'Ticket nº 1, julio: «Alta becario Brais». Estado: cerrado. Por fin.'
-          : 'Ticket nº 1, julio: «Alta becario Brais». Estado: pendiente.',
+          : 'Ticket nº 1, julio: «Alta becario Brais». Estado: pendiente. Falta: foto.',   // [simplificación]
         'Nº 2, hoy: «Alta portátil de Infografía». Denegado.', 'Motivo: «No ha pasado por Desarrollo». Firmado: Anselmo.',
         'Nº 3: «El CMS se cuelga con la pantalla de la Redacción».', '«Va a la regleta R-3 de Sistemas. Apagarla». Estado: no prioritario.']);
         api.setFlag('vio_ticket_3', true);
@@ -602,7 +653,11 @@ export default buildRoom({
         'dar:manual_fax': paco('Ese manual ya es tuyo. Las devoluciones van por ticket. Estado: en cola.'),
         'dar:ticket_n1': paco('Quédatelo. Yo ya tengo el recuerdo.'),
         'dar:tarjeta_becario': paco('«Pellizco». Te abro un ticket: «Nombre mal escrito». Ponte a la cola.'),
-        'dar:album_eventos': paco('Fotos de eventos. Yo no salgo en ninguna. Lo tengo por ticket.'),
+        // [simplificación] con Brais en el armario, el álbum cierra su ticket nº 1 (la foto que faltaba)
+        'dar:album_eventos': async (api) => {
+          if (rubenAqui(api)) { await api.scene('alta_brais'); return; }
+          await api.sayAs(P, 'Fotos de eventos. Yo no salgo en ninguna. Lo tengo por ticket.');
+        },
         'dar:taper_huerfano': paco('Ticket abierto: «objeto huérfano». Estado: tuyo.'),
         'dar:*': paco('¿Viene con número de ticket? Pues no lo veo.'),
         empujar: 'Eutimio ni se gira. Escribe algo. Creo que ya consto.',
@@ -617,13 +672,13 @@ export default buildRoom({
       'dar:album_eventos': rub('Ahí salgo. Al fondo. Siempre al fondo. Es mi encuadre.'),
       'dar:*': async (api) => { await api.titular('¿ES COMIDA?', { who: R }); await api.sayAs(R, '...No. Pues gracias igual.'); },
       empujar: 'No. Bastante empujado está. Lleva cuatro meses en un armario.',
-      tirar: 'No puedo sacarlo a tirones. Su baja es un pósit. Y el pósit es de Anselmo.',
+      tirar: 'No puedo sacarlo a tirones. Su alta es un ticket, y el ticket es de Eutimio.',   // [simplificación]
     } },
   ],
 
   dialogs: { paco: pacoDialog, ruben: rubenDialog },
   duels: {},
-  scenes: { revelacion_ruben: revelacionRuben },
+  scenes: { revelacion_ruben: revelacionRuben, alta_brais: altaBrais },
   defaults: {},
   ambient: [],
 

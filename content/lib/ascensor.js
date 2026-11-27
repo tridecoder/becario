@@ -22,7 +22,7 @@
 // grafo de salidas) y la entrada `ascensor` en su arte. Los objetos se crean con `ascensorObjeto(id, handlers)`.
 import { narrarHito } from './celestino.js';
 import { destinos, nombreDe } from './directorio.js';
-import { rect, hline, vline, frameRect, gradV, paint, ditherPick, glow, PAL } from '../../engine/draw.js';
+import { rect, hline, vline, frameRect, PAL } from '../../engine/draw.js';
 import { drawText } from '../../engine/font.js';
 
 export const ASCENSOR_COLOR = '#9FD8FF';
@@ -65,7 +65,7 @@ function cabina(from, to, t0, game) {
     const t = Math.min(1, (game.time - t0) / 900);
     const n = Math.round(from + (to - from) * t);
     rect(g, 0, 0, 320, 144, PAL.ink[0]);
-    paint(g, 96, 18, 128, 118, (x, y) => ditherPick(x, y, [PAL.metal[2], PAL.metal[3], PAL.metal[4], PAL.metal[3]], 0.2 + Math.abs(((x - 96) % 64) - 32) / 64 + ((x * 7 + (y >> 2) * 13) % 11 === 0 ? 0.15 : 0)));
+    rect(g, 96, 18, 128, 118, '#9a9ca4'); rect(g, 148, 18, 11, 118, '#6a6c74'); rect(g, 212, 18, 12, 118, '#6a6c74');   // dos hojas de acero, en planos
     vline(g, 159, 18, 118, PAL.ink[0]); vline(g, 160, 18, 118, PAL.metal[6]);
     frameRect(g, 95, 17, 130, 120, PAL.ink[1]);
     hline(g, 96, 18, 128, PAL.metal[6]);
@@ -74,16 +74,14 @@ function cabina(from, to, t0, game) {
     drawText(g, s, 164, 5, '#ff5a3a', { align: 'center', outline: null });
     const up = to > from, ax = 148;
     for (let k = 0; k < 4; k++) hline(g, ax - k, up ? 7 + k : 12 - k, 1 + k * 2, '#ff5a3a');
-    glow(g, 160, 9, 22, 7, '#ff5a3a', 0.25, 3);
     // botonera a la derecha
     rect(g, 232, 50, 14, 52, PAL.metal[3]); frameRect(g, 232, 50, 14, 52, PAL.metal[1]);
     [2, 1, 0, -1].forEach((k, i) => {
       const lit = k === to;
       rect(g, 236, 54 + i * 12, 6, 6, lit ? '#ffcc66' : PAL.metal[5]);
-      if (lit) glow(g, 239, 57 + i * 12, 6, 6, '#ffcc66', 0.4, 2);
       drawText(g, String(k), 249, 54 + i * 12, PAL.paper[6], { outline: null });
     });
-    gradV(g, 96, 128, 128, 8, [PAL.metal[1], PAL.ink[0]]);
+    rect(g, 96, 128, 128, 8, '#24222a');                                            // el suelo de la cabina
   };
 }
 

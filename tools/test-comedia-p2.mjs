@@ -418,24 +418,33 @@ async function principal() {
   await T.musts(['¿De dónde vienen estas fotos? De Eventos. De fuera.', 'Es de la casa: sale en todas.', 'Y despedir no es una columna de mi tablero.',
     'Las fotos me valen. Pero yo no escribo columnas nuevas.'], 'álbum (E5 §2.5.3)');
   await T.expectFlags({ album_validado: true, posit_descopeado: false }, 'álbum');
-  await T.expectInv([], ['album_eventos'], 'álbum');
+  await T.expectInv(['album_eventos'], [], 'álbum ([simplificación]: Anselmo ya no se lo queda)');
   must(!(await T.logHas('¿Otra vez cruzando?')), 'Dar el álbum: saluda antes de mirar las fotos');
   must(!(await T.logHas('funeral')) && !(await T.logHas('Ya tengo la plantilla.')), 'E5: sin el nodo AN_ALBUM (C97, el funeral)');
   await T.setFlag('rep_13');
   await T.give('rotulador_rojo');
+  // [simplificación] el kanban es opcional y solo con Brais ya libre (el alta la cierra Eutimio: test-simplificacion.mjs)
+  await T.clearLog();
+  await G(() => { __game.doVerb('usar', 'kanban', 'rotulador_rojo'); });
+  await T.idle();
+  must(await T.logHas('Ni se te ocurra. De mi tablero se sale hecho o muerto.') && !(await T.opciones()).length, '[simplificación] sin Brais libre, el tablero no se toca');
+  await T.setFlag('ruben_libre'); await T.give('ticket_n1');
+  await G(() => __game.game.applyPresence());
   await T.clearLog();
   await G(() => { __game.doVerb('usar', 'kanban', 'rotulador_rojo'); });
   for (let i = 0; i < 100 && !(await T.opciones()).length; i++) await T.page.waitForTimeout(100);
   await T.opcion('SALIDA EN VALOR');
   await R.closeDialog(); await T.idle();
-  await T.expectFlags({ posit_descopeado: true, ruben_libre: true, columna_kanban: 'salida' }, 'paso 46');
-  await T.expectInv(['ticket_n1', 'rotulador_rojo'], ['album_eventos'], 'paso 46');
+  await T.expectFlags({ posit_descopeado: true, ruben_libre: true, columna_kanban: 'salida' }, 'kanban (opcional)');
+  await T.expectInv(['ticket_n1', 'rotulador_rojo', 'album_eventos'], [], 'kanban (opcional): no da ni quita nada');
   await T.musts(['¿Con qué has escrito eso? ...Rotulador de Comercial. De fuera.', 'Salida en valor. Ni hecho ni muerto, pero sale.',
     'La frase la escribió Brais. Brais tenía alta. ...Entonces es de la casa.',
     'Columna nueva. La primera que no dice que no.',
-    'No subo. Nunca subo. Eutimio.', 'Estoy esperando a que salga el sol.', 'Revocado. Fecha: hoy. Efectos: julio.',
+    'Revocado. Fecha: hoy. Efectos: julio.',
     'Nos hemos quedado sin IA de la casa.', HERMINIA + 'alta de usuario: no · propietaria: Infografía',
     'SEGUIREMOS INFORMANDO.'], 'columna (E5 §3.5, C94; E6 B1; E7 F6)');
+  for (const t of ['No subo. Nunca subo. Eutimio.', 'El tablero va conectado al registro de Eutimio.', 'Eutimio ha mandado primero el papeleo.'])
+    must(!(await T.logHas(t)), `[simplificación] el kanban, sin el ascensor ni el papeleo: fuera «${t}»`);
   for (const t of ['Y en nuestros corazones, Brais está en HECHO.', 'Integró una IA que era un becario.', '...Lo miro en la próxima versión.'])
     must(!(await T.logHas(t)), `E7 F6: ya no se dice «${t}»`);
   must(!(await T.logHas('La frase con la que Íñigo')) && !(await T.logHas('Y la escribí yo.')), 'E6 §2.6 B1: fuera la explicación de Bruno y «Y la escribí yo.»');
@@ -445,7 +454,7 @@ async function principal() {
   must((await T.roomOf('ruben')) === 'pecera', 'paso 46: Brais no está en la Redacción');
   must(Math.abs((await T.actor('anselmo_monolito')).x - 1082) < 3, 'paso 40: Anselmo no vuelve a su sitio');
   await sinNemesio('paso 40');
-  ok('E5 §2.5 pasos 45-46: álbum → album_validado; rotulador + kanban → SALIDA EN VALOR → ticket_n1, posit_descopeado, ruben_libre; Leoncio tapa a Herminia');
+  ok('E5 §2.5 (opcionales [simplificación]): álbum → album_validado (se lo devuelve); con Brais libre, rotulador + kanban → SALIDA EN VALOR → posit_descopeado; Leoncio tapa a Herminia');
 
   // ------------------------------------------------------------ E1.5 anexión (MP1) y titular
   await T.setFlag('herminia_de_alta');

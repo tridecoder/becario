@@ -7,8 +7,8 @@
 import {
   PAL, rect, hline, vline, frameRect, px, line, poly, ellipse, paint, bevel, ditherOverlay, gradV, gradH,
   glow, lightCone, shadowEllipse, ditherPick, hash2, rng, fadeRows, vignette, monitor, deskLamp, framed, mix, shade, label,
-} from '../../../../engine/draw.js';
-import { tiny, tinyW, POSTIT, postit, JACKETS, chairBack, jacketOn, deskFront, personBack, cable } from '../../../../content/rooms/art/lib-oficina.js';
+} from '../lib/arte-viejo/draw.js';
+import { tiny, tinyW, POSTIT, postit, JACKETS, chairBack, jacketOn, deskFront, personBack, cable } from '../lib/arte-viejo/lib-oficina.js';
 import { DEPTO, rotuloDepto, rotuloDeptoW, cantoVivo } from '../lib/kit.js';
 
 const W = 800, FL = 92;

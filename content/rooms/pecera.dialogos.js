@@ -168,10 +168,11 @@ export default {
               await talk(api, [[A, '¿Desde dónde?'], ['B', 'Desde Sistemas. Una regleta.'],
                 [A, 'Solución de terceros. Funciona, pero no es mía.']]);
             } },
-          { id: 'baja', text: 'Necesito la baja de Brais.', once: true, if: ['ruben_encontrado', '!has:album_eventos', '!album_validado', '!posit_descopeado'],
+          // [simplificación] «baja» y «álbum», solo con Brais ya libre (la parte opcional: el kanban)
+          { id: 'baja', text: 'Necesito la baja de Brais.', once: true, if: ['ruben_libre', '!album_validado', '!posit_descopeado'],
             reply: ['¿Brais? «Baja becario Brais». En POR HACER. Letra de julio.', 'De mi tablero se sale de dos formas: hecho o muerto.',
               'Para darlo por hecho, pruebas de que existió. Fotos. Actas. Algo.', 'Y que no venga de fuera.'] },
-          { id: 'album', text: 'Mira este álbum.', if: 'has:album_eventos', goto: 'AN_ALBUM_INTRO' },
+          { id: 'album', text: 'Mira este álbum.', if: ['has:album_eventos', 'ruben_libre'], goto: 'AN_ALBUM_INTRO' },
           { id: 'titulator', text: 'El Titulator era un becario.', once: true, if: ['ruben_encontrado', '!ruben_libre'],
             do: async (api) => talk(api, [[A, 'Tenía alta y estaba en mis sistemas.'], ['wait', 1500],
               [A, '...En un armario de mis sistemas. Lo miro en la próxima versión.']]) },
@@ -186,8 +187,8 @@ export default {
           await api.sayAs(A, ['Barbacoa de julio. Al fondo, un chico pálido con un táper.',   // [P12] [P14] Brais entró en julio
             'Photocall. Al fondo, el mismo. Yendo al baño. Es de la casa: sale en todas.',
             'Pero darle de baja es despedir. Y despedir no es una columna de mi tablero.']);
-          // (Se queda el álbum. Grapa una foto al pósit de Rubén: el tablero la pinta con album_validado.)
-          api.take('album_eventos');
+          // (Grapa una foto al pósit de Rubén: el tablero la pinta con album_validado.) [simplificación] El álbum ya no se
+          // lo queda: el alta de Brais la cierra Eutimio con él (cpd.js `altaBrais`); enseñárselo a Anselmo es opcional
           api.setFlag('album_validado', true);
           api.sfx('paper');
           api.repaint();
@@ -287,7 +288,8 @@ async function columnaMal(api, via) {
   anselmoVuelve(api);
 }
 
-// ------------------------------------------------------------------ E2 §2.6.4 + E5 §2.5.5 · paso 46: la salida en valor
+// ------------------------------------------------------------------ E2 §2.6.4 + E5 §2.5.5 · la salida en valor
+// [simplificación] escena OPCIONAL: con Brais ya fuera (alta de Eutimio), el rotulador en el tablero; no da nada.
 async function salida(api) {
   try {
     await api.cutscene(async (api) => {
@@ -316,25 +318,10 @@ async function salida(api) {
       await api.sayAs(A, ['Salida en valor. Ni hecho ni muerto, pero sale.',
         'La frase la escribió Brais. Brais tenía alta. ...Entonces es de la casa.']);
       api.setState('coro_desarrollo', null);
-      await api.sayAs(A, ['Columna nueva. La primera que no dice que no.', 'El tablero va conectado al registro de Eutimio.']);
-      // (Tin. El ascensor se abre. Vacío. En el suelo, un papel.)
-      api.sfx('beep');
-      await api.wait(400);
-      api.give('ticket_n1');
-      api.sfx('pickup');
-      await api.say(['«Ticket nº 1: Alta becario Brais. CERRADO.»', '«No subo. Nunca subo. Eutimio.»',
-        'Baja como Titulator. Alta como becario.']);                // [P14]
-      // (Tin. Sale Rubén del ascensor. Va derecho a la ventana; con el táper en la mano si se lo dieron, §2.5.5.)
-      api.sfx('beep');
-      api.setFlag('ruben_libre', true);
-      api.cameraTo(1110);
-      api.placeActor(R, 'pecera', 1000, 124, 'right');
-      api.show(R);
-      if (api.flag('taper_dado')) api.sostener(R, 'taper_huerfano');
-      await api.walkActor(R, 1258, 114);
-      api.faceActor(R, 'up');
-      await talk(api, [[R, 'Eutimio ha mandado primero el papeleo. Es el procedimiento.'],
-        [R, 'Estoy esperando a que salga el sol. Me han dicho que existe.']]);
+      // [simplificación] la escena es OPCIONAL (Brais ya salió con el alta de Eutimio): fuera el ascensor con el ticket,
+      // «No subo. Nunca subo. Eutimio.», «El tablero va conectado al registro de Eutimio.» y «Eutimio ha mandado primero el
+      // papeleo». Brais ya está en la ventana.
+      await api.sayAs(A, 'Columna nueva. La primera que no dice que no.');
       // (La pantalla de Anselmo cambia sola: «ACCESO REVOCADO: TITULATOR 3000».) En plano: tablero, pantalla e Infografía.
       api.cameraTo(960);
       api.sfx('bad');
@@ -369,9 +356,6 @@ async function salida(api) {
     if (!api.flag('columna_kanban')) api.setFlag('columna_kanban', 'salida');
     api.setFlag('posit_descopeado', true);
     if (api.getState('coro_desarrollo')) api.setState('coro_desarrollo', null);
-    if (api.has('album_eventos')) api.take('album_eventos');
-    if (!api.has('ticket_n1')) api.give('ticket_n1');
-    api.setFlag('ruben_libre', true);
     anselmoEnSuSitio(api);
     api.faceActor(L, 'down');
     api.cameraFollow();

@@ -146,15 +146,15 @@ try {
   // [guion3 t4] N11 («Mi rotulador no sale de Desarrollo…») era inalcanzable: el rotulador llega siempre con el D1, antes del
   // Acto III. Se ha quitado; en su lugar, que el código ya no la tiene
   ok(!fs.readFileSync(path.join(root, 'content/rooms/pecera.js'), 'utf8').includes('Mi rotulador no sale de Desarrollo'), '[P15] fuera N11, la línea inalcanzable de Anselmo sin rotulador');
-  // la columna
-  await G(() => { __game.giveItem('rotulador_rojo'); __game.setFlag('rep_13', true); __game.clearLog(); });
+  // la columna ([simplificación] opcional: con Brais ya libre por el alta de Eutimio, que aquí se pone a mano)
+  await G(() => { __game.giveItem('rotulador_rojo'); __game.setFlag('rep_13', true); __game.setFlag('ruben_libre', true); __game.giveItem('ticket_n1'); __game.game.applyPresence(); __game.clearLog(); });
   await raton('usar', 'kanban', 'rotulador_rojo', false);
   await until(() => !!__game.currentDialogOptions());
   await clicOpcion('SALIDA EN VALOR'); await idle(); await seguir();
   const br = await logDe('ruben');
   ok(await flag('ruben_libre') && br.at(-1) === 'SEGUIREMOS INFORMANDO.' && !(await logHas('despide a la gente')) && !(await logHas('Y la escribí yo')), `columna: sin la explicación de Bruno; Brais cierra con «SEGUIREMOS INFORMANDO.» (${JSON.stringify(br)})`);
   ok(await G(() => __game.game.actors.ruben.dir) === 'left', 'Brais se gira hacia la columna (left)');
-  ok(await logHas('Eutimio ha mandado primero el papeleo. Es el procedimiento.'), 'E118 (E7: vuelve el original)');
+  ok(!(await logHas('Eutimio ha mandado primero el papeleo.')), 'E118 fuera ([simplificación]: el alta la cerró Eutimio en Sistemas; Brais ya estaba en la ventana)');
 
   // ====================================================================== 4. sueltas de la sala
   console.log('\n§2.6 B6/B7, §4.2 coro, E344, E070');

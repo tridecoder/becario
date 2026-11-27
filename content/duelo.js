@@ -11,6 +11,76 @@ import { DONDE } from './pistas.js';
 // E6 §4.3: dos ramas de la misma floja (la de por defecto y la de Maripaz): una constante
 const SALUD = 'Estupendamente. La plaza no se hereda.';
 
+// ------------------------------------------------------------------ [simplificación] cuántas réplicas faltan, seguro
+// Reglas del motor (engine/duel.js): un fallo manda el ataque al final del mazo y se pierde con `maxMisses` fallos; se
+// gana con `target` aciertos (el último remate). Cada carta sale una vez antes de que vuelva ninguna, así que el duelo
+// se gana SEGURO si Bruno sabe al menos `target` réplicas del mazo y le faltan menos de `maxMisses`. Lo que falta:
+// el mayor de (target − sabidas) y (sin réplica − maxMisses + 1), nunca menos de cero.
+// Las réplicas que ya no se pueden aprender (Brais fuera del armario) cuentan como que faltan, pero no se dice dónde.
+// ([S2] con Brais en la ventana, R13 y R15 aún se aprenden allí; el sitio de `DONDE` es el armario, así que no se dice.)
+const NO_APRENDIBLE = { rep_13: 'ruben_libre', rep_15: 'ruben_libre' };
+/** { faltan, sin: [flags del mazo sin réplica, en su orden], donde: [flags sin réplica que aún se pueden aprender] }. */
+export function cuentaReplicas(api, id) {
+  const D = api.game.content.duels, opp = id && D.opponents && D.opponents[id];
+  if (!opp) return { faltan: 0, sin: [], donde: [] };
+  const flagDe = new Map((D.pairs || []).map(p => [p.id, p.flag]));
+  const deck = (opp.deck || []).map(pid => flagDe.get(pid)).filter(Boolean);
+  const fins = (opp.finishers || []).map(f => f.atScore || 0);
+  const target = fins.length ? Math.max(...fins) : (opp.winScore || 3);
+  const maxMisses = opp.maxMisses || 3;
+  const sin = deck.filter(f => !api.flag(f));
+  const faltan = Math.max(0, target - (deck.length - sin.length), sin.length - maxMisses + 1);
+  const donde = sin.filter(f => !(NO_APRENDIBLE[f] && api.flag(NO_APRENDIBLE[f])));
+  return { faltan, sin, donde };
+}
+/** Los cuatro duelos del juego (los únicos que avisan). */
+const DUELOS = ['maripaz', 'teodoro', 'gervasio', 'inigo'];
+const NUM = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
+/** Opciones del aviso (la primera sigue al duelo; la segunda lo deja para luego, sin consecuencia). */
+export const AVISO_OPCIONES = ['Contestar igual.', 'Luego vuelvo.'];
+/** Lo que dice Bruno antes del duelo si no lo puede ganar seguro (null si puede): «Para este hilo me faltan…» + como
+ *  mucho tres sitios (las notas de la libreta, `DONDE`). Las réplicas que faltan quedan apuntadas en la libreta. */
+export function avisoReplicas(api, id, quien = 'este hilo') {
+  const { faltan, donde } = cuentaReplicas(api, id);
+  if (!faltan) return null;
+  const n = NUM[faltan] || String(faltan);
+  const una = faltan === 1;
+  const sobran = donde.length > faltan;
+  const cabeza = `Para ${quien} me ${una ? 'falta' : 'faltan'} ${n} ${una ? 'réplica' : 'réplicas'}.`;
+  const cola = sobran ? `Me ${una ? 'vale' : 'valen'} ${n} de estas.` : una ? 'La tengo apuntada.' : 'Las tengo apuntadas.';
+  // a la libreta (bits de las parejas en el orden de `pairs`), como al recibir el ataque sin réplica
+  const D = api.game.content.duels, PL = D.pistas;
+  let nuevas = false;
+  if (PL && PL.flag) {
+    const antes = Number(api.flag(PL.flag)) || 0;
+    let bits = antes;
+    (D.pairs || []).forEach((p, b) => { if (donde.includes(p.flag)) bits |= (1 << b); });
+    api.setFlag(PL.flag, bits);
+    nuevas = bits !== antes;
+  }
+  const sitios = [...new Set(donde.map(f => (DONDE[f] || [])[1]).filter(Boolean))].slice(0, 3);
+  const L = donde.length ? [`${cabeza} ${cola}`, ...sitios] : [cabeza];
+  // tras decirlo, el aviso de siempre de la libreta, si se ha apuntado alguna nueva (lo da quien lo dice: `apuntada`)
+  L.apuntada = nuevas && PL && PL.aviso ? () => api.notice(PL.aviso, { color: PL.color }) : () => {};
+  return L;
+}
+/** Antes del duelo (engine/duel.js `D.antes`): el aviso y la elección. Devuelve false si Bruno lo deja para luego.
+ *  `info` (el duelInfo del motor) pasa a la fase 'aviso' mientras se elige (para las pruebas: weakIndex = seguir). */
+export async function antesDelDuelo(api, id, info, opp) {
+  const g = api.game;
+  // (solo los cuatro del juego, con su definición registrada: un duelo de prueba con el mismo id no avisa)
+  if (!DUELOS.includes(id) || (opp && opp !== (g.content.duels.opponents || {})[id])) return true;
+  if (g.avisoDueloHecho === id) { g.avisoDueloHecho = null; return true; }    // ya avisado en la puerta (D4)
+  const L = avisoReplicas(api, id, id === 'inigo' ? 'Íñigo' : 'este hilo');
+  if (!L) return true;
+  await api.say(L);
+  L.apuntada();
+  if (info) { info.phase = 'aviso'; info.options = AVISO_OPCIONES.slice(); info.optionPairs = ['igual', 'luego']; info.weakIndex = 0; info.correctIndex = 0; }
+  const k = await api.choose(AVISO_OPCIONES, { escape: 1 });
+  if (info) { info.phase = 'intro'; info.options = null; info.optionPairs = null; info.weakIndex = -1; info.correctIndex = -1; }
+  return k !== 1;
+}
+
 export default {
   // [P9] (con [P15]): nueve réplicas nuevas (R02, R03, R04, R05, R07, R08, R09, R11, R13); ataque nuevo en R02, R04 y R11.
   // §6.3 — las 14 parejas (+ R15/R16 de la adenda 7.1). `flag` = cómo se aprende (api.learnReply('rep_XX')). El menú las muestra en este orden.
@@ -160,6 +230,8 @@ export default {
     repaso: 'Me faltan réplicas. Están apuntadas en la libreta.',
     de: (pair) => (DONDE[pair.flag] || [])[1] || null,
   },
+  // [simplificación] antes del primer ataque, si el duelo no se puede ganar seguro: cuántas faltan y dónde, y elegir
+  antes: antesDelDuelo,
 
   music: 'm_duelo',
 };

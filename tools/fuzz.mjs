@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, CON_OPCIONALES, paso } from './walk-data.mjs';
 import { createRunner, FAREWELLS, StepFail } from './walk-lib.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -45,7 +45,7 @@ async function fresh() {
   await G(() => __game.newGame());
 }
 async function step(n) {
-  const s = STEPS.find(s => s.n === n);
+  const s = paso(n);                               // [simplificación] también los opcionales
   for (const a of s.acc) await R.run(a);
   await G(() => __game.waitIdle());
   await R.check(s.esp);
@@ -94,7 +94,8 @@ async function saveLoad() {
   console.log('\n1. Guardar / cargar en mitad de cada acto y seguir hasta el final\n');
   await fresh();
   const CP = args.rapido ? [13, 29, 45] : [5, 9, 13, 16, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30, 31, 34, 35, 36, 39, 40, 42, 43, 44, 45, 46];   // recorrido de E6 §7.2 (27: «sin turno», sin reunion_terminada; 28: la tele, la pregunta y la estampida)
-  for (const s of STEPS) {
+  // [simplificación] con los opcionales en su sitio (la reunión 26-28 y el kanban 45: siguen guardándose y cargándose)
+  for (const s of CON_OPCIONALES) {
     if (s.n === 1) continue;
     await step(s.n);
     if (!CP.includes(s.n)) continue;
@@ -117,11 +118,11 @@ async function saveLoad() {
 // ================================================================== 2. perder cada duelo una vez
 async function loseDuel(label) {
   const inv0 = (await state()).inventory;
-  for (let k = 0; k < 8; k++) {
+  for (let k = 0; k < 12; k++) {
     await G(() => __game.waitIdle());
     const st = await state();
     if (!st.duel) break;
-    if (st.duel.phase === 'reply') await G(i => __game.chooseDialog(i), st.duel.weakIndex);   // la floja del asalto (plan §7.5)
+    if ((st.duel.phase === 'reply' || st.duel.phase === 'aviso') && st.dialog) await G(i => __game.chooseDialog(i), st.duel.weakIndex);   // la floja del asalto (plan §7.5); [simplificación] el aviso: «Contestar igual.»
     else if (st.duel.phase === 'finisher') await R.chooseByText('[Retirarse del hilo]');
   }
   await G(() => __game.waitIdle());
@@ -205,7 +206,7 @@ async function objects() {
   console.log('\n3. Dar / Usar cada objeto con cada PNJ y hotspot\n');
   await fresh();
   const at = args.rapido ? { 29: 'ACTO II' } : { 13: 'ACTO I', 27: 'ACTO II (sin turno: la tele aún sin preguntar)', 29: 'ACTO II', 45: 'ACTO III' };
-  for (const s of STEPS) {
+  for (const s of CON_OPCIONALES) {                 // [simplificación] con los opcionales (27: «sin turno»)
     if (s.n === 1) continue;
     await step(s.n);
     if (at[s.n]) await everyItem(at[s.n]);

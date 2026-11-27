@@ -67,7 +67,7 @@ async function servirCafe(api) {
 async function primerSaludo(api) {
   await lcd(api, 'NADIE ME SALUDABA DESDE 2019.');
   // (Muele. Pita. Cae un vaso.)
-  if (!api.has('cafe')) await servirCafe(api);
+  if (!api.has('cafe')) { await servirCafe(api); await api.say('Un café. Este no es para mí.'); }
   api.setFlag('gertrudis_saludada', true);
   const [p1, p2, rep] = CHISMES[0];
   await lcd(api, [p1, p2]);

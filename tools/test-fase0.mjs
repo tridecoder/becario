@@ -178,12 +178,20 @@ try {
   await G(() => { __game.giveItem('ficha_pagina_7'); __game.setFlag('cms_vivo', false); __game.game.state.flags['obj:cms'] = false; });
   const ficha = () => G(async () => { __game.clearLog(); await __game.doVerb('mirar', 'ficha_pagina_7'); return __game.log.filter(l => l.who === 'bruno').map(l => l.text); });
   let F = await ficha();
-  ok(F[0] === 'Ficha de la página 7. Hueco, fuente, firma.' && F.includes('HUECO: Siestatón se va a la web. Si la web publica.') && F.includes('FUENTE: dos fuentes, dice Aurora. Tengo cero.') && F.includes('FIRMA: Teodoro solo habla por fax. Y el fax no tiene papel.') && F.includes('Al margen, a lápiz: «CMS en coma. Sin web, Maripaz no suelta la página».'), 'ficha (estado inicial, con Maripaz pidiendo la web): casillas pendientes y la nota al margen (guion3 t2)');
+  ok(F[0] === 'Ficha de la página 7, con el sello de Aurora. Hueco, fuente, firma.' && F.includes('HUECO: Siestatón se va a la web. Si la web publica.') && F.includes('FUENTE: dos fuentes, dice Aurora. Tengo cero.') && F.includes('FIRMA: Teodoro solo habla por fax. Y el fax no tiene papel.') && F.includes('Al margen, a lápiz: «CMS en coma. Sin web, Maripaz no suelta la página».'), 'ficha (estado inicial, con Maripaz pidiendo la web): casillas pendientes y la nota al margen (guion3 t2)');
   await G(() => __game.setFlag('maripaz_pide_web', false));
   F = await ficha();
   ok(!F.some(l => l.startsWith('Al margen')) && F.includes('HUECO: vendida a Siestatón, sin confirmar. Lo decide la Sala Amazonas.'), 'ficha: sin Maripaz pidiendo la web, el HUECO de siempre y sin nota al margen (guion3 t2)');
   await G(() => __game.setFlag('maripaz_pide_web', true));
   const icon0 = await G(() => __game.game.content.items.ficha_pagina_7.iconKey(__game.game.viewFor()));
+  // [S2] FUENTE con una fuente y con las dos (sin contrastar todavía)
+  await G(() => __game.giveItem('fotocopia_nota_direccion'));
+  F = await ficha();
+  ok(F.includes('FUENTE: tengo una nota de gasto con un reverso. Me falta otra fuente.'), 'ficha: FUENTE con una fuente, «Me falta otra fuente.»');
+  await G(() => __game.giveItem('mensaje_fp'));
+  F = await ficha();
+  ok(F.includes('FUENTE: un fax anónimo y una nota con reverso. Falta que Aurora las contraste.') && !F.some(l => l.includes('Me falta otra fuente')), 'ficha: FUENTE con las dos, «Falta que Aurora las contraste.» ([S2])');
+  await G(() => __game.takeItem('mensaje_fp'));
   await G(() => { for (const f of ['reunion_terminada', 'fax_con_papel', 'cms_vivo', 'casilla_fuente', 'pieza_escrita']) __game.setFlag(f, true); __game.giveItem('fotocopia_nota_direccion'); });
   F = await ficha();
   ok(F.includes('HUECO: la reunión ha acabado. Maripaz no. Sigue sentada en el planillo.') && F.includes('FUENTE, hecho: una anónima y otra con IVA.') && F.includes('FIRMA: el fax ya habla. Ahora hay que ganárselo contestando.') && F.includes('PIEZA: treinta y una líneas. El hueco, veintitrés. Me sobran ocho.') && !F.some(x => x.startsWith('Al margen')), 'ficha (a medias): lo hecho, corto; lo pendiente, qué falta; la pieza');

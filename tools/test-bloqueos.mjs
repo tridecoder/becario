@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PRUEBA DE BLOQUEOS («puertas ocultas»): lo que un jugador que va a su aire se encuentra cuando le falta algo.
 // Sale con 1 si algo falla. Capturas en tools/shots/bloqueos-*.png. Cuatro partes:
-//   1. requisitos  Para cada paso del recorrido (walk-data.mjs, 45 pasos), el estado justo antes del paso; se quita UNO
+//   1. requisitos  Para cada paso del recorrido (walk-data.mjs, [simplificación] 42 pasos), el estado justo antes del paso; se quita UNO
 //                  a uno cada requisito (cada flag que pusieron los pasos anteriores y cada objeto ganado) y se repite la
 //                  acción. Si el paso deja de salir, el juego tiene que haber contestado algo: ni silencio, ni la respuesta
 //                  genérica (content/game.js `DEFAULTS`), ni una opción de diálogo que no está sin que nada lo diga. Las
@@ -55,8 +55,8 @@ const EXCEPCIONES = {
   // [P12] [P14] la silla del armario y la 112 de Pilar
   '43:acto_3_iniciado': 'estado imposible (la 112 de Pilar es del Acto III)',
   '43:silla_112_vista': 'sin mirar la silla del armario (ni preguntarle a Brais) no sale «Creo que sé dónde está tu 112.»: Pilar cuenta al entrar que le falta la 112, «¿Me prestas el álbum?» lleva a la negativa y la pista `silla_pilar` manda a la silla',
-  '45:rep_13': 'la columna se escribe con la frase de Brais: sin ella, al primer borrón Anselmo dice «Tráeme algo que no sea ni hecho ni muerto…» y la pista `columna` manda a Brais',
-  '46:acto_3_iniciado': 'estado imposible (Gervasio en la puerta, Acto III)',
+  // ([simplificación] fuera '46:acto_3_iniciado': sin la reunión terminada, Gervasio no está en los Despachos del Acto II
+  // y el paso falla con «el objetivo no está», que no es silencio ni la genérica)
 };
 // pasos que esperan una opción de diálogo de un árbol que solo existe con el requisito: se miran como «opción ausente»
 // salvo que estén en EXCEPCIONES
@@ -67,10 +67,14 @@ const pon = (o, ...ns) => ns.forEach(n => { ESPERADO[n] = o; });
 pon('torno', 2, 4, 5, 6, 7); pon('silla', 3, 8, 9, 10);   // [guion3 t4] el 3 (el café de Celestino) va tras el torno pon('correo', 11, 12, 13); pon('cafe', 14); pon('aurora', 15, 16);
 // [P11] el CMS es la condición del HUECO: su objetivo cuenta desde que Maripaz lo dice (en el recorrido canónico, la
 // R-3 va antes que la Sala: Maripaz no llega a decirlo y la abuela manda a la reunión). Fuera los pasos 19, 22, 35 y 42.
-pon('nota', 17, 18); pon('reunion', 20, 21, 23, 24, 25, 26, 27); pon('turno', 28); pon('hueco', 29);
+// [simplificación] el CMS y el hueco cuentan desde el Acto II (la reunión y el turno son opcionales: solo en foco); fuera
+// los pasos 26-28 (la reunión) y 45 (el kanban); el 44 es el alta (el álbum a Eutimio)
+// [S2] (VEREDICTO_JUEZ.md) el CMS vuelve a contar desde que Maripaz pide la web: en el recorrido canónico la R-3 va antes
+// que la Sala, así que en los pasos 20-21 manda el hueco (su N3 lleva a Maripaz)
+pon('nota', 17, 18); pon('hueco', 20, 21, 23, 24, 25, 29);
 pon('nota', 30); pon('coma', 31); pon('papel_fax', 32); pon('fuente', 33, 34); pon('firma', 36);
-pon('pieza', 37); pon('recorte', 38); pon('cierre', 39); pon('armario', 40); pon('album', 41, 42, 43); pon('baja', 44);
-pon('columna', 45); pon('acta', 46); pon('inigo', 47, 48);
+pon('pieza', 37); pon('recorte', 38); pon('cierre', 39); pon('armario', 40); pon('album', 41, 42, 43); pon('alta', 44);
+pon('acta', 46); pon('inigo', 47, 48);
 
 // ---------------------------------------------------------------- utilidades de página
 async function nuevaPagina() {
@@ -249,14 +253,18 @@ try {
     const SUBS = [
       ['silla, sin la chaqueta', { intro_vista: true, torno_abierto: true, inigo_presentado: true }, [], ['chaqueta_ramirez'], 'pecera', 'silla', null],
       ['silla, con la chaqueta', { intro_vista: true, torno_abierto: true, inigo_presentado: true, chaqueta_cogida: true }, ['chaqueta_ramirez'], [], 'pajarera', 'silla', 'has:chaqueta_ramirez'],
-      ['reunión, sin mirar el orden del día', A2, [], [], 'sala_amazonas', 'reunion', null],
-      ['reunión, con el orden del día mirado', { ...A2, sala_amazonas_orden_visto: true }, [], [], 'sala_amazonas', 'reunion', 'sala_amazonas_orden_visto'],
-      ['turno, sin turno', { ...A2, sala_becario_sin_turno: true }, [], [], 'sala_amazonas', 'turno', null],
-      ['turno, en el Vending', { ...A2, sala_becario_sin_turno: true }, [], [], 'office', 'turno', null],
-      ['turno, con la pregunta de Gertrudis', { ...A2, sala_becario_sin_turno: true, gertrudis_pregunta: true }, [], [], 'sala_amazonas', 'turno', 'gertrudis_pregunta'],
+      // [simplificación] la reunión y el turno son opcionales: solo cuentan en foco (el jugador los intenta)
+      ['reunión, sin foco (opcional: no tapa el hueco)', A2, [], [], 'sala_amazonas', 'hueco', null],
+      ['reunión, sin mirar el orden del día (en foco)', { ...A2, 'obj:foco': 'reunion', 'obj:foco_n': 99 }, [], [], 'sala_amazonas', 'reunion', null],
+      ['reunión, con el orden del día mirado', { ...A2, sala_amazonas_orden_visto: true, 'obj:foco': 'reunion', 'obj:foco_n': 99 }, [], [], 'sala_amazonas', 'reunion', 'sala_amazonas_orden_visto'],
+      ['turno, sin turno', { ...A2, sala_becario_sin_turno: true, 'obj:foco': 'turno', 'obj:foco_n': 99 }, [], [], 'sala_amazonas', 'turno', null],
+      ['turno, en el Vending', { ...A2, sala_becario_sin_turno: true, 'obj:foco': 'turno', 'obj:foco_n': 99 }, [], [], 'office', 'turno', null],
+      ['turno, con la pregunta de Gertrudis', { ...A2, sala_becario_sin_turno: true, gertrudis_pregunta: true, 'obj:foco': 'turno', 'obj:foco_n': 99 }, [], [], 'sala_amazonas', 'turno', 'gertrudis_pregunta'],
       // [P11] fuera «turno, con el atasco» (ya no es jugable) y «columna sin rotulador» (llega con el D1)
       // [P11] el CMS, condición del HUECO: antes de oír a Maripaz, la reunión; tras su negativa, el CMS (también en la Sala)
-      ['CMS caído, sin haber oído a Maripaz', { ...A2, cms_vivo: false }, [], [], 'pecera', 'reunion', null],
+      // [S2] sin haber oído a Maripaz, el hueco (no el CMS): «Mirar a Bruno» no habla de Maripaz y Siestatón antes de tiempo
+      ['CMS caído, sin haber oído a Maripaz ([S2]: el hueco)', { ...A2, cms_vivo: false }, [], [], 'pecera', 'hueco', null],
+      ['CMS caído, en la Sala, sin haber oído a Maripaz ([S2]: el hueco)', { ...A2, cms_vivo: false }, [], [], 'sala_amazonas', 'hueco', null],
       ['CMS caído, tras el aviso de Maripaz (Redacción)', { ...A2, cms_vivo: false, maripaz_pide_web: true }, [], [], 'pecera', 'cms', null],
       ['CMS caído, tras la negativa de Maripaz (Sala)', { ...A2, cms_vivo: false, maripaz_pide_web: true, sala_becario_sin_turno: true, reunion_terminada: true }, [], [], 'sala_amazonas', 'cms', null],
       ['CMS caído, en Sistemas', { ...A2, cms_vivo: false, maripaz_pide_web: true }, [], [], 'cpd', 'cms', null],
@@ -264,16 +272,17 @@ try {
       ['firma, sin el manual', { ...A2, nota_gasto_presentada: true, fax_con_papel: true, evaristo_escuchado: true, casilla_fuente: true }, [], ['manual_fax'], 'catacumba', 'firma', '!has:manual_fax'],
       ['firma, sin el manual y con el CMS caído', { ...A2, cms_vivo: false, nota_gasto_presentada: true, fax_con_papel: true, evaristo_escuchado: true, casilla_fuente: true }, [], ['manual_fax'], 'catacumba', 'firma', '!has:manual_fax'],
       ['firma, con el manual', { ...A2, nota_gasto_presentada: true, fax_con_papel: true, evaristo_escuchado: true, casilla_fuente: true }, ['manual_fax'], [], 'catacumba', 'firma', null],
-      // [P12] fuera la otra palabra: sin la frase de Brais, una sola variante (con o sin rotulador)
-      ['columna, sin la frase', { ...A3, album_validado: true }, [], ['rotulador_rojo'], 'pecera', 'columna', '!rep_13'],
-      ['columna, sin la frase y con rotulador', { ...A3, album_validado: true }, ['rotulador_rojo'], [], 'pecera', 'columna', '!rep_13'],
+      // [simplificación] el alta: con el álbum en la mano, a Eutimio (también si ya se lo enseñó a Anselmo)
+      ['alta, con el álbum', { ...A3, eventos_acto3_entrada: true, eventos_album_dado: true, silla_112_vista: true }, ['album_eventos'], [], 'cpd', 'alta', null],
+      ['alta, con el álbum ya enseñado a Anselmo', { ...A3, eventos_acto3_entrada: true, eventos_album_dado: true, silla_112_vista: true, album_validado: true }, ['album_eventos'], [], 'pecera', 'alta', null],
       // [P12] [P15] el álbum: antes de subir a Eventos, «El álbum»; desde la entrada (o la negativa), la silla de Pilar
       ['álbum, Brais encontrado', { ...A3 }, [], [], 'cpd', 'album', null],
       ['silla de Pilar, oída la 112 al entrar', { ...A3, eventos_acto3_entrada: true }, [], [], 'eventos', 'silla_pilar', null],
       ['silla de Pilar, tras la negativa', { ...A3, pilar_nego_album: true }, [], [], 'eventos', 'silla_pilar', 'pilar_nego_album'],
       ['silla de Pilar, con la silla vista', { ...A3, eventos_acto3_entrada: true, silla_112_vista: true }, [], [], 'cpd', 'silla_pilar', 'silla_112_vista'],
       ['silla de Pilar, con la silla vista y la negativa', { ...A3, pilar_nego_album: true, silla_112_vista: true }, [], [], 'eventos', 'silla_pilar', 'silla_112_vista pilar_nego_album'],
-      ['columna, con todo', { ...A3, album_validado: true, rep_13: true }, ['rotulador_rojo'], [], 'pecera', 'columna', null],
+      // [simplificación] la columna del kanban, opcional: con Brais ya libre, el rotulador y la R13, en foco
+      ['columna, con todo (en foco)', { ...A3, ruben_libre: true, rep_13: true, 'obj:foco': 'columna', 'obj:foco_n': 99 }, ['rotulador_rojo'], [], 'pecera', 'columna', null],
       ['boli, sin la regla (en foco)', { ...A2, 'obj:foco': 'boli', 'obj:foco_n': 99 }, [], [], 'catacumba', 'boli', '!custodia_regla'],
       ['boli, con la regla', { ...A2, custodia_regla: true, 'obj:foco': 'boli', 'obj:foco_n': 99 }, [], [], 'pecera', 'boli', null],
       ['boli, con el boli muerto', { ...A2, custodia_regla: true, boli_muerto_cogido: true, 'obj:foco': 'boli', 'obj:foco_n': 99 }, ['boli_muerto'], [], 'pecera', 'boli', 'has:boli_muerto'],
@@ -333,7 +342,7 @@ try {
       for (let k = 0; k < 3; k++) { __game.clearLog(); await __game.scene('pistas'); L.push(...__game.log.map(l => l.text)); }
       return L;
     });
-    ok(!rep.includes('Me faltan réplicas.'), 'D4 con las cinco réplicas que hacen falta (sin R01, R07, R15): la abuela no dice «Me faltan réplicas.»');
+    ok(!rep.includes('Me faltan réplicas.'), 'D4 con las cinco réplicas que hacen falta (sin R01, R07, R15): la abuela no dice «Me faltan réplicas.» ([simplificación] y se gana seguro: aguanta cuatro fallos)');
     await T.ctx.close();
   }
 

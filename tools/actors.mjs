@@ -29,14 +29,15 @@ await page.goto(base + 'tools/serve.mjs');   // any same-origin page, then repla
 await page.setContent(`<!doctype html><html><body style="margin:0;background:#000"><canvas id="c"></canvas>
 <script type="module">
   import actors from '${base}content/actors.js';
-  import { paperDoll, getFrame } from '${base}engine/sprites.js';
+  import { getFrame } from '${base}engine/sprites.js';
+  import { munecoLimpio } from '${base}engine/muneco-limpio.js';
   import { drawText } from '${base}engine/font.js';
   const S = ${scale};
   const list = [], pres = [];
   for (const [id, def] of Object.entries(actors)) {
     if (def.presence) { list.push({ id, def, presence: def.presence, label: def.name }); continue; }
-    list.push({ id, def, sprite: def.sprite || paperDoll(def.doll || {}), label: def.name });
-    for (const [k, v] of Object.entries(def.variants || {})) list.push({ id: id + ':' + k, def, sprite: v.sprite || paperDoll({ ...(def.doll || {}), ...(v.doll || {}) }), label: (def.name.length > 9 ? def.name.split(' ')[0] : def.name) + ' (' + k + ')' });
+    list.push({ id, def, sprite: def.sprite || munecoLimpio(def.doll || {}), label: def.name });
+    for (const [k, v] of Object.entries(def.variants || {})) list.push({ id: id + ':' + k, def, sprite: v.sprite || munecoLimpio({ ...(def.doll || {}), ...(v.doll || {}) }), label: (def.name.length > 9 ? def.name.split(' ')[0] : def.name) + ' (' + k + ')' });
   }
   list.sort((a, b) => (a.presence ? 1 : 0) - (b.presence ? 1 : 0));
   const COLS = 5, CW = 92, CH = 96;

@@ -24,7 +24,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
-import { STEPS } from './walk-data.mjs';
+import { STEPS, CON_OPCIONALES } from './walk-data.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -90,7 +90,9 @@ if (quiere('propias')) {
     await R.startDismisser();
     await G(() => __game.newGame());
     const porPaso = {};
-    for (const s of STEPS) {
+    // [simplificación] con los opcionales en su sitio (la reunión 26-28 y el kanban 45, que siguen jugándose); la medida
+    // del camino principal cuenta solo los 42 pasos de STEPS
+    for (const s of CON_OPCIONALES) {
       const k0 = await G(() => __game.log.length);
       for (const a of s.acc) await R.run(a);
       await G(() => __game.waitIdle());
@@ -99,11 +101,11 @@ if (quiere('propias')) {
       if (s.n === 23) await G(() => __game.save('e5_asc_23'));    // (Sistemas, Acto II: para §11.2.8)
       if (s.n === 40) await G(() => __game.save('e5_asc_41'));    // (Sistemas, Acto III; E6: paso 40)
     }
-    const todo = Object.values(porPaso).flat();
+    const todo = STEPS.flatMap(s => porPaso[s.n] || []);
     const en = (t) => Object.entries(porPaso).filter(([, L]) => L.some(l => l.text.includes(t))).map(([n, L]) => [Number(n), L.filter(l => l.text.includes(t)).length]);
     const f1 = en('El modelo es de fuera. El prompt es de dentro.'), f2 = en('Entonces es de la casa.');
     ok(f1.length === 1 && f1[0][0] === 37 && f1[0][1] === 1, `«El modelo es de fuera. El prompt es de dentro.»: una vez, en el paso 37 de E6 (${JSON.stringify(f1)})`);
-    ok(f2.length === 1 && f2[0][0] === 45 && f2[0][1] === 1, `«…Entonces es de la casa.»: una vez, en el paso 45 de E6 (${JSON.stringify(f2)})`);
+    ok(f2.length === 1 && f2[0][0] === 45 && f2[0][1] === 1, `«…Entonces es de la casa.»: una vez, en el paso 45 de E6 (el kanban, opcional desde la simplificación) (${JSON.stringify(f2)})`);
     // medida: cadenas dichas (opciones elegidas incluidas), sin avisos ni tarjeta; minutos = Σ speechDuration (texto ×1)
     const dichas = todo.filter(l => l.who !== 'aviso' && l.who !== 'tarjeta');
     const ms = (t) => Math.max(1100, 900 + t.length * 55);

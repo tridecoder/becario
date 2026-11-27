@@ -1,4 +1,6 @@
-// Datos del walkthrough del guion nuevo, tandas 2 y 3 ([P11] [P12]: 46 pasos; los números son los de la ENMIENDA E6 §7,
+// [simplificación] 42 pasos (PROPUESTA_SIMPLIFICACION.md, opciones A-D): fuera del camino la reunión (26-28) y el
+// kanban (45), que pasan a `OPCIONALES`; el 44 es ahora el álbum a Eutimio. Acto I 16 · Acto II 17 · Acto III 9.
+// Antes: datos del walkthrough del guion nuevo, tandas 2 y 3 ([P11] [P12]: 46 pasos; los números son los de la ENMIENDA E6 §7,
 // con huecos). Fuera, respecto a E6 (49): 19 (Mirar el fax: la pegatina; el manual lo da Eutimio en la R-3, paso 21), 22
 // («Ticket 0.441») y 35 (la coma con Aurora: el correo lo da Evaristo, paso 31). El 42 era el rotulador del termómetro (lo
 // da Maripaz al perder el D1, paso 29); [P12] [P14] ahora es mirar la silla del armario 27 (la 112 de Eventos), y el 43
@@ -39,9 +41,6 @@ export const STEPS = [
   { n: 23, sala: 'cpd', txt: 'Hablar paco → consultor (antes 22)', acc: [['verbo', 'hablar', 'paco_ticket'], ['opcion', '¿Algún cotilleo del consultor?'], ['cerrar']], esp: {flags: ['rep_12']} },
   { n: 24, sala: 'pecera', txt: 'Hablar yoli → hilo (antes 23)', acc: [['ir', 'pecera'], ['verbo', 'hablar', 'yoli_tendencias'], ['opcion', '¿Algún hilo bueno esta noche?'], ['cerrar']], esp: {flags: ['rep_08']} },
   { n: 25, sala: 'pecera', txt: 'Hablar anselmo → Yoli (antes 24)', acc: [['verbo', 'hablar', 'anselmo_monolito'], ['opcion', '¿Qué tal con Yoli?'], ['cerrar']], esp: {flags: ['rep_09']} },
-  { n: 26, sala: 'sala_amazonas', txt: '[E5] Mirar orden_del_dia → el punto 3', acc: [['ir', 'sala_amazonas'], ['verbo', 'mirar', 'orden_del_dia']], esp: {flags: ['sala_amazonas_orden_visto']} },
-  { n: 27, sala: 'sala_amazonas', txt: '[E5] Gervasio → «Los becarios no tienen turno»', acc: [['verbo', 'hablar', 'gervasio_acta'], ['opcion', '¿y cuáles son los siguientes pasos?'], ['cerrar']], esp: {flags: {sala_becario_sin_turno: true, reunion_terminada: false}} },
-  { n: 28, sala: 'sala_amazonas', txt: '[E6] Hablar tele → «Buenas noches, Gertrudis» → «¿Y cuáles son los siguientes pasos?» → estampida ([P11] el atasco se resuelve solo) (antes 28-29)', acc: [['verbo', 'hablar', 'tele_amazonas'], ['opcion', 'Buenas noches, Gertrudis.'], ['opcion', '¿Y cuáles son los siguientes pasos?']], esp: {flags: ['gertrudis_pregunta', 'reunion_terminada', 'sala_amazonas_estampida'], sala: 'sala_amazonas'} },
   { n: 29, sala: 'sala_amazonas', txt: 'Maripaz → D1 (pop-up antes del menú) (E5 30)', acc: [['ir', 'sala_amazonas'], ['verbo', 'hablar', 'maripaz_remitido'], ['opcion', 'Siestatón no ha confirmado la página 7.'], ['duelo', ['R08', 'R04', 'R11', {objeto: 'ficha_pagina_7'}]], ['cerrar']], esp: {flags: ['duelo_maripaz_ganado', 'casilla_hueco', 'bruno_con_banner'], tiene: ['ficha_pagina_7', 'rotulador_rojo']} },
   { n: 30, sala: 'administracion', txt: 'Begoña: nota de gasto (E5 31)', acc: [['ir', 'administracion'], ['verbo', 'hablar', 'begona_triplicado'], ['opcion', 'Quiero presentar una nota de gasto.'], ['opcion', 'La señal de la cena de Navidad.'], ['opcion', 'Lo que sea.'], ['opcion', 'Aquí tiene. Un sobre de azúcar. Es casi un ticket.'], ['opcion', 'Pues enséñeme cómo es una nota bien hecha'], ['cerrar']], esp: {tiene: ['fotocopia_nota_direccion', 'copias_rechazadas'], flags: ['nota_gasto_presentada'], notiene: ['sobre_azucar']} },
   { n: 31, sala: 'administracion', txt: '[P11] Evaristo: escuchar hasta el final → él mismo da el correo (E5 32)', acc: [['verbo', 'hablar', 'evaristo_salvedad'], ['opcion', '¿Para qué me ha llamado?'], ['opcion', '¿De qué trata?'], ['opcion', 'Siga.'], ['cerrar']], esp: {flags: ['evaristo_escuchado', 'rep_16', 'correo_evaristo_listo'], tiene: ['correo_evaristo']} },
@@ -56,24 +55,41 @@ export const STEPS = [
   { n: 41, sala: 'cpd', txt: 'Hablar ruben → discursos (E5 42)', acc: [['verbo', 'hablar', 'ruben'], ['opcion', '¿Escribiste tú los discursos de Íñigo?'], ['cerrar']], esp: {flags: ['rep_13']} },
   { n: 42, sala: 'cpd', txt: '[P12] [P14] Mirar silla_armario → «EVENTOS · 112» (abre la opción de Pilar)', acc: [['ir', 'cpd'], ['verbo', 'mirar', 'silla_armario']], esp: {flags: ['silla_112_vista']} },
   { n: 43, sala: 'eventos', txt: '[P12] Eventos (al entrar: la trituradora, «La 112, sin aparecer») → Pilar: «Creo que sé dónde está tu 112.» → el armario 27 → álbum (E5 44)', acc: [['ir', 'eventos'], ['verbo', 'hablar', 'pilar_escaleta'], ['opcion', 'Creo que sé dónde está tu 112.'], ['opcion', 'En el armario 27, en Sistemas.'], ['cerrar']], esp: {tiene: ['album_eventos'], flags: ['eventos_acto3_entrada', 'eventos_album_dado']} },
-  { n: 44, sala: 'pecera', txt: '[E5] Álbum a Anselmo → «Las fotos me valen» (E4 S5 salta al entrar) (E5 45)', acc: [['ir', 'pecera'], ['dar', 'album_eventos', 'anselmo_monolito'], ['cerrar']], esp: {flags: {album_validado: true, discover_ganador: '*'}, notiene: ['album_eventos']} },
-  { n: 45, sala: 'pecera', txt: '[E5] Rotulador + kanban → SALIDA EN VALOR (Bruno mueve el pósit) (E5 46) [E7 F6: dos tiempos]', acc: [['ir', 'pecera'], ['usar', 'rotulador_rojo', 'kanban'], ['opcion', 'SALIDA EN VALOR']], esp: {tiene: ['ticket_n1', 'rotulador_rojo'], flags: {posit_descopeado: true, ruben_libre: true, columna_kanban: 'salida'}} },
-  { n: 46, sala: 'pajarera', txt: '[E6] Gervasio en la puerta → D3: R07 y la frase a medias (R03) (E5 47) [E7: Gervasio escribe a trozos; en modo rápido, entera]', acc: [['ir', 'pajarera'], ['verbo', 'hablar', 'gervasio_acta'], ['opcion', 'Necesito el acta de la última reunión.'], ['duelo', ['R07', 'R03', {objeto: 'fotocopia_nota_direccion'}]], ['cerrar']], esp: {flags: ['duelo_gervasio_ganado', 'sala_abierta'], tiene: ['acta_reunion'], notiene: ['fotocopia_nota_direccion']} },
+  { n: 44, sala: 'cpd', txt: '[simplificación] Dar el álbum a Eutimio → ticket nº 1 cerrado («Una foto…»), Brais libre; el álbum vuelve', acc: [['ir', 'cpd'], ['dar', 'album_eventos', 'paco_ticket']], esp: {flags: {ruben_libre: true}, tiene: ['ticket_n1', 'album_eventos']} },
+  { n: 46, sala: 'pajarera', txt: '[E6] Gervasio en la puerta → D3: R07 y la frase a medias (R03) (E5 47) [E7: Gervasio escribe a trozos; en modo rápido, entera]', acc: [['ir', 'pajarera'], ['verbo', 'hablar', 'gervasio_acta'], ['opcion', 'Necesito el acta de la última reunión.'], ['duelo', ['R07', 'R03', {objeto: 'fotocopia_nota_direccion'}]], ['cerrar']], esp: {flags: {duelo_gervasio_ganado: true, sala_abierta: true, discover_ganador: '*'}, tiene: ['acta_reunion'], notiene: ['fotocopia_nota_direccion']} },
   { n: 47, sala: 'pajarera', txt: 'Usar puerta_sala → 7.4 (E5 48)', acc: [['ir', 'pajarera'], ['verbo', 'usar', 'puerta_sala']], esp: {sala: 'sala_amazonas'} },
   { n: 48, sala: 'sala_amazonas', txt: 'Duelo D4 (Íñigo), tres remates (E5 49)', acc: [['duelo', ['R10', 'R12', {objeto: 'ticket_n1'}, 'R13', 'R05', {objeto: 'acta_reunion'}, 'R16', {objeto: 'correo_evaristo'}]]], esp: {flags: ['duelo_inigo_ganado'], notiene: []} },
   { n: 49, sala: 'sala_amazonas', txt: 'Empujar lector_medio → final (E5 50)', acc: [['verbo', 'empujar', 'lector_medio']], esp: {flags: ['lector_derribado', 'juego_terminado']} },
 ];
+
+// [simplificación] (PROPUESTA_SIMPLIFICACION.md) pasos OPCIONALES: ya no están en el recorrido canónico (42 pasos),
+// pero se siguen jugando igual. La reunión (26-28: el orden del día, Gervasio «sin turno», la tele, la estampida y el
+// atasco) ya no hace falta para el HUECO; el kanban (45) ya no saca a Brais (lo saca Eutimio con el álbum, paso 44).
+export const OPCIONALES = [
+  { n: 26, sala: 'sala_amazonas', txt: '[E5] Mirar orden_del_dia → el punto 3', acc: [['ir', 'sala_amazonas'], ['verbo', 'mirar', 'orden_del_dia']], esp: {flags: ['sala_amazonas_orden_visto']} },
+  { n: 27, sala: 'sala_amazonas', txt: '[E5] Gervasio → «Los becarios no tienen turno»', acc: [['verbo', 'hablar', 'gervasio_acta'], ['opcion', '¿y cuáles son los siguientes pasos?'], ['cerrar']], esp: {flags: {sala_becario_sin_turno: true, reunion_terminada: false}} },
+  { n: 28, sala: 'sala_amazonas', txt: '[E6] Hablar tele → «Buenas noches, Gertrudis» → «¿Y cuáles son los siguientes pasos?» → estampida ([P11] el atasco se resuelve solo) (antes 28-29)', acc: [['verbo', 'hablar', 'tele_amazonas'], ['opcion', 'Buenas noches, Gertrudis.'], ['opcion', '¿Y cuáles son los siguientes pasos?']], esp: {flags: ['gertrudis_pregunta', 'reunion_terminada', 'sala_amazonas_estampida'], sala: 'sala_amazonas'} },
+  { n: 45, sala: 'pecera', txt: '[simplificación] OPCIONAL: rotulador + kanban → SALIDA EN VALOR (con Brais ya libre; sin ascensor ni ticket) [E7 F6: dos tiempos]', acc: [['ir', 'pecera'], ['usar', 'rotulador_rojo', 'kanban'], ['opcion', 'SALIDA EN VALOR']], esp: {tiene: ['ticket_n1', 'rotulador_rojo'], flags: {posit_descopeado: true, ruben_libre: true, columna_kanban: 'salida'}} },
+];
+/** Todos los pasos (canónicos y opcionales), para buscar por número. */
+export const TODOS = [...STEPS, ...OPCIONALES];
+export const paso = (n) => TODOS.find(s => s.n === n);
+/** El recorrido de antes con los opcionales en su sitio (26-28 tras el 25; 45 tras el 44): lo juegan los extras. */
+export const CON_OPCIONALES = STEPS.flatMap(s => (s.n === 25 ? [s, ...OPCIONALES.filter(o => o.n < 29)] : s.n === 44 ? [s, paso(45)] : [s]));
 
 // E6 §7.3: como E5, renumerado (Begoña y Evaristo antes de la Sala; fax y FIRMA antes de la FUENTE; en el III, acta antes
 // del álbum: peor caso). [P11] Sin los pasos 19, 22, 35 y 42. La vía del Vending para la pregunta se prueba en extras
 // (XE6-3). ALT2: la reunión antes que el apagón (Maripaz se niega con la web caída y vuelve tras la R-3) y la FIRMA como
 // último requisito (la escena del pósit no sale: la línea de respaldo de Íñigo en la 7.3a; ver test-guion3-t2).
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-const sin = (l) => l.filter(n => ![19, 22, 35].includes(n));
+const sin = (l) => l.filter(n => ![19, 22, 35, 26, 27, 28, 45].includes(n));   // [simplificación] fuera los opcionales
 // [P15] el paso 3 (el café de Celestino) va tras el torno (7): antes de abrirlo, la opción no sale
 const ini = (b) => [1, 2, 4, 5, 6, 7, 3, ...range(8, b)];
 // ALT2 ([P11]): Administración antes que la reunión; la reunión con la web caída (Maripaz no juega el D1 hasta la R-3);
 // el apagón y la R-3 después de la estampida; la FIRMA como último requisito (D2 tras el recorte).
-export const ALT2 = sin([...ini(18), 30, 31, 26, 27, 28, 20, 21, 23, 24, 25, 29, 32, 33, 34, 37, 38, 36, 39, ...range(40, 49)]);
+// [simplificación] ALT2 juega además los OPCIONALES: la reunión empieza antes que la web (26-27: Maripaz pide la web), el
+// D1 con la reunión aún en marcha (29) y la estampida después (28: Maripaz se queda en la Sala y el atasco va igual); en
+// el III, el kanban con Brais ya libre (45). 46 pasos.
+export const ALT2 = [...ini(18), 30, 31, 26, 27, 20, 21, 23, 24, 25, 29, 28, 32, 33, 34, 37, 38, 36, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49];
 // [P12] en el III, el acta antes que la silla del armario y el álbum (antes, el rotulador iba aquí entre 44 y 45)
-export const ALT = sin([...ini(23), 30, 31, 24, 25, 26, 27, 28, 29, 32, 36, 33, 34, 35, ...range(37, 41), 46, 42, 43, 44, 45, 47, 48, 49]);
+export const ALT = sin([...ini(23), 30, 31, 24, 25, 29, 32, 36, 33, 34, ...range(37, 41), 46, 42, 43, 44, 47, 48, 49]);

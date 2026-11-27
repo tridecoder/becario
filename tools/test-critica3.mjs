@@ -327,8 +327,8 @@ try {
   }
   await goto('pecera');
   let d = await brunoDice();
-  // [P11] el CMS cuelga del HUECO: sin haber oído a Maripaz, la meta del acto es la reunión; tras oírla, el CMS
-  must(d.includes(M.reunion), `N2: Acto II en la Redacción, sin CMS ni Maripaz oída: «${M.reunion}» (dice ${JSON.stringify(d)})`);
+  // [P11] el CMS cuelga del HUECO. [S2] cuenta desde que Maripaz pide la web: antes, la meta del hueco (no la del CMS)
+  must(d.includes(M.hueco) && !d.includes(M.cms) && !d.includes(M.reunion), `N2: Acto II en la Redacción, sin CMS ni Maripaz oída: «${M.hueco}» (dice ${JSON.stringify(d)})`);
   await setFlags({ maripaz_pide_web: true });
   d = await brunoDice();
   must(d.includes(M.cms), `N2: Acto II en la Redacción, sin CMS y con Maripaz oída: «${M.cms}» (dice ${JSON.stringify(d)})`);

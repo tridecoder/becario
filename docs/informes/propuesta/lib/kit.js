@@ -4,8 +4,8 @@
 import {
   PAL, rect, hline, vline, frameRect, px, line, poly, ellipse, paint, bevel, ditherOverlay, gradV, gradH, noise,
   glow, shadowEllipse, ditherPick, hash2, shade, mix, label, measureText, fadeRows,
-} from '../../../../engine/draw.js';
-import { tiny, tinyW } from '../../../../content/rooms/art/lib-oficina.js';
+} from './arte-viejo/draw.js';
+import { tiny, tinyW } from './arte-viejo/lib-oficina.js';
 
 // ------------------------------------------------------------------ código de color
 // Planta → banda de la placa (número de planta). Departamento → acento (filete, suelo de zona, luz).

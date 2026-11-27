@@ -285,7 +285,14 @@ try {
   await verb('mirar', 'maripaz_remitido');
   ok(await logHas('con una tableta llena de anuncios') === 1, 'Mirar Maripaz');
   await verb('hablar', 'maripaz_remitido');
-  ok(await logHas('Le estoy vendiendo el orden del día a Mercados.') === 1 && !(await state()).dialog && !(await flag('maripaz_popup_n')), 'antes de la estampida: sin pop-up ni menú');
+  // [simplificación] Maripaz atiende aunque siga la reunión: pop-up y menú; su «Ahora no…» pasa a murmullo
+  ok(!(await logHas('Le estoy vendiendo el orden del día a Mercados.')) && (await state()).dialog && (await state()).dialog.includes('Siestatón no ha confirmado la página 7.') && (await flag('maripaz_popup_n')) === 1,
+    'antes de la estampida: Maripaz ya atiende (pop-up y menú)');
+  ok(await G(() => { const d = __game.game.content.rooms.sala_amazonas.actors.find(a => a.id === 'maripaz_remitido'); return d.murmurs({ flag: (k) => __game.getFlag(k) }).includes('Ahora no. Le estoy vendiendo el orden del día a Mercados.'); }),
+    '«Ahora no. Le estoy vendiendo el orden del día a Mercados.»: ahora es murmullo, mientras dura la reunión');
+  await choose('Luego vuelvo.');
+  // (la serie de pop-ups y la despedida se prueban abajo, tras la estampida: se deja como estaban)
+  await G(() => { __game.setFlag('maripaz_popup_n', 0); delete __game.game.state.dialogs['despedida_oida:maripaz_sala.Luego vuelvo.']; __game.clearLog(); });
   await verb('empujar', 'maripaz_remitido');
   ok(await logHas('Si me mueves a mí, se mueve la página 7.') === 1, 'Empujar (mazo)');
   await verb('dar', 'maripaz_remitido', 'ficha_pagina_7');
@@ -398,7 +405,7 @@ try {
   await G(() => __game.waitIdle());
   let st = await state();
   ok(st.flags.duelo_maripaz_ganado && st.flags.casilla_hueco && st.flags.bruno_con_banner, 'paso 26: duelo_maripaz_ganado, casilla_hueco, bruno_con_banner');
-  ok(await logHas('¿Y quién me firma que esa página es noticia y no un hueco para anuncios?') === 1 && await logHas('Sellada por Aurora. Impar.') === 1, 'remate con la ficha');
+  ok(await logHas('¿Y si suelto la página y se queda en blanco? Un blanco no lo cobro.') === 1 && await logHas('Sellada por Aurora. Impar.') === 1, 'remate con la ficha ([simplificación]: el blanco que no cobra)');
   ok(await logHas('Siestatón, a la web. Allí caben en todas partes.') === 1 && await logHas('Impar, y sin faldón.') === 1, 'victoria (§4.3)');
   ok(await logHas('Tenías la espalda desaprovechada.') === 1 && await logHas('Y quitad el ronquido de la espera.') === 1, 'el adhesivo y el ronquido');
   ok(await logHas('Estamos a un metro.') === 0, 'la victoria tras las revanchas, sin el planteamiento');
@@ -581,7 +588,7 @@ try {
   await give('ticket_n1', 'acta_reunion', 'correo_evaristo');
   await enterClimax();
   await G(() => __game.clearLog());
-  for (let i = 0; i < 3; i++) await pickWeak();
+  for (let i = 0; i < 4; i++) await pickWeak();   // [simplificación] el D4 aguanta cuatro fallos
   await G(() => __game.waitIdle());
   st = await state();
   ok(!st.duel && st.lastDuel.result === 'lost', 'D4 perdido');

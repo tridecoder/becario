@@ -37,7 +37,7 @@ const actors = (await import('../content/actors.js')).default;
 const obj = (id) => pistas.OBJETIVOS.find(o => o.id === id);
 // [P11] el rotulador llega con el D1 (antes del Acto III): fuera el sub-estado «sin rotulador» de `columna`; la pista
 // principal sigue hablando del rotulador (el de Maripaz) y del tablero
-ok(!obj('columna').sub.some(s => s.si === '!has:rotulador_rojo'), '[P11] `columna` sin la variante «sin rotulador» (llega con el D1)');
+ok(!(obj('columna').sub || []).some(s => s.si === '!has:rotulador_rojo'), '[P11] `columna` sin la variante «sin rotulador» (llega con el D1)');
 ok(/rotulador/i.test(obj('columna').niveles[2][0]) && obj('columna').niveles[2][1] === 'Redacción: Usar el rotulador con el kanban. «SALIDA EN VALOR».', '`columna`, nivel 3: el rotulador, al tablero');
 ok(obj('turno').niveles[2][0] === 'A esa tele dale las buenas noches, como a la cafetera, y pregúntale.'
   && obj('turno').niveles[2][1] === 'Sala Amazonas: a la tele, «Buenas noches, Gertrudis». Y lo de los pasos.', '`turno` nivel 3: la tele (E362, E363; E7 P-turno3; bloqueos: con sitio)');

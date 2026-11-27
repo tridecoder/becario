@@ -25,7 +25,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
 import { createRunner, StepFail } from './walk-lib.mjs';
-import { STEPS, ALT2 } from './walk-data.mjs';
+import { STEPS, ALT2, TODOS } from './walk-data.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -116,7 +116,7 @@ async function salir() {
 }
 
 // ---- partidas
-const paso = (n) => STEPS.find(s => s.n === n);
+const paso = (n) => TODOS.find(s => s.n === n);         // [simplificación] también los opcionales (26-28, 45)
 async function jugar(lista) {
   await rapido(true);
   for (const n of lista) {
@@ -170,8 +170,8 @@ try {
     const mov = await import('../content/lib/movil.js');
     const o = (id) => P.OBJETIVOS.find(x => x.id === id);
     ok(P.DONDE.rep_12[1] === 'Sistemas: a Eutimio, «¿Algún cotilleo del consultor?».', 'R12: la nota de Bruno (y la pista de la libreta) ya no pide el CMS vivo');
-    ok(o('cms').meta === 'Sin web, Maripaz no pasa a Siestatón. Y la web no publica desde las cuatro.' && [].concat(o('cms').activo).includes('maripaz_pide_web'),
-      'objetivo CMS: la meta nueva; cuenta desde que Maripaz lo dice');
+    ok(o('cms').meta === 'Sin web, Maripaz no pasa a Siestatón. Y la web no publica desde las cuatro.' && o('cms').activo === 'maripaz_pide_web',
+      'objetivo CMS: la meta nueva; [S2] cuenta desde que Maripaz pide la web');
     ok(o('cms').niveles[2][1] === 'Sistemas: Tirar de la R-3 del regletero. La del pósit de Eutimio.', 'objetivo CMS: las pistas de siempre');
     const firma = o('firma').sub.find(s => s.si === '!has:manual_fax');
     ok(firma.niveles[1] === 'El de los cables guarda el manual de esa máquina. Arréglale lo suyo.'
@@ -240,7 +240,8 @@ try {
   await R.run(['ir', 'sala_amazonas']); await idle();
   ok((await ficha()).every(l => !l.includes('CMS en coma')), 'antes de oír a Maripaz, la ficha no tiene nota al margen del CMS');
   const a0 = await abuela('sala_amazonas');
-  ok(a0.obj === 'reunion', `antes de oír a Maripaz, la abuela manda a la reunión (${a0.obj})`);
+  // [S2] (VEREDICTO_JUEZ.md) el CMS cuenta desde que Maripaz pide la web: antes, el hueco (su N3 lleva a Maripaz)
+  ok(a0.obj === 'hueco' && a0.abuela.includes('La que se queda sentada es que quiere que le hables.'), `[S2] antes de oír a Maripaz, la abuela habla del hueco, no de la web (nivel 1; ${a0.obj})`);
   await clearLog();
   await raton('hablar', 'gervasio_acta');
   await until(() => !!__game.currentDialogOptions(), null, 20000);
@@ -252,7 +253,7 @@ try {
     'ficha: HUECO «Si la web publica.» y la nota al margen, ya oída Maripaz');
   ok(await meta('sala_amazonas') === 'Sin web, Maripaz no pasa a Siestatón. Y la web no publica desde las cuatro.', 'Mirar a Bruno (en la Sala): la meta del CMS');
   const a1 = await abuela('sala_amazonas');
-  ok(a1.obj === 'cms' && a1.abuela.includes('La tele de tu abuelo no iba si él la miraba. Apágale algo a alguien.'), 'la abuela: la pista del CMS (nivel 1)');
+  ok(a1.obj === 'cms' && a1.abuela.includes('La tele de tu abuelo no iba si él la miraba. Apágale algo a alguien.'), `[S2] oída Maripaz, la abuela: la pista del CMS (nivel 1: objetivo nuevo; ${a1.obj})`);
   await clearLog();
   await jugar([26, 27]);
   ok(!(await logHas('Si la web publicara.')), 'la segunda vez Gervasio no repite a Maripaz');
@@ -527,6 +528,9 @@ try {
     await partidaVieja('t2_d4', 't2_d4b', "for (const k of ['rep_10','rep_12','rep_13','rep_05','rep_16','rep_01','rep_07','rep_15']) st.flags[k] = false; st.flags.libreta_pistas = 0;");
     await clearLog();
     await G(() => { __game.doVerb('usar', 'puerta_sala'); });
+    // [simplificación] la puerta avisa antes de entrar (faltan réplicas): «Contestar igual.» entra
+    ok(await until(() => (__game.currentDialogOptions() || []).includes('Contestar igual.'), null, 30000) && await logHas('Para Íñigo me faltan cinco réplicas.'), 'la puerta avisa: «Para Íñigo me faltan cinco réplicas…»');
+    await G(() => __game.chooseText('Contestar igual.'));
     ok(await until(() => !!__game.state().duel, null, 60000), 'el clímax abre el D4 sin réplicas');
     await R.run(['perder']);
     await idle();

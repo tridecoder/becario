@@ -1,7 +1,7 @@
 // PROPUESTA · «greybox» de sala a 1x: paredes y suelos por zona (con su color), muebles, objetos como bloques, kit de
 // puertas/ascensor/escalera/placas real y los PNJ con sus sprites reales. Sirve de base a la maqueta (capa a 3x encima).
-import { PAL, rect, hline, vline, frameRect, poly, paint, ditherPick, hash2, bevel, gradV, ditherOverlay, shade, vignette } from '../../../../engine/draw.js';
-import { tiny } from '../../../../content/rooms/art/lib-oficina.js';
+import { PAL, rect, hline, vline, frameRect, poly, paint, ditherPick, hash2, bevel, gradV, ditherOverlay, shade, vignette } from './arte-viejo/draw.js';
+import { tiny } from './arte-viejo/lib-oficina.js';
 import { placa, rotuloDepto, rotuloDeptoW, ascensor, escalera, umbral, PLANTA } from './kit.js';
 import { actor, sentado, escalaSala } from './actores.js';
 

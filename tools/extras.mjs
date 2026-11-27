@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Walkthrough de EXTRAS: reproduce el recorrido del guion nuevo, tanda 2 (walk-data.mjs, 45 pasos) INTERCALANDO los pasos X de
+// Walkthrough de EXTRAS: reproduce el recorrido ([simplificación]: los 42 pasos de walk-data.mjs con los 4 OPCIONALES en su
+// sitio, `CON_OPCIONALES`: la reunión 26-28 y el kanban 45) INTERCALANDO los pasos X de
 // la tabla del plan §3.5 (con la ENMIENDA E1.9, E2 §10.1 —XE5, XE6—, los informes E2 de P1-P4, E5 §7.4 —XE5-1…11— y
 // E6 §11.1 —XE6-1…5— y E7 §6 —XE7-…—) en su sitio (`tras: N` = justo
 // después del paso N; `tras: 'XE3'` = después de ese paso X).
@@ -19,7 +20,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './serve.mjs';
-import { STEPS } from './walk-data.mjs';
+import { CON_OPCIONALES } from './walk-data.mjs';   // [simplificación] el recorrido con los opcionales en su sitio (26-28, 45)
 import { createRunner, StepFail } from './walk-lib.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -128,8 +129,10 @@ const X = [
   // XE7-F4 · «¿Falta mucho?»: Evaristo se va a escribir; el aviso del correo, solo la primera vez
   { n: 'XE7-F4', tras: 'XE5', sala: 'administracion', txt: '[E7] Evaristo → «¿Falta mucho?» (2.ª vez: [coherencia] la parte 2, no la 1 otra vez)', acc: [['enLog', 'aviso:Correo nuevo de Evaristo Salvedad: «Una cosita (1 de 3)».'], ['marca'], V('hablar', 'evaristo_salvedad'), O('¿Para qué me ha llamado?'), O('¿Falta mucho?'), SALIR, ['noDesdeMarca', '«Una cosita (1 de 3)»'], ['enLog', 'aviso:Correo nuevo de Evaristo Salvedad: «Una cosita (2 de 3)».']], esp: { flags: { evaristo_escuchado: false } } },
   // XE5-6 · sin rep_13: las tres columnas equivocadas y «Tráeme algo…» ([P12] fuera la otra palabra)
-  { n: 'XE5-6', tras: 44, sala: 'pecera', txt: '[E5] Columnas equivocadas ×3 sin rep_13', acc: [['guardar', 'xe5_45'], ['flag', 'rep_13', false], ['usar', 'rotulador_rojo', 'kanban'], O('DESPEDIDOS'), ['usar', 'rotulador_rojo', 'kanban'], O('HECHO (DE VERDAD)'), ['usar', 'rotulador_rojo', 'kanban'], O('FIRMAR EN PAPEL')], esp: { flags: { posit_descopeado: false, pecera_columna_mal_n: 3 }, log: ['Eso es «muerto» con corbata.', '«De verdad» no es un estado.', 'Eso es tuyo. Mi tablero no es tu diario.', 'Tráeme algo que no sea ni hecho ni muerto.'] } },
-  { n: 'XE5-6b', tras: 'XE5-6', sala: 'pecera', txt: '[E5] (cargar)', acc: [['cargar', 'xe5_45']], esp: { flags: ['album_validado', 'rep_13'] } },
+  { n: 'XE5-6', tras: 44, sala: 'pecera', txt: '[E5] Columnas equivocadas ×3 sin rep_13', acc: [['ir', 'pecera'], ['guardar', 'xe5_45'], ['flag', 'rep_13', false], ['usar', 'rotulador_rojo', 'kanban'], O('DESPEDIDOS'), ['usar', 'rotulador_rojo', 'kanban'], O('HECHO (DE VERDAD)'), ['usar', 'rotulador_rojo', 'kanban'], O('FIRMAR EN PAPEL')], esp: { flags: { posit_descopeado: false, pecera_columna_mal_n: 3 }, log: ['Eso es «muerto» con corbata.', '«De verdad» no es un estado.', 'Eso es tuyo. Mi tablero no es tu diario.', 'Tráeme algo que no sea ni hecho ni muerto.'] } },
+  { n: 'XE5-6b', tras: 'XE5-6', sala: 'pecera', txt: '[E5] (cargar)', acc: [['cargar', 'xe5_45']], esp: { flags: ['ruben_libre', 'rep_13'] } },
+  // [simplificación] el álbum a Anselmo, opcional y antes que a Eutimio: sus líneas, y el álbum vuelve a Bruno (el 44 sigue)
+  { n: 'XS-1', tras: 43, sala: 'pecera', txt: '[simplificación] Dar el álbum a Anselmo antes que a Eutimio (opcional): sus líneas y el álbum de vuelta', acc: [['ir', 'pecera'], ['dar', 'album_eventos', 'anselmo_monolito'], SALIR], esp: { flags: ['album_validado'], tiene: ['album_eventos'], log: ['anselmo_monolito:Las fotos me valen. Pero yo no escribo columnas nuevas.'] } },
   // E2 §5.7 + E6 §2.5: L1, L3 y L4 han sonado (la L4 ya no se pierde: suena en la primera entrada sin escena DESPUÉS de
   // abrir el armario, y Bruno contesta «Se llama Brais.»); la L5 espera a la siguiente entrada con ruben_libre. Los tres
   // RV de Tadeo, ya en el correo (sin aviso).
@@ -138,7 +141,7 @@ const X = [
 const hasta = args.hasta ?? null;
 const order = [];
 const after = (n) => { for (const x of X) if (x.tras === n) { order.push(x); after(x.n); } };
-for (const s of STEPS) { order.push(s); after(s.n); }
+for (const s of CON_OPCIONALES) { order.push(s); after(s.n); }
 const sueltos = X.filter(x => !order.includes(x));
 if (sueltos.length) { console.log('Pasos X sin sitio: ' + sueltos.map(x => x.n).join(', ')); process.exit(1); }
 const stopIdx = hasta == null ? order.length : order.findIndex(s => String(s.n) === String(hasta)) + 1 || order.length;
@@ -251,7 +254,7 @@ try {
   if (!args.lento) await G(() => __game.skipText(true));
   await R.startDismisser();
   await G(() => __game.newGame());
-  console.log('Walkthrough de extras (plan de comedia §3.5 + E1.9 + E2 §10.1 + E5 §7.4 + E6 §11.1): recorrido de 45 pasos (guion nuevo, tanda 2) + pasos X intercalados\n');
+  console.log('Walkthrough de extras (plan de comedia §3.5 + E1.9 + E2 §10.1 + E5 §7.4 + E6 §11.1): recorrido de 42 pasos + 4 opcionales ([simplificación]) + pasos X intercalados\n');
   for (const s of order.slice(0, stopIdx)) {
     try {
       const log0 = await G(() => __game.log.length);

@@ -222,7 +222,8 @@ try {
   await G(() => __game.skipText(false));
   // el café: D01
   await G(() => __game.giveItem('cafe'));
-  await T('dar', 'aurora_galerada', 'cafe', 'Y una reunión solo se acaba cuando alguien pregunta por el punto que nadie toca.', 'por los siguientes pasos', 'D01');
+  // [simplificación] D01 sale: Aurora ya no manda a acabar la reunión; dice quién tiene la página y dónde
+  await T('dar', 'aurora_galerada', 'cafe', 'Está en la Sala Amazonas, sentada en el planillo.', 'el punto que nadie toca', 'D01 → [simplificación]');
   ok(await flag('aurora_conto_pasos') && await flag('acto_2_iniciado'), 'el café sigue poniendo aurora_conto_pasos y acto_2_iniciado');
   await G(() => { if (__game.game.choice) __game.chooseText('Nada, Aurora'); }); await idle();
   await T('coger', 'libro_estilo', null, 'Ese libro, ni tocarlo; se consulta aquí, de pie y con las manos limpias.', 'Con las manos limpias.', 'C85');

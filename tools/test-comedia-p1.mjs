@@ -305,7 +305,7 @@ try {
   });
   await capturar(() => { __game.doVerb('tirar', 'papel_continuo'); },
     [['Plano detalle: ARMARIO 27', 'ruben-primer-plano', 1400], ['BECARIO DETECTADO.', 'ruben-titular'],
-      ['Eres mi fuente.', 'bruno-fuente'], ['tablero de Anselmo', 'armario-anselmo']]);   // E6 B8: fuera «Esa coma la conozco.» · [P6] el contagio, al árbol
+      ['Eres mi fuente.', 'bruno-fuente'], ['ticket nº 1 de Eutimio', 'armario-alta']]);   // E6 B8: fuera «Esa coma la conozco.» · [P6] el contagio, al árbol
   const probe = await G(() => { const g = __game.game; g.speak = g.__speakOrig; delete g.__speakOrig; return window.__probe; });
   const grito = probe.find(p => p.text === '¡EH! ¡QUE ES MI BORRADOR!'), primera = probe.find(p => p.text.startsWith('BECARIO DETECTADO'));
   must(grito && grito.armario === 'cerrado' && !grito.ruben, `4.6: al gritar, armario cerrado (${JSON.stringify(grito)})`);
@@ -318,13 +318,14 @@ try {
     'Yo pensé que era un contrato.', 'Eras lo único que pasaba.',
     'A mí, en bocadillos de atún. A Íñigo le pagan por mí 48.000 al mes.',
     'la impresora de los Despachos sale aquí.', 'Te lo mandé yo. Pensé: si sale en papel, alguien bajará a ver quién lo filtró.', '...Eres mi fuente.',
-    'Mi baja está en un pósit del tablero de Anselmo, en POR HACER.',
-    'Y Anselmo no mueve un pósit sin pruebas de que existo.', 'Solo salgo de fondo, en las de Eventos.'], '4.6 + E2 §5.4 + [P11] [P14] F.P.');
+    'Mi alta es el ticket nº 1 de Eutimio. Pendiente desde julio.',                  // [simplificación] el alta, en Sistemas
+    'Y Eutimio no da de alta a nadie sin foto.', 'Solo salgo de fondo, en las de Eventos.'], '4.6 + E2 §5.4 + [P11] [P14] F.P. + [simplificación]');
+  await expectNoLog(['Mi baja está en un pósit', 'Anselmo no mueve un pósit'], '[simplificación] fuera el pósit del tablero de Anselmo');
   await expectNoLog(['EL 4 TE SORPRENDERÁ', '¿Me traes un táper, ya que vas?', 'la impresora de Íñigo'], '[P6] [P14] fuera de la escena');
   await expectNoLog(['Nemesio', 'Cuarenta y ocho mil.', 'Seis años en la web. Se pega.', 'Entonces el nuevo soy yo.', 'Qué ilusión.', '¿Tú eres el nuevo?', 'Bocadillos de máquina',
     '¿Lo has hecho tú?', '¿Cuál es el 4?'], 'E2 armario (§7.2, §7.4 paso 37, fase B (10))');
   await clearLog(); await verb('tirar', 'ruben');
-  await expectLog(['Y el pósit es de Anselmo.'], 'E2 §2.6.5 (cpd.js:477)');
+  await expectLog(['Su alta es un ticket, y el ticket es de Eutimio.'], 'E2 §2.6.5 (cpd.js) · [simplificación]');
   must((await roomOf('ruben')) === 'cpd' && (await objState('armario_27')) === 'abierto', '4.6: Brais en Sistemas con el armario abierto');
   await goto('vestibulo', 'cpd'); await goto('cpd', 'vestibulo');
   must(!(await logHas('¡Sale un chaval del banquillo')), 'E2 fase B (8): Celestino retransmite el hallazgo de Brais');

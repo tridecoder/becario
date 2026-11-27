@@ -1,6 +1,6 @@
 // Title screen, pause/save/load menu, ending credits.
 import { drawText, measure, wrap, LINE_H } from './font.js';
-import { rect, ditherOverlay, frameRect, gradV, PAL, hline } from './draw.js';
+import { rect, frameRect, gradV, PAL, hline } from './draw.js';
 import { toggleFullscreen, fullscreenLabel, isStandalone } from './fullscreen.js';
 
 export const C = { item: '#9cbcec', hover: '#ffe27a', dis: '#8e8a9e', title: '#f4e6c0', box: '#0e0c1a', boxLine: '#4a4070', faint: '#a49ec4' };
