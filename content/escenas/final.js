@@ -384,15 +384,28 @@ function cajaDe(cv, filas) {
   cajas.set(k, c);
   return c;
 }
+let lienzoAurora = null;             // la escena se pinta a mitad de tamaño y se amplía ×2 (Aurora llena el cuadro)
 function planoAurora(g, x, y, w, h, k, game) {
+  const iw = w >> 1, ih = h >> 1;
+  if (!lienzoAurora) lienzoAurora = document.createElement('canvas');
+  if (lienzoAurora.width !== iw || lienzoAurora.height !== ih) { lienzoAurora.width = iw; lienzoAurora.height = ih; }
+  const o = lienzoAurora.getContext('2d');
+  o.clearRect(0, 0, iw, ih);
+  const conAurora = escenaAurora(o, 0, 0, iw, ih, k, game);
   rect(g, x - 2, y - 2, w + 4, h + 4, PAL.ink[0]);
+  g.save(); g.imageSmoothingEnabled = false; g.drawImage(lienzoAurora, x, y, iw * 2, ih * 2); g.restore();
+  drawText(g, 'LIBRO DE ESTILO', x + w / 2, y + 2 * (ih - 18) + 11, PAL.paper[4], { outline: null, align: 'center' });
+  frameRect(g, x - 2, y - 2, w + 4, h + 4, PAL.paper[2]);
+  return conAurora;
+}
+function escenaAurora(g, x, y, w, h, k, game) {
   // la pared, plana, con su franja de sombra arriba; la lámpara de techo
   rect(g, x, y, w, h, VK.pared); rect(g, x, y, w, 10, VK.paredSh);
-  const lx = Math.round(x + w * 0.35);
+  const lx = Math.round(x + w * 0.5);
   vline(g, lx, y, 8, PAL.metal[2]); rect(g, lx - 6, y + 7, 13, 4, VK.lampara); hline(g, lx - 6, y + 10, 13, VK.lamparaSh);
-  const my = y + h - 26;
-  const bx = Math.round(x + w / 2 - 4), by = my - 11;
-  const ax = Math.round(x + w / 2 - 26);
+  const my = y + h - 18;
+  const bx = Math.round(x + w / 2 - 3), by = my - 11;
+  const ax = Math.round(x + w / 2 - 20);
   const fase = k < 0.38 ? 'lee' : k < 0.6 ? 'gafas' : 'desmayo';
   const A = auroraSprites(game);
   const mit = (A && A.doll.mitones) || '#4a8ad0';
@@ -408,13 +421,12 @@ function planoAurora(g, x, y, w, h, k, game) {
     vline(g, cad + 5, by - 6, my - by + 6, shade(A.doll.jacket, -0.32));
   }
   // la mesa y el libro (planos, una sombra, contorno oscuro)
-  rect(g, x + 7, my - 1, w - 14, 22, VK.ink);
-  rect(g, x + 8, my, w - 16, 20, VK.madera); rect(g, x + 8, my, w - 16, 4, VK.maderaL); hline(g, x + 8, my + 4, w - 16, VK.maderaSh);
-  for (const px0 of [x + 12, x + w - 16]) { rect(g, px0 - 1, my + 20, 6, 6, VK.ink); rect(g, px0, my + 20, 4, 6, VK.maderaSh); }
+  rect(g, x + 2, my - 1, w - 4, 16, VK.ink);
+  rect(g, x + 3, my, w - 6, 14, VK.madera); rect(g, x + 3, my, w - 6, 4, VK.maderaL); hline(g, x + 3, my + 4, w - 6, VK.maderaSh);
+  for (const px0 of [x + 7, x + w - 11]) { rect(g, px0 - 1, my + 14, 6, 4, VK.ink); rect(g, px0, my + 14, 4, 4, VK.maderaSh); }
   rect(g, bx - 1, by - 1, 36, 12, VK.ink);
   rect(g, bx, by, 34, 11, VK.libro); hline(g, bx, by, 34, VK.libroL); rect(g, bx + 2, by + 3, 30, 1, PAL.paper[5]); rect(g, bx + 2, by + 7, 30, 1, PAL.paper[5]);
-  drawText(g, 'LIBRO DE ESTILO', x + w / 2, my + 8, PAL.paper[4], { outline: null, align: 'center' });
-  if (!A) { frameRect(g, x - 2, y - 2, w + 4, h + 4, PAL.paper[2]); return; }
+  if (!A) return false;
   // el mitón azul de Aurora (lo que sostiene, por delante)
   const manita = (mx, my2) => { rect(g, mx - 1, my2 - 1, 5, 5, VK.ink); rect(g, mx, my2, 3, 3, mit); px(g, mx + 2, my2 + 2, shade(mit, -0.32)); };
   if (fase === 'lee') {
@@ -441,7 +453,7 @@ function planoAurora(g, x, y, w, h, k, game) {
     g.restore();
     if (Math.floor(k * 40) % 4 < 2) drawText(g, 'z', bx + 4, by - 22, PAL.paper[4], { outline: null });
   }
-  frameRect(g, x - 2, y - 2, w + 4, h + 4, PAL.paper[2]);
+  return true;
 }
 
 function creditsDraw(api) {
